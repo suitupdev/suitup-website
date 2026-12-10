@@ -102,17 +102,25 @@ const roles = ['Guest', 'Signed in', 'Second account'];
 
     <figure class="quote">
       <blockquote>
+        <span class="mark" aria-hidden="true">“</span>
         <p>
-          “Working with Hari has been an absolute pleasure. He’s an exceptionally talented and skilled developer, with an
+          Working with Hari has been an absolute pleasure. He’s an exceptionally talented and skilled developer, with an
           impressive ability to understand complex problems and find smart, effective solutions. What I appreciate most is
           his professionalism, reliability and attention to detail. He consistently delivers high-quality work, always
           respects deadlines and estimated timelines, and communicates clearly throughout every project. He’s proactive,
           patient, trustworthy and genuinely cares about the success of what we’re building. It’s rare to find someone who
           combines such strong technical skills with this level of dedication and professionalism. I couldn’t ask for a
-          better developer!”
+          better developer!
         </p>
       </blockquote>
-      <figcaption><strong>Marianna Obino</strong>, Founder &amp; Director, Shoowai</figcaption>
+      <figcaption>
+        <span class="dash" aria-hidden="true">—</span>
+        <span class="tile"><img src="/brand/clients/shoowai.webp" alt="Shoowai logo" width="240" height="72" loading="lazy" decoding="async" /></span>
+        <span class="who">
+          <strong>Marianna Obino</strong>
+          <span class="role">Founder &amp; Director of <a href="https://shoowai.com/" rel="noopener" target="_blank">Shoowai<span class="visually-hidden"> (opens in a new tab)</span></a></span>
+        </span>
+      </figcaption>
     </figure>
   </div>
 </section>
@@ -123,20 +131,63 @@ const roles = ['Guest', 'Signed in', 'Second account'];
   }
   .quote {
     margin: clamp(2.5rem, 2rem + 2vw, 4rem) 0 0;
-    padding-top: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
-    border-top: var(--line-strong);
     display: grid;
-    gap: 1.25rem;
+    gap: 1.5rem;
+    max-width: 48rem;
   }
   .quote blockquote {
     margin: 0;
-    max-width: 52rem;
+    padding: 0.25rem 0 0.25rem clamp(1.25rem, 1rem + 1vw, 2rem);
+    border-left: 4px solid var(--text);
+  }
+  .mark {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 5rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 0.8;
+    height: 2.25rem;
+    color: var(--text-2);
+  }
+  .quote p {
     font-size: var(--fs-lead);
-    line-height: 1.55;
+    font-style: italic;
+    line-height: 1.6;
   }
   .quote figcaption {
     margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1rem;
+  }
+  .dash {
+    color: var(--text-3);
+  }
+  .tile {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 112px;
+    height: 56px;
+    background: var(--text);
+    border: var(--line);
+  }
+  .tile img {
+    width: 88px;
+    height: auto;
+  }
+  .who {
+    display: grid;
+    gap: 0.125rem;
+  }
+  .who strong {
+    font-weight: 600;
+  }
+  .role {
     font-size: var(--fs-small);
+    color: var(--text-2);
   }
   .board {
     margin-top: clamp(2rem, 1.6rem + 1.6vw, 3rem);
