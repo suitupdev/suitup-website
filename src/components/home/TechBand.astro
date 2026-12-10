@@ -18,23 +18,19 @@ const items = tech.map((t) => {
   <div class="container">
     <h2 id="tech-title" class="title">Technologies we work with</h2>
   </div>
-  <div class="viewport">
-    <div class="track">
+  <div class="container">
+    <ul role="list">
       {
-        [0, 1].map((copy) => (
-          <ul role="list" aria-hidden={copy === 1 ? 'true' : undefined}>
-            {items.map((t) => (
-              <li>
-                <svg width={t.width} height={t.height} fill="currentColor" aria-hidden="true" focusable="false">
-                  <use href={`/brand/tech.svg#${t.id}`} />
-                </svg>
-                <span>{t.name}</span>
-              </li>
-            ))}
-          </ul>
+        items.map((t) => (
+          <li>
+            <svg width={t.width} height={t.height} fill="currentColor" aria-hidden="true" focusable="false">
+              <use href={`/brand/tech.svg#${t.id}`} />
+            </svg>
+            <span>{t.name}</span>
+          </li>
         ))
       }
-    </div>
+    </ul>
   </div>
 </section>
 
@@ -52,86 +48,28 @@ const items = tech.map((t) => {
     color: var(--text-2);
   }
 
-  /* A strip of equal cells between hairlines, drifting slowly, fading at both edges. */
-  .viewport {
-    margin-top: 1.75rem;
-    overflow: hidden;
-    border-block: var(--line);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  }
-  .track {
-    display: flex;
-    width: max-content;
-    animation: flow 70s linear infinite;
-  }
-  .viewport:hover .track {
-    animation-play-state: paused;
-  }
   ul {
     list-style: none;
-    margin: 0;
+    margin: 1.5rem 0 0;
     padding: 0;
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem 2.25rem;
   }
   li {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    min-width: 15rem;
-    height: 5.5rem;
-    padding-inline: 2rem;
-    border-right: var(--line);
-    color: var(--text-2);
-    font-size: 1.125rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    gap: 0.625rem;
+    font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.375rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
     line-height: 1;
     white-space: nowrap;
-    transition: color 0.3s var(--ease), background-color 0.3s var(--ease);
-  }
-  li:hover {
-    color: var(--text);
-    background: var(--bg);
   }
   svg {
     flex: none;
     width: auto;
-    height: 22px;
-  }
-
-  @keyframes flow {
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
-  /* No motion: a still grid of cells aligned with the page, and only one copy. */
-  @media (prefers-reduced-motion: reduce) {
-    .viewport {
-      max-width: calc(var(--max) + var(--gutter) * 2);
-      margin-inline: auto;
-      padding-inline: var(--gutter);
-      border: 0;
-      -webkit-mask-image: none;
-      mask-image: none;
-    }
-    .track {
-      animation: none;
-      width: auto;
-    }
-    ul {
-      flex-wrap: wrap;
-      border-top: var(--line);
-      border-left: var(--line);
-    }
-    li {
-      flex: 1 1 12rem;
-      border-bottom: var(--line);
-    }
-    ul[aria-hidden='true'] {
-      display: none;
-    }
+    height: 1.25em;
   }
 </style>
