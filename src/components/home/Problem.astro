@@ -1,0 +1,148 @@
+---
+/**
+ * The problem, told with sourced third-party numbers: AI app building is growing fast,
+ * and the security gaps are real. Every figure links to its source (see src/data/stats.ts).
+ */
+import { ArrowRight } from '@lucide/astro';
+import { stats, type Stat } from '../../data/stats';
+
+const groups: { kind: Stat['kind']; label: string; title: string }[] = [
+  { kind: 'growth', label: 'AI app building is exploding', title: 'More apps are built with AI every week' },
+  { kind: 'risk', label: 'The gaps are real', title: 'Many of them ship with security holes' },
+];
+---
+
+<section class="section problem" id="problem" aria-labelledby="problem-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="label" data-reveal>The problem</p>
+      <h2 id="problem-title" data-reveal style="--d: 0.04s">
+        AI made shipping fast. <span class="soft">Security didn’t keep up.</span>
+      </h2>
+      <p class="lead" data-reveal style="--d: 0.08s">
+        Tools like Lovable, Bolt and Cursor get a product live in days. Real users then find what the demo didn’t: open
+        database rules, exposed keys and untested payment flows.
+      </p>
+    </div>
+
+    {
+      groups.map((g) => (
+        <div class={`group ${g.kind}`}>
+          <p class="label group-label" data-reveal>{g.label}</p>
+          <h3 class="visually-hidden">{g.title}</h3>
+          <ul class="figures" role="list">
+            {stats
+              .filter((s) => s.kind === g.kind)
+              .map((s, i) => (
+                <li data-reveal style={`--d: ${i * 0.08}s`}>
+                  <p class="figure">{s.figure}</p>
+                  <p class="caption">{s.caption}</p>
+                  <a class="src" href={s.href} rel="noopener" target="_blank">
+                    {s.source}, {s.date}
+                    <span class="visually-hidden"> (source for “{s.figure} {s.caption}”, opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+          </ul>
+        </div>
+      ))
+    }
+
+    <p class="note muted">Third-party figures, linked to their sources. Checked December 2026.</p>
+
+    <div class="bridge" data-reveal>
+      <p class="bridge-title">That gap is what I fix.</p>
+      <p class="bridge-body">
+        I start with a short Health Check, show you the biggest risks with evidence, and fix what matters most, without a
+        rebuild.
+      </p>
+      <a href="/security/" class="btn btn-ghost">How I handle security <ArrowRight aria-hidden="true" /></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .group {
+    margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  }
+  .group-label {
+    margin-bottom: 1rem;
+  }
+  .figures {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    border-top: var(--line-strong);
+  }
+  .figures li {
+    display: grid;
+    align-content: start;
+    gap: 0.625rem;
+    padding: 1.75rem 0;
+    border-bottom: var(--line);
+  }
+  .figure {
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 2.2rem + 2.2vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .risk .figure {
+    color: var(--warn);
+  }
+  .caption {
+    font-size: 1.125rem;
+    line-height: 1.4;
+    max-width: 22rem;
+  }
+  .src {
+    justify-self: start;
+    font-size: var(--fs-small);
+    color: var(--text-2);
+  }
+  .note {
+    margin-top: 1.25rem;
+    font-size: var(--fs-small);
+  }
+
+  .bridge {
+    margin-top: clamp(3rem, 2.5rem + 2vw, 4.5rem);
+    padding: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+    background: var(--text);
+    color: var(--bg);
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+  .bridge-title {
+    font-family: var(--font-display);
+    font-size: var(--fs-h2);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  .bridge-body {
+    font-size: var(--fs-lead);
+    line-height: 1.5;
+    max-width: 44rem;
+    color: #d6d6d0;
+  }
+  .bridge .btn {
+    margin-top: 0.5rem;
+  }
+
+  @media (min-width: 720px) {
+    .figures {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .figures li {
+      padding: 2rem 1.75rem 2rem 0;
+    }
+    .figures li + li {
+      padding-left: 1.75rem;
+      border-left: var(--line);
+    }
+  }
+</style>

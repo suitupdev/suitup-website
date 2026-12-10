@@ -49,23 +49,24 @@ h4 {
   text-wrap: balance;
 }
 
-/* Display type: heavy, tight, Swiss. */
+/* Display type: bold and plain, at a measured size. */
 h1,
 h2 {
   font-family: var(--font-display);
-  font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.045em;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 h1 {
   font-size: var(--fs-h1);
 }
 h2 {
   font-size: var(--fs-h2);
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
 }
-/* A de-emphasised run inside a headline, e.g. "I'll make it production-ready." */
+/* A de-emphasised run inside a headline. */
 h1 .soft,
 h2 .soft {
   color: var(--text-3);

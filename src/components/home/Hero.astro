@@ -1,7 +1,6 @@
 ---
 import { ArrowRight, ShieldCheck } from '@lucide/astro';
 import BookingLink from '../BookingLink.astro';
-import ProofMockup from './ProofMockup.astro';
 import { founder, links } from '../../config';
 ---
 
@@ -13,13 +12,13 @@ import { founder, links } from '../../config';
       <ArrowRight aria-hidden="true" />
     </a>
 
-    <h1 id="hero-title">You built it with AI. <span class="soft">I’ll make it</span> production&#8209;ready.</h1>
+    <h1 id="hero-title">Production Readiness for <span class="soft">AI&#8209;Built</span> Apps</h1>
 
     <p class="subline"><span>Security audits</span> <span class="sep" aria-hidden="true">|</span> <span>Tested fixes</span> <span class="sep" aria-hidden="true">|</span> <span>You approve every release</span></p>
 
     <p class="lead sub">
-      I’m an engineer for Lovable, Bolt, Cursor and Supabase apps that need to survive real users. Tested fixes, clear
-      reports, and you approve every release.
+      I secure, fix and test apps built with Lovable, Bolt, Cursor and Supabase.
+      <strong>Your app works in the demo; I make sure it holds up with real users, real data and real payments.</strong>
     </p>
 
     <p class="cred">
@@ -32,10 +31,6 @@ import { founder, links } from '../../config';
     <div class="actions">
       <BookingLink offer="healthCheck" location="hero">Get your app checked <ArrowRight aria-hidden="true" /></BookingLink>
       <a href="#how-it-works" class="btn btn-ghost">See how I work</a>
-    </div>
-
-    <div class="mockup">
-      <ProofMockup />
     </div>
   </div>
 </section>
@@ -52,8 +47,7 @@ import { founder, links } from '../../config';
     .subline,
     .sub,
     .cred,
-    .actions,
-    .mockup {
+    .actions {
       animation: rise 0.9s var(--ease) both;
     }
     /* The headline stays fully opaque so it paints (and counts for LCP) immediately. */
@@ -71,9 +65,6 @@ import { founder, links } from '../../config';
     }
     .actions {
       animation-delay: 0.26s;
-    }
-    .mockup {
-      animation-delay: 0.36s;
     }
   }
   @keyframes rise {
@@ -124,14 +115,26 @@ import { founder, links } from '../../config';
   }
 
   h1 {
-    max-width: 13ch;
+    max-width: none;
+    text-wrap: wrap;
+  }
+  /* Grey gradient on the middle words, as a quiet accent. */
+  h1 .soft {
+    background: linear-gradient(90deg, #3f4045, #75767b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .sub strong {
+    color: var(--text);
+    font-weight: 500;
   }
 
   .subline {
     margin-top: clamp(1.25rem, 1rem + 1vw, 2rem);
-    font-size: clamp(1.375rem, 1rem + 1.8vw, 2.5rem);
+    font-size: clamp(1.25rem, 1rem + 1.2vw, 2.125rem);
     font-weight: 300;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.015em;
     line-height: 1.15;
   }
   .subline span {
@@ -141,10 +144,19 @@ import { founder, links } from '../../config';
     margin-inline: 0.4em;
     color: var(--text-3);
   }
+  /* On narrow screens, stack the three promises instead of wrapping around a separator. */
+  @media (max-width: 599px) {
+    .subline span:not(.sep) {
+      display: block;
+    }
+    .subline .sep {
+      display: none;
+    }
+  }
 
   .sub {
     margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
-    max-width: 40rem;
+    max-width: 56rem;
   }
 
   .cred {
@@ -167,9 +179,5 @@ import { founder, links } from '../../config';
     flex-wrap: wrap;
     gap: 0.75rem;
     margin-top: 2.5rem;
-  }
-
-  .mockup {
-    margin-top: clamp(3.5rem, 2.5rem + 4vw, 6rem);
   }
 </style>
