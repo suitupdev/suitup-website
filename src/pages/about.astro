@@ -7,21 +7,21 @@ import { webPage, person } from '../data/schema';
 import { site, links } from '../config';
 
 const why = [
-  { title: 'Tested pull requests', body: 'Every change arrives with a proof pack: what changed and how I verified it.' },
+  { title: 'Tested pull requests', body: 'Every change arrives with a proof pack: what changed and how we verified it.' },
   { title: 'Approval-first releases', body: 'Nothing reaches production until you approve it.' },
-  { title: 'Client-owned code', body: 'I work in your repositories and accounts. You own what I deliver.' },
+  { title: 'Client-owned code', body: 'We work in your repositories and accounts. You own what we deliver.' },
   { title: 'Overnight progress', body: 'Scoped tasks move forward during your night, with a daily overlap window for questions.' },
 ];
 const title = 'About Suitup | Founder-Led Engineering for AI-Built Apps';
 const description =
-  'Suitup is founder-led. I am Hariharan, a full-stack engineer in Hyderabad, India, and I secure, fix and extend apps built with Lovable, Bolt and Cursor.';
+  'Suitup is a founder-led team, run by Hariharan from Hyderabad, India. We secure, fix and extend apps built with Lovable, Bolt, Cursor and Supabase.';
 const jsonLd = [webPage('/about/', title, description, 'AboutPage'), person()];
 ---
 
 <Base {title} {description} {jsonLd}>
   <PageHeader
     title="About Suitup"
-    lead="Suitup is founder-led. I secure, fix and extend products built with tools like Lovable, Bolt, Cursor and Supabase, with tested changes, and you approve every release."
+    lead="Suitup is a founder-led team. We secure, fix and extend products built with tools like Lovable, Bolt, Cursor and Supabase, with tested changes, and you approve every release."
   />
 
   <Founder id="about-founder" eager />
@@ -29,7 +29,7 @@ const jsonLd = [webPage('/about/', title, description, 'AboutPage'), person()];
   <section class="section" aria-labelledby="who-title">
     <div class="container rows">
       <div class="row">
-        <h2 id="who-title">Who I work with</h2>
+        <h2 id="who-title">Who we work with</h2>
         <div class="row-body">
           <p>
             Founders and CTOs of teams of 1 to 15 people, with no dedicated engineer or an overloaded one.
@@ -46,7 +46,7 @@ const jsonLd = [webPage('/about/', title, description, 'AboutPage'), person()];
       </div>
 
       <div class="row">
-        <h2>How I work</h2>
+        <h2>How we work</h2>
         <ul class="row-body why" role="list">
           {
             why.map((w) => (
@@ -62,10 +62,10 @@ const jsonLd = [webPage('/about/', title, description, 'AboutPage'), person()];
         <h2>Founder-led</h2>
         <div class="row-body">
           <p>
-            {site.name} is just me for now, based in {site.base}. I review my own work, with automated tests and
-            staging checks.
+            {site.name} is a small team led by its founder, Hariharan, from {site.base}. Every change is reviewed
+            before it reaches you, with automated tests and staging checks.
           </p>
-          <p>For existing clients, I can also help with CRMs, AI agents and data work.</p>
+          <p>For existing clients, we can also help with CRMs, AI agents and data work.</p>
         </div>
       </div>
 
