@@ -1,0 +1,257 @@
+---
+/**
+ * Hero mockup: what a client receives with every pull request.
+ * Illustrative until it comes from the public rescue demo or real work (with permission).
+ */
+import { Check, GitPullRequest } from '@lucide/astro';
+
+const changes = [
+  'Added row-level security policies to the invoices table',
+  'Moved the payment provider key from client code to a server function',
+  'Added tests for signed-in and signed-out access',
+];
+const checks = ['Automated tests passed', 'Checked on staging with two test accounts', 'No changes to production yet'];
+const files = [
+  { path: 'supabase/migrations/0007_invoices_rls.sql', add: 24, del: 0 },
+  { path: 'src/lib/payments.ts', add: 8, del: 15 },
+  { path: 'tests/invoices.test.ts', add: 41, del: 0 },
+];
+---
+
+<figure class="window" aria-label="Example proof pack for a pull request">
+  <div class="chrome" aria-hidden="true">
+    <span class="dots"><i></i><i></i><i></i></span>
+    <span class="url">github.com/your-company/your-app/pull/42</span>
+    <span class="spacer"></span>
+  </div>
+
+  <div class="body">
+    <figcaption class="example"><strong>Example.</strong> Illustrative only, not from client work.</figcaption>
+
+    <div class="head">
+      <div class="title-wrap">
+        <p class="meta mono"><GitPullRequest aria-hidden="true" /> PR #42 · tested</p>
+        <p class="title">Restrict invoice access to each customer’s own records</p>
+      </div>
+      <p class="status"><span class="dot" aria-hidden="true"></span>Awaiting your approval</p>
+    </div>
+
+    <div class="cols">
+      <div class="col">
+        <p class="label">What changed</p>
+        <ul class="ticks">
+          {changes.map((c) => <li>{c}</li>)}
+        </ul>
+      </div>
+      <div class="col">
+        <p class="label">How it was verified</p>
+        <ul class="checks">
+          {
+            checks.map((c) => (
+              <li>
+                <Check aria-hidden="true" />
+                {c}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <table class="files mono">
+      <caption class="visually-hidden">Files changed in this example pull request</caption>
+      <thead>
+        <tr><th scope="col">File</th><th scope="col">Added</th><th scope="col">Removed</th></tr>
+      </thead>
+      <tbody>
+        {
+          files.map((f) => (
+            <tr>
+              <td>{f.path}</td>
+              <td class="add">+{f.add}</td>
+              <td class="del">−{f.del}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</figure>
+
+<style>
+  .window {
+    margin: 0;
+    background: var(--card);
+    border: var(--line-strong);
+    box-shadow: 10px 10px 0 0 var(--text);
+  }
+  .chrome {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    border-bottom: var(--line);
+    background: #fafaf7;
+  }
+  .dots {
+    display: flex;
+    gap: 6px;
+    flex: 1;
+  }
+  .dots i {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #d4d4cc;
+  }
+  .url {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 0.375rem 1rem;
+    background: var(--surface);
+    font-size: 0.8125rem;
+    color: var(--text-2);
+  }
+  .spacer {
+    flex: 1;
+  }
+
+  .body {
+    padding: clamp(1.25rem, 1rem + 2vw, 2.5rem);
+    display: grid;
+    gap: 1.75rem;
+  }
+  .example {
+    font-size: var(--fs-small);
+    color: var(--text-2);
+  }
+  .example strong {
+    color: var(--text);
+  }
+
+  .head {
+    display: grid;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    border-bottom: var(--line);
+  }
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-2);
+    margin-bottom: 0.5rem;
+  }
+  .meta :global(svg) {
+    width: 16px;
+    height: 16px;
+    color: var(--good);
+  }
+  .title {
+    font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+  .status {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.5rem 0.875rem;
+    border: 1px solid var(--warn);
+    color: var(--warn);
+    background: #fdf6ec;
+    font-size: var(--fs-small);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .cols {
+    display: grid;
+    gap: 1.75rem;
+  }
+  .col {
+    display: grid;
+    gap: 0.875rem;
+    align-content: start;
+  }
+  .checks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .checks li {
+    display: flex;
+    gap: 0.625rem;
+    align-items: flex-start;
+  }
+  .checks :global(svg) {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 0.2em;
+    color: var(--good);
+  }
+
+  .files {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8125rem;
+  }
+  .files th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-2);
+    padding: 0.5rem 0.75rem;
+    background: #fafaf7;
+    border-bottom: var(--line);
+  }
+  .files td {
+    padding: 0.625rem 0.75rem;
+    border-bottom: var(--line);
+    word-break: break-all;
+  }
+  .files th:not(:first-child),
+  .files td:not(:first-child) {
+    text-align: right;
+    width: 5.5rem;
+    white-space: nowrap;
+  }
+  .add {
+    color: var(--good);
+  }
+  .del {
+    color: #b91c1c;
+  }
+
+  @media (min-width: 820px) {
+    .head {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+    .cols {
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+  }
+  @media (max-width: 560px) {
+    .window {
+      box-shadow: 6px 6px 0 0 var(--text);
+    }
+    .chrome .spacer {
+      display: none;
+    }
+  }
+</style>

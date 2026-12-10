@@ -1,0 +1,133 @@
+---
+import { ArrowRight, CircleDashed, TrendingUp, TriangleAlert } from '@lucide/astro';
+import { stats } from '../../data/stats';
+---
+
+<section class="section" id="why" aria-labelledby="why-title">
+  <div class="container grid">
+    <div class="copy">
+      <h2 id="why-title" data-reveal>Why production readiness?</h2>
+      <p class="lead" data-reveal style="--d: 0.08s">
+        AI builders get a product live in days. Real users then find what the demo didn’t: open database rules, exposed
+        keys and untested payment flows.
+      </p>
+      <p class="aside" data-reveal style="--d: 0.12s">
+        I start with a short Health Check, show you the biggest risks with evidence, and fix what matters most.
+      </p>
+      <a href="/security/" class="btn btn-ghost" data-reveal style="--d: 0.16s">How I handle security <ArrowRight aria-hidden="true" /></a>
+
+      <article class="demo card" data-reveal style="--d: 0.2s">
+        <CircleDashed aria-hidden="true" />
+        <h3>Public rescue demo, in progress</h3>
+        <p class="muted">
+          I’m auditing, fixing and testing an AI-built app in a public repository, so you can see my work before you
+          hire me. Results will be published here.
+        </p>
+      </article>
+    </div>
+
+    <div>
+      <ul class="stats" role="list">
+        {
+          stats.map((s, i) => (
+            <li class={s.kind} data-reveal style={`--d: ${i * 0.06}s`}>
+              {s.kind === 'growth' ? <TrendingUp aria-hidden="true" /> : <TriangleAlert aria-hidden="true" />}
+              <div>
+                <a href={s.href} rel="noopener" target="_blank">
+                  {s.text}
+                  <span class="visually-hidden"> (source: {s.source}, opens in a new tab)</span>
+                </a>
+                <p class="src">
+                  {s.source}, {s.date}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="note muted">Third-party figures, linked to their sources. Checked December 2026.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    gap: 3.5rem;
+    align-items: start;
+  }
+  .copy {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+  }
+  .aside {
+    padding-left: 1rem;
+    border-left: var(--line-strong);
+    color: var(--text);
+    font-size: 1.125rem;
+    max-width: 34rem;
+  }
+  .demo {
+    margin-top: 1.5rem;
+    padding: 1.75rem;
+    display: grid;
+    gap: 0.75rem;
+    justify-self: stretch;
+  }
+  .demo :global(svg) {
+    width: 22px;
+    height: 22px;
+    margin-bottom: 0.25rem;
+  }
+
+  .stats {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+  }
+  .stats li {
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    gap: 1rem;
+    padding-block: 1.375rem;
+    border-bottom: var(--line);
+  }
+  .stats li:first-child {
+    border-top: var(--line-strong);
+  }
+  .stats :global(svg) {
+    width: 24px;
+    height: 24px;
+    margin-top: 0.2em;
+  }
+  .growth :global(svg) {
+    color: var(--good);
+  }
+  .risk :global(svg) {
+    color: var(--warn);
+  }
+  .stats a {
+    font-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+  }
+  .src {
+    margin-top: 0.375rem;
+    font-size: var(--fs-small);
+    color: var(--text-2);
+  }
+  .note {
+    margin-top: 1.25rem;
+    font-size: var(--fs-small);
+  }
+
+  @media (min-width: 960px) {
+    .grid {
+      grid-template-columns: 5fr 7fr;
+      gap: 5rem;
+    }
+  }
+</style>

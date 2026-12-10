@@ -3,7 +3,7 @@
  * A short first-person note from the founder. Facts only: see founder in src/config.ts.
  */
 import { ArrowUpRight } from '@lucide/astro';
-import { founder, site } from '../config';
+import { founder } from '../config';
 
 interface Props {
   title?: string;
@@ -38,16 +38,12 @@ const { title = `Hi, I’m ${founder.name}.`, id = 'founder', eager = false } = 
     <div class="note">
       <h2 id={`${id}-title`} data-reveal>{title}</h2>
       <div class="body" data-reveal style="--d: 0.1s">
+        <p>I’m an AI-native builder, problem solver, open-source contributor, and founder of Suitup.</p>
         <p>
-          I'm a full-stack engineer based in {site.base}, and the founder of Suitup. I currently do security audits,
-          fixes and feature work for an AI video startup. I've also worked on AI agent evaluation, and I contribute to
-          the open-source Twenty CRM.
+          I use AI and software to solve real problems, turn ideas into products, and make existing technology better.
         </p>
-        <p>
-          Tools like Lovable, Bolt, Cursor and Supabase get a product live fast. I help founders make it ready for real
-          users: secured, tested and safe to keep building on.
-        </p>
-        <p>When you work with Suitup, you work with me, as your named engineering contact.</p>
+        <p>I started Suitup to help founders build great products with confidence.</p>
+        <p>When you work with Suitup, you work directly with me.</p>
       </div>
 
       <div class="sign" data-reveal style="--d: 0.2s">
@@ -116,8 +112,9 @@ const { title = `Hi, I’m ${founder.name}.`, id = 'founder', eager = false } = 
   }
   .name {
     font-family: var(--font-display);
-    font-style: italic;
     font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
     line-height: 1.1;
   }
   .role {

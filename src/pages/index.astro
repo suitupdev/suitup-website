@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/home/Hero.astro';
-import Evidence from '../components/home/Evidence.astro';
+import TechBand from '../components/home/TechBand.astro';
+import Why from '../components/home/Why.astro';
 import Offers from '../components/home/Offers.astro';
 import HowItWorks from '../components/home/HowItWorks.astro';
 import Founder from '../components/Founder.astro';
@@ -23,8 +24,9 @@ const jsonLd = [website(), webPage('/', title, description), professionalService
   {jsonLd}
 >
   <Hero />
+  <TechBand />
+  <Why />
   <Founder />
-  <Evidence />
   <Offers />
   <HowItWorks />
   <Guarantees />

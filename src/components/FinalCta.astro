@@ -3,10 +3,9 @@ import BookingLink from './BookingLink.astro';
 import { prices, formatPrice } from '../config';
 ---
 
-<section class="section final" aria-labelledby="final-title">
-  <div class="glow" aria-hidden="true"></div>
+<section class="section final grid-paper" aria-labelledby="final-title">
   <div class="container inner" data-reveal>
-    <h2 id="final-title">Your app works. Let’s make it <em>ready for real users.</em></h2>
+    <h2 id="final-title">Your app works. <span class="soft">Let’s make it ready for real users.</span></h2>
     <BookingLink offer="healthCheck" location="final-cta">Get your app checked</BookingLink>
     <p class="muted small">App Health Check: {formatPrice(prices.healthCheck)}, credited toward a fix.</p>
   </div>
@@ -18,18 +17,6 @@ import { prices, formatPrice } from '../config';
     overflow: hidden;
     isolation: isolate;
   }
-  /* Static echo of the hero glow; not animated. */
-  .glow {
-    position: absolute;
-    z-index: -1;
-    left: 50%;
-    bottom: -60%;
-    width: min(900px, 140vw);
-    aspect-ratio: 1;
-    transform: translateX(-50%);
-    background: radial-gradient(closest-side, rgb(56 189 248 / 0.12), transparent 70%);
-    pointer-events: none;
-  }
   .inner {
     display: grid;
     justify-items: center;
@@ -37,8 +24,8 @@ import { prices, formatPrice } from '../config';
     gap: 2.5rem;
   }
   h2 {
-    font-size: clamp(2.75rem, 1.8rem + 4.2vw, 5.5rem);
-    max-width: 14ch;
+    font-size: clamp(2.75rem, 1.6rem + 5.4vw, 6.5rem);
+    max-width: 16ch;
   }
   .small {
     margin-top: -1rem;
