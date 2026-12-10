@@ -138,6 +138,11 @@ const { title = `Hi, I’m ${founder.name}.`, heading = 'Meet the team', id = 't
     display: flex;
     gap: 2rem;
   }
+  @media (max-width: 899px) {
+    .portrait {
+      max-width: 260px;
+    }
+  }
   @media (min-width: 900px) {
     .grid {
       grid-template-columns: 5fr 7fr;
