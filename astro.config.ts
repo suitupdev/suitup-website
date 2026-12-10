@@ -8,7 +8,7 @@ export default defineConfig({
   site: site.url,
   output: 'static',
   trailingSlash: 'always',
-  build: { format: 'directory', inlineStylesheets: 'auto' },
+  build: { format: 'directory', inlineStylesheets: 'always' },
   integrations: [
     sitemap({
       filter: (page) => !excluded.has(new URL(page).pathname),

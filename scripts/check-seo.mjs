@@ -65,6 +65,20 @@ for (const file of htmlFiles) {
     if (!html.includes(`"${tag}"`)) fail(`missing ${tag}`);
   }
 
+  // Internal links must point at a built page (and an existing #anchor when given).
+  for (const [, href] of html.matchAll(/<a\b[^>]*href="(\/[^"]*)"/g)) {
+    const [path, hash] = href.split('#');
+    const target = join(dist, path.endsWith('/') ? `${path}index.html` : path);
+    let targetHtml;
+    try {
+      targetHtml = readFileSync(target, 'utf8');
+    } catch {
+      fail(`broken internal link: ${href}`);
+      continue;
+    }
+    if (hash && path.endsWith('/') && !targetHtml.includes(`id="${hash}"`)) fail(`missing anchor: ${href}`);
+  }
+
   // Every booking link must carry the Plausible event class.
   for (const a of html.match(/<a\b[^>]*href="https:\/\/cal\.com[^"]*"[^>]*>/g) ?? []) {
     if (!a.includes('plausible-event-name=')) fail(`booking link without Plausible event: ${a.slice(0, 100)}`);
