@@ -22,23 +22,26 @@ import { ArrowUpRight } from '@lucide/astro';
         >
       </div>
 
-      <ul class="results" role="list">
-        <li>
-          <p class="figure">5</p>
-          <div>
+      <div class="results">
+        <div class="headline">
+          <p class="figure">13</p>
+          <p class="caption">deliverables shipped since October 2026</p>
+        </div>
+        <ul role="list">
+          <li>
             <h3>Security fixes</h3>
             <p>Found, fixed and covered by automated tests, checked on staging before every release.</p>
-          </div>
-        </li>
-        <li>
-          <p class="figure">5</p>
-          <div>
-            <h3>Major features shipped</h3>
+          </li>
+          <li>
+            <h3>Major features</h3>
             <p>Built and released on the live site, working directly with Shoowai’s founder.</p>
-          </div>
-        </li>
-      </ul>
-      <p class="total">13 deliverables shipped since October 2026, including enhancements.</p>
+          </li>
+          <li>
+            <h3>Enhancements</h3>
+            <p>Smaller improvements across the product along the way.</p>
+          </li>
+        </ul>
+      </div>
     </div>
 
     <figure class="quote">
@@ -82,39 +85,50 @@ import { ArrowUpRight } from '@lucide/astro';
   }
 
   .results {
-    list-style: none;
-    margin: 0;
-    padding: 0;
     border-top: var(--line-strong);
   }
-  .results li {
-    display: grid;
-    grid-template-columns: 7rem 1fr;
-    gap: 1.5rem;
-    align-items: start;
-    padding: 1.75rem 0;
+  .headline {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1.5rem 0;
     border-bottom: var(--line);
   }
   .figure {
     font-family: var(--font-display);
-    font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+    font-size: clamp(3rem, 2.4rem + 2.4vw, 4.5rem);
     font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1;
   }
-  .total {
-    margin-top: 1rem;
-    font-size: var(--fs-small);
+  .caption {
+    font-size: var(--fs-lead);
     color: var(--text-2);
+  }
+  .results ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+  }
+  .results li {
+    padding: 1.25rem 0;
+    border-bottom: var(--line);
   }
   .results h3 {
-    font-size: 1.25rem;
+    font-size: 1.125rem;
     margin-bottom: 0.375rem;
   }
-  .results p:not(.figure) {
+  .results li p {
     color: var(--text-2);
     line-height: 1.55;
-    max-width: 30rem;
+    max-width: 32rem;
+  }
+  @media (min-width: 720px) {
+    .results ul {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0 1.5rem;
+    }
   }
 
   .quote {

@@ -1,10 +1,10 @@
 /**
  * Monochrome logos for the technologies band, drawn in currentColor.
  * Logos belong to their owners and are shown only to name tools we work with.
- * Sources: simple-icons (CC0) for Cursor, Supabase, Next.js, React and Stripe;
+ * Sources: simple-icons (CC0) for Cursor, Supabase, Next.js, React, Stripe, LangChain and LangGraph;
  * @lobehub/icons (MIT) for Lovable; bolt.new favicon for Bolt; json-schema.org logo for JSON Schema.
  */
-import { siCursor, siNextdotjs, siReact, siStripe, siSupabase } from 'simple-icons';
+import { siCursor, siLangchain, siLanggraph, siNextdotjs, siReact, siStripe, siSupabase } from 'simple-icons';
 
 export interface TechLogo {
   name: string;
@@ -27,6 +27,8 @@ export const tech: TechLogo[] = [
   fromSimpleIcons(siNextdotjs),
   fromSimpleIcons(siReact),
   fromSimpleIcons(siStripe),
+  fromSimpleIcons(siLangchain),
+  fromSimpleIcons(siLanggraph),
   {
     name: 'JSON Schema',
     viewBox: '0 0 70.423268 70.42326',
