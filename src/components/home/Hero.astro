@@ -1,17 +1,10 @@
 ---
-import { ArrowRight, ShieldCheck } from '@lucide/astro';
+import { ArrowRight } from '@lucide/astro';
 import BookingLink from '../BookingLink.astro';
-import { founder, links } from '../../config';
 ---
 
 <section class="hero grid-paper" aria-labelledby="hero-title">
   <div class="container">
-    <a class="byline" href="#founder">
-      <img src="/brand/founder-avatar.jpg" alt="" aria-hidden="true" width="96" height="96" />
-      <span><strong>{founder.name}</strong>, founder of Suitup. Read my note</span>
-      <ArrowRight aria-hidden="true" />
-    </a>
-
     <h1 id="hero-title">Production Readiness for <span class="soft">AI&#8209;Built</span> Apps</h1>
 
     <p class="subline"><span>Security audits</span> <span class="sep" aria-hidden="true">|</span> <span>Tested fixes</span> <span class="sep" aria-hidden="true">|</span> <span>You approve every release</span></p>
@@ -19,13 +12,6 @@ import { founder, links } from '../../config';
     <p class="lead sub">
       I secure, fix and test apps built with Lovable, Bolt, Cursor and Supabase.
       <strong>Your app works in the demo; I make sure it holds up with real users, real data and real payments.</strong>
-    </p>
-
-    <p class="cred">
-      <ShieldCheck aria-hidden="true" />
-      <span>
-        Full-stack engineer and open-source contributor to Twenty CRM. <a href={links.github} rel="me noopener" target="_blank">See my GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
-      </span>
     </p>
 
     <div class="actions">
@@ -37,93 +23,13 @@ import { founder, links } from '../../config';
 
 <style>
   .hero {
-    padding-block: clamp(3rem, 2rem + 5vw, 6.5rem) clamp(3.5rem, 2.5rem + 4vw, 6rem);
+    padding-block: clamp(3.5rem, 2.5rem + 5vw, 7rem) clamp(3.5rem, 2.5rem + 4vw, 6rem);
     border-bottom: var(--line);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .byline,
-    h1,
-    .subline,
-    .sub,
-    .cred,
-    .actions {
-      animation: rise 0.9s var(--ease) both;
-    }
-    /* The headline stays fully opaque so it paints (and counts for LCP) immediately. */
-    h1 {
-      animation-name: settle;
-    }
-    .subline {
-      animation-delay: 0.08s;
-    }
-    .sub {
-      animation-delay: 0.14s;
-    }
-    .cred {
-      animation-delay: 0.2s;
-    }
-    .actions {
-      animation-delay: 0.26s;
-    }
-  }
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(14px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-  @keyframes settle {
-    from {
-      transform: translateY(10px);
-    }
-    to {
-      transform: none;
-    }
-  }
-
-  .byline {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    min-height: 48px;
-    padding: 0.375rem 1rem 0.375rem 0.375rem;
-    border: var(--line-strong);
-    background: var(--card);
-    color: var(--text);
-    font-size: var(--fs-small);
-    text-decoration: none;
-    margin-bottom: clamp(2rem, 1.5rem + 2vw, 3rem);
-  }
-  .byline:hover span {
-    text-decoration: underline;
-  }
-  .byline img {
-    width: 36px;
-    height: 36px;
-  }
-  .byline :global(svg) {
-    width: 16px;
-    height: 16px;
-  }
-  .byline strong {
-    font-weight: 700;
   }
 
   h1 {
     max-width: none;
     text-wrap: wrap;
-  }
-  /* Grey gradient on the middle words, as a quiet accent. */
-  h1 .soft {
-    background: linear-gradient(90deg, #3f4045, #75767b);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
   }
   .sub strong {
     color: var(--text);
@@ -157,21 +63,6 @@ import { founder, links } from '../../config';
   .sub {
     margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
     max-width: 56rem;
-  }
-
-  .cred {
-    margin-top: 1.75rem;
-    display: flex;
-    align-items: flex-start;
-    gap: 0.625rem;
-    color: var(--text-2);
-  }
-  .cred :global(svg) {
-    flex: none;
-    width: 20px;
-    height: 20px;
-    margin-top: 0.2em;
-    color: var(--text);
   }
 
   .actions {

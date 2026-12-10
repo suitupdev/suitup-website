@@ -30,7 +30,7 @@ const rules = [
     <div class="container rows">
       {
         offers.map((o, i) => (
-          <article class="row" id={o.anchor} aria-labelledby={`${o.anchor}-title`} data-reveal>
+          <article class="row" id={o.anchor} aria-labelledby={`${o.anchor}-title`}>
             <div class="head">
               <span class="step" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <h2 id={`${o.anchor}-title`}>{o.name}</h2>

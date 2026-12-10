@@ -10,7 +10,7 @@ const partner = offers.find((o) => o.id === 'partner')!;
 
 <section class="section" id="offers" aria-labelledby="offers-title">
   <div class="container">
-    <div class="section-head" data-reveal>
+    <div class="section-head">
       <h2 id="offers-title">Offers and pricing</h2>
       <p class="lead">
         Start with a {formatPrice(prices.healthCheck)} Health Check. Go further only when it's worth it.
@@ -20,7 +20,7 @@ const partner = offers.find((o) => o.id === 'partner')!;
     <ol class="core" role="list">
       {
         core.map((o, i) => (
-          <li class="offer card" data-reveal style={`--d: ${i * 0.08}s`}>
+          <li class="offer card">
             <span class="step" aria-hidden="true">
               {String(i + 1).padStart(2, '0')}
             </span>
@@ -43,7 +43,7 @@ const partner = offers.find((o) => o.id === 'partner')!;
       }
     </ol>
 
-    <div class="partner card" data-reveal style="--d: 0.24s">
+    <div class="partner card">
       <div>
         <h3>{partner.name}</h3>
         <p class="line muted">{partner.line}</p>

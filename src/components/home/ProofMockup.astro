@@ -1,7 +1,7 @@
 ---
 /**
  * Hero mockup: what a client receives with every pull request.
- * Illustrative until it comes from the public rescue demo or real work (with permission).
+ * Illustrative until it comes from real work (with permission).
  */
 import { Check, GitPullRequest } from '@lucide/astro';
 
@@ -83,7 +83,6 @@ const files = [
     margin: 0;
     background: var(--card);
     border: var(--line-strong);
-    box-shadow: 10px 10px 0 0 var(--text);
   }
   .chrome {
     display: flex;
@@ -247,9 +246,6 @@ const files = [
     }
   }
   @media (max-width: 560px) {
-    .window {
-      box-shadow: 6px 6px 0 0 var(--text);
-    }
     .chrome .spacer {
       display: none;
     }

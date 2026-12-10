@@ -344,20 +344,9 @@ a:hover {
 /* ---------- Card ---------- */
 
 .card {
-  position: relative;
-  isolation: isolate;
   background: var(--card);
   border: var(--line);
   border-radius: var(--radius);
-  transition:
-    border-color 0.3s var(--ease),
-    box-shadow 0.3s var(--ease),
-    transform 0.3s var(--ease);
-}
-.card:hover {
-  border-color: var(--text);
-  box-shadow: 6px 6px 0 0 var(--text);
-  transform: translate(-2px, -2px);
 }
 
 /* Links inside running text: always underlined (WCAG 1.4.1). */
@@ -366,73 +355,9 @@ main li a:not(.btn):not(.text-link) {
   text-decoration: underline;
 }
 
-/* ==========================================================================
-   Motion layer (Magic UI-style effects in plain CSS + src/scripts/motion.ts)
-   All of it switches off under prefers-reduced-motion.
-   ========================================================================== */
-
-/* Buttons: press-in on click, a ripple from the pointer, a sheen on hover. */
+/* Click feedback: buttons press in slightly. Nothing else moves. */
 .btn:active {
-  transform: scale(0.97);
-}
-.btn .ripple {
-  position: absolute;
-  z-index: -1;
-  width: 12px;
-  height: 12px;
-  margin: -6px 0 0 -6px;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: 0.22;
-  pointer-events: none;
-  animation: ripple 0.6s var(--ease) forwards;
-}
-@keyframes ripple {
-  to {
-    transform: scale(30);
-    opacity: 0;
-  }
-}
-.btn-primary::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.22) 50%, transparent 70%);
-  transform: translateX(-120%);
-  transition: transform 0.7s var(--ease);
-}
-.btn-primary:hover::after {
-  transform: translateX(120%);
-}
-
-/* Cards: a soft spotlight that follows the pointer. */
-.card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgb(17 17 17 / 0.045), transparent 60%);
-  opacity: 0;
-  transition: opacity 0.3s var(--ease);
-  pointer-events: none;
-}
-.card:hover::before {
-  opacity: 1;
-}
-
-/* Reveal on scroll. Only hidden once JS has marked the page, so content never disappears without JS. */
-html.motion [data-reveal] {
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 0.8s var(--ease),
-    transform 0.8s var(--ease);
-  transition-delay: var(--d, 0s);
-}
-html.motion [data-reveal].in {
-  opacity: 1;
-  transform: none;
+  transform: translateY(1px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -443,13 +368,7 @@ html.motion [data-reveal].in {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .btn-primary::after,
-  .card::before,
-  .btn .ripple {
-    display: none;
-  }
-  .btn:active,
-  .card:hover {
+  .btn:active {
     transform: none;
   }
 }

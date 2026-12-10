@@ -4,53 +4,35 @@
  * and the security gaps are real. Every figure links to its source (see src/data/stats.ts).
  */
 import { ArrowRight } from '@lucide/astro';
-import { stats, type Stat } from '../../data/stats';
-
-const groups: { kind: Stat['kind']; label: string; title: string }[] = [
-  { kind: 'growth', label: 'AI app building is exploding', title: 'More apps are built with AI every week' },
-  { kind: 'risk', label: 'The gaps are real', title: 'Many of them ship with security holes' },
-];
+import { stats } from '../../data/stats';
 ---
 
 <section class="section problem" id="problem" aria-labelledby="problem-title">
   <div class="container">
     <div class="section-head">
-      <p class="label" data-reveal>The problem</p>
-      <h2 id="problem-title" data-reveal style="--d: 0.04s">
-        AI made shipping fast. <span class="soft">Security didn’t keep up.</span>
-      </h2>
-      <p class="lead" data-reveal style="--d: 0.08s">
+      <h2 id="problem-title">AI made shipping fast. Security didn’t keep up.</h2>
+      <p class="lead">
         Tools like Lovable, Bolt and Cursor get a product live in days. Real users then find what the demo didn’t: open
         database rules, exposed keys and untested payment flows.
       </p>
     </div>
 
-    {
-      groups.map((g) => (
-        <div class={`group ${g.kind}`}>
-          <p class="label group-label" data-reveal>{g.label}</p>
-          <h3 class="visually-hidden">{g.title}</h3>
-          <ul class="figures" role="list">
-            {stats
-              .filter((s) => s.kind === g.kind)
-              .map((s, i) => (
-                <li data-reveal style={`--d: ${i * 0.08}s`}>
-                  <p class="figure">{s.figure}</p>
-                  <p class="caption">{s.caption}</p>
-                  <a class="src" href={s.href} rel="noopener" target="_blank">
-                    {s.source}, {s.date}
-                    <span class="visually-hidden"> (source for “{s.figure} {s.caption}”, opens in a new tab)</span>
-                  </a>
-                </li>
-              ))}
-          </ul>
-        </div>
-      ))
-    }
+    <ul class="figures" role="list">
+      {
+        stats.map((s) => (
+          <li class={s.kind}>
+            <p class="figure">{s.figure}</p>
+            <p class="caption">{s.caption}</p>
+            <a class="src" href={s.href} rel="noopener" target="_blank">
+              {s.source}, {s.date}
+              <span class="visually-hidden"> (source for “{s.figure} {s.caption}”, opens in a new tab)</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
 
-    <p class="note muted">Third-party figures, linked to their sources. Checked December 2026.</p>
-
-    <div class="bridge" data-reveal>
+    <div class="bridge">
       <p class="bridge-title">That gap is what I fix.</p>
       <p class="bridge-body">
         I start with a short Health Check, show you the biggest risks with evidence, and fix what matters most, without a
@@ -62,15 +44,9 @@ const groups: { kind: Stat['kind']; label: string; title: string }[] = [
 </section>
 
 <style>
-  .group {
-    margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem);
-  }
-  .group-label {
-    margin-bottom: 1rem;
-  }
   .figures {
     list-style: none;
-    margin: 0;
+    margin: clamp(2.5rem, 2rem + 2vw, 3.5rem) 0 0;
     padding: 0;
     display: grid;
     border-top: var(--line-strong);
@@ -101,10 +77,6 @@ const groups: { kind: Stat['kind']; label: string; title: string }[] = [
     justify-self: start;
     font-size: var(--fs-small);
     color: var(--text-2);
-  }
-  .note {
-    margin-top: 1.25rem;
-    font-size: var(--fs-small);
   }
 
   .bridge {
@@ -140,7 +112,7 @@ const groups: { kind: Stat['kind']; label: string; title: string }[] = [
     .figures li {
       padding: 2rem 1.75rem 2rem 0;
     }
-    .figures li + li {
+    .figures li:not(:nth-child(3n + 1)) {
       padding-left: 1.75rem;
       border-left: var(--line);
     }

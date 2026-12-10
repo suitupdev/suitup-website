@@ -10,8 +10,8 @@ const steps = [
 
 <section class="section" id="how-it-works" aria-labelledby="how-title">
   <div class="container">
-    <div class="section-head" data-reveal>
-      <h2 id="how-title">How overnight progress <span class="soft">works</span></h2>
+    <div class="section-head">
+      <h2 id="how-title">How overnight progress works</h2>
       <p class="lead">
         Scoped tasks move forward while you sleep, and you stay in control of what goes live.
       </p>
@@ -20,7 +20,7 @@ const steps = [
     <ol class="steps" role="list">
       {
         steps.map((s, i) => (
-          <li data-reveal style={`--d: ${i * 0.1}s`}>
+          <li>
             <span class="num" aria-hidden="true">
               {String(i + 1).padStart(2, '0')}
             </span>
@@ -31,7 +31,7 @@ const steps = [
       }
     </ol>
 
-    <p class="overlap" data-reveal>
+    <p class="overlap">
       I answer questions in a daily overlap window: <strong>{overlapHours}</strong>.
     </p>
   </div>

@@ -12,8 +12,8 @@ const { items, title = 'Questions founders ask', id = 'faq' } = Astro.props;
 
 <section class="section" id={id} aria-labelledby={`${id}-title`}>
   <div class="container grid">
-    <h2 id={`${id}-title`} data-reveal>{title}</h2>
-    <div class="list" data-reveal style="--d: 0.1s">
+    <h2 id={`${id}-title`}>{title}</h2>
+    <div class="list">
       {
         items.map((item) => (
           <details>

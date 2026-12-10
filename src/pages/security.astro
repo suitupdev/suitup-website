@@ -77,7 +77,7 @@ const jsonLd = [webPage('/security/', title, description, 'WebPage')];
     <div class="container rows">
       {
         items.map((item) => (
-          <div class="row" data-reveal>
+          <div class="row">
             <h2>{item.q}</h2>
             <div class="row-body">
               {item.a.map((p) => <p>{p}</p>)}
@@ -85,7 +85,7 @@ const jsonLd = [webPage('/security/', title, description, 'WebPage')];
           </div>
         ))
       }
-      <div class="row" data-reveal>
+      <div class="row">
         <h2>Legal and data protection</h2>
         <div class="row-body">
           <p>

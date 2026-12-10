@@ -16,7 +16,7 @@ const { title = `Hi, I’m ${founder.name}.`, id = 'founder', eager = false } = 
 
 <section class="section" id={id} aria-labelledby={`${id}-title`}>
   <div class="container grid">
-    <figure class="portrait" data-reveal>
+    <figure class="portrait">
       <picture>
         <source
           type="image/webp"
@@ -36,8 +36,8 @@ const { title = `Hi, I’m ${founder.name}.`, id = 'founder', eager = false } = 
     </figure>
 
     <div class="note">
-      <h2 id={`${id}-title`} data-reveal>{title}</h2>
-      <div class="body" data-reveal style="--d: 0.1s">
+      <h2 id={`${id}-title`}>{title}</h2>
+      <div class="body">
         <p>I’m an AI-native builder, problem solver, open-source contributor, and founder of Suitup.</p>
         <p>
           I use AI and software to solve real problems, turn ideas into products, and make existing technology better.
@@ -46,7 +46,7 @@ const { title = `Hi, I’m ${founder.name}.`, id = 'founder', eager = false } = 
         <p>When you work with Suitup, you work directly with me.</p>
       </div>
 
-      <div class="sign" data-reveal style="--d: 0.2s">
+      <div class="sign">
         <p class="name">{founder.name}</p>
         <p class="role">{founder.fullName} · Founder, Suitup</p>
         <ul class="links" role="list">
