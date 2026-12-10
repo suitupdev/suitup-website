@@ -4,29 +4,6 @@
  * Client name, link and quote approved in writing by Marianna Obino, Founder & Director of Shoowai. Keep the quote word for word.
  */
 import { ArrowUpRight } from '@lucide/astro';
-
-const fixes = [
-  {
-    title: 'Private user data',
-    before: 'Other users could see it.',
-    now: 'Only the owner and admins can.',
-  },
-  {
-    title: 'Account settings',
-    before: 'Users could change settings the app never meant them to.',
-    now: 'They can edit only what the app allows.',
-  },
-  {
-    title: 'Business logic',
-    before: 'Important actions could be triggered straight from the browser.',
-    now: 'They run only on the server.',
-  },
-  {
-    title: 'Guest access',
-    before: 'Guests could see content that wasn’t meant to be public.',
-    now: 'One clear rule decides what’s public.',
-  },
-];
 ---
 
 <section class="section case" id="recent-work" aria-labelledby="case-title">
@@ -45,27 +22,22 @@ const fixes = [
         >
       </div>
 
-      <div>
-        <h3 class="list-title">What Hari fixed</h3>
-        <ol class="fixes" role="list">
-          {
-            fixes.map((f, i) => (
-              <li>
-                <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                <div>
-                  <h4>{f.title}</h4>
-                  <p class="before"><span class="tag">Before</span> {f.before}</p>
-                  <p class="now"><span class="tag">Now</span> {f.now}</p>
-                </div>
-              </li>
-            ))
-          }
-        </ol>
-        <p class="note">
-          Every fix shipped with automated tests, went to staging first, and was checked as a guest, a signed-in user and a
-          second account. Hari also built new features, working directly with Shoowai’s founder.
-        </p>
-      </div>
+      <ul class="results" role="list">
+        <li>
+          <p class="figure">4</p>
+          <div>
+            <h3>Security gaps fixed</h3>
+            <p>Found, fixed and covered by automated tests, checked on staging before every release.</p>
+          </div>
+        </li>
+        <li>
+          <p class="figure">2</p>
+          <div>
+            <h3>Features shipped</h3>
+            <p>Built and released on the live site, working directly with Shoowai’s founder.</p>
+          </div>
+        </li>
+      </ul>
     </div>
 
     <figure class="quote">
@@ -108,68 +80,35 @@ const fixes = [
     color: var(--text-2);
   }
 
-  .list-title {
-    font-size: var(--fs-small);
-    font-weight: 600;
-    color: var(--text-2);
-    margin-bottom: 0.75rem;
-  }
-  .fixes {
+  .results {
     list-style: none;
     margin: 0;
     padding: 0;
     border-top: var(--line-strong);
   }
-  .fixes li {
+  .results li {
     display: grid;
-    grid-template-columns: 2.5rem 1fr;
-    gap: 0.75rem;
-    padding: 1.25rem 0;
+    grid-template-columns: 7rem 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    padding: 1.75rem 0;
     border-bottom: var(--line);
   }
-  .num {
+  .figure {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
     font-weight: 700;
-    color: var(--text-3);
-    line-height: 1.6;
+    letter-spacing: -0.02em;
+    line-height: 1;
   }
-  .fixes h4 {
-    font-size: 1.125rem;
-    margin-bottom: 0.5rem;
+  .results h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.375rem;
   }
-  .before,
-  .now {
-    line-height: 1.5;
-  }
-  .before {
+  .results p:not(.figure) {
     color: var(--text-2);
-  }
-  .tag {
-    display: inline-block;
-    min-width: 3.75rem;
-    margin-right: 0.5rem;
-    padding: 0.05rem 0.4rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-align: center;
-  }
-  .before .tag {
-    background: #fbefe3;
-    color: #9a4508;
-  }
-  .now .tag {
-    background: #e7f3ea;
-    color: #126b33;
-  }
-  .now + .now,
-  .before + .now {
-    margin-top: 0.25rem;
-  }
-  .note {
-    margin-top: 1.25rem;
-    color: var(--text-2);
-    font-size: var(--fs-small);
     line-height: 1.55;
-    max-width: 40rem;
+    max-width: 30rem;
   }
 
   .quote {
