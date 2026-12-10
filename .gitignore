@@ -9,3 +9,6 @@ npm-debug.log*
 
 # Internal brief: keep out of the public repo
 docs/
+
+# Source photos: only the processed versions are published
+public/brand/*-original.*

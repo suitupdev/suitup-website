@@ -16,11 +16,9 @@ export const site = {
 } as const;
 
 export const links = {
-  // TODO: replace with the real Cal.com event URL.
-  booking: 'https://cal.com/TODO-suitup/app-health-check',
+  booking: 'https://cal.com/suitupdev/app-health-check',
   github: 'https://github.com/channi23',
-  // TODO: add the LinkedIn profile URL.
-  linkedin: '',
+  linkedin: 'https://www.linkedin.com/in/sri-hariharan-sharma-aa1478286/',
 } as const;
 
 /**
@@ -34,11 +32,9 @@ export const founder = {
   name: 'Hariharan',
   fullName: 'Sri Hari Haran Sharma',
   role: 'Founder and engineering contact',
-  // TODO: replace public/brand/founder.jpg with a real photo (4:5, at least 720x900),
-  // then change photoAlt to describe it, e.g. "Hariharan, founder of Suitup".
+  // 840x1050 (4:5). If you replace it, keep the size and update the width/height in Founder.astro.
   photo: '/brand/founder.jpg',
-  photoAlt: 'Placeholder for a photo of Hariharan, founder of Suitup',
-  // TODO: review this bio draft.
+  photoAlt: 'Hariharan, founder of Suitup',
   bio: [
     'Hariharan (Sri Hari Haran Sharma) is a full-stack engineer based in Hyderabad, India. He currently does security audits, fixes and feature work for an AI video startup, has worked on AI agent evaluation, and contributes to the open-source Twenty CRM.',
     'At Suitup, he is your named engineering contact.',
@@ -48,11 +44,8 @@ export const founder = {
   linkedin: links.linkedin,
 } as const;
 
-/**
- * TODO: confirm real team hours and holidays, then update.
- * Brief: "1:30 to 2:30 pm UK / 9 to 10 am US Eastern (adjust to real team hours)".
- */
-export const overlapHours = '1:30 to 2:30 pm UK / 9 to 10 am US Eastern';
+/** Daily overlap window for questions. Confirmed by the owner, 10 December 2026. */
+export const overlapHours = '1:30–2:30 pm UK / 9–10 am US Eastern';
 
 export type OfferId = 'healthCheck' | 'audit' | 'rescue' | 'partner';
 
