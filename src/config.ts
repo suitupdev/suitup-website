@@ -44,6 +44,36 @@ export const founder = {
   linkedin: links.linkedin,
 } as const;
 
+/**
+ * The rest of the team, shown under the founder's intro. Names, roles and focus as given by the owner
+ * (10 December 2026). Add a person's links only when they supply them.
+ */
+export interface TeamMember {
+  name: string;
+  role: string;
+  focus: string;
+  github?: string;
+  linkedin?: string;
+}
+
+export const team: TeamMember[] = [
+  {
+    name: 'Wasif Ahmed',
+    role: 'Full-stack engineer, security audits',
+    focus: 'Works across the whole stack and deep in the internals of client apps, and runs our security audits.',
+  },
+  {
+    name: 'Pavan',
+    role: 'Software developer, applied AI and backend',
+    focus: 'Designs reliable APIs and backend services, and builds AI into products in ways that are easy to verify.',
+  },
+  {
+    name: 'Vamshi',
+    role: 'Lead researcher, outreach support',
+    focus: 'Researches AI tools, agents and LLM-powered systems, and supports our outreach.',
+  },
+];
+
 /** Daily overlap window for questions. Confirmed by the owner, 10 December 2026. */
 export const overlapHours = '1:30–2:30 pm UK / 9–10 am US Eastern';
 
