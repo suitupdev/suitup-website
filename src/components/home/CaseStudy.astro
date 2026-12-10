@@ -24,20 +24,21 @@ import { ArrowUpRight } from '@lucide/astro';
 
       <ul class="results" role="list">
         <li>
-          <p class="figure">4</p>
+          <p class="figure">5</p>
           <div>
-            <h3>Security gaps fixed</h3>
+            <h3>Security fixes</h3>
             <p>Found, fixed and covered by automated tests, checked on staging before every release.</p>
           </div>
         </li>
         <li>
-          <p class="figure">2</p>
+          <p class="figure">5</p>
           <div>
-            <h3>Features shipped</h3>
+            <h3>Major features shipped</h3>
             <p>Built and released on the live site, working directly with Shoowai’s founder.</p>
           </div>
         </li>
       </ul>
+      <p class="total">13 deliverables shipped since October 2026, including enhancements.</p>
     </div>
 
     <figure class="quote">
@@ -100,6 +101,11 @@ import { ArrowUpRight } from '@lucide/astro';
     font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1;
+  }
+  .total {
+    margin-top: 1rem;
+    font-size: var(--fs-small);
+    color: var(--text-2);
   }
   .results h3 {
     font-size: 1.25rem;
