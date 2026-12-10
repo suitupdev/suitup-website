@@ -1,82 +1,161 @@
 ---
 /**
- * DRAFT privacy policy. States only what this site and the brief actually support.
- * Everything a lawyer must decide is marked with <Tbc>. Review before setting legal.draft to false.
- * If you add tools (forms, chat, newsletter, cookies), update this page first.
+ * Privacy policy. States only what this site and Suitup's tools actually do (checked 10 December 2026):
+ * GitHub Pages hosting, Cal.com bookings, Hostinger email, no cookies, no forms, no analytics.
+ * Covers UK GDPR / EU GDPR and India's DPDP Act 2023. If you add tools (forms, chat, newsletter, analytics, cookies), update this page first.
  */
 import Legal from '../layouts/Legal.astro';
-import Tbc from '../components/Tbc.astro';
 import { site, analytics } from '../config';
 ---
 
 <Legal
-  title="Privacy Policy (Draft) | Suitup"
-  description="Draft privacy policy for suitup.dev: what personal data Suitup collects through this site, bookings, email and client work, and your rights. Under review."
+  title="Privacy Policy | Suitup"
+  description="Privacy policy for suitup.dev: what personal data Suitup collects through this site, bookings, email and client work, how long we keep it, and your rights."
   heading="Privacy policy"
-  lead="This policy explains what personal data Suitup collects, why, and the choices you have."
+  lead="This policy explains what personal data Suitup collects, why, how long we keep it, and the rights you have."
 >
-  <h2>Who is responsible for your data</h2>
+  <div class="summary">
+    <p class="summary-title">The short version</p>
+    <ul>
+      <li>This website sets no cookies, has no forms and doesn't track you.</li>
+      <li>We only collect what you send us: booking details and emails.</li>
+      <li>We never sell your data or use it for advertising.</li>
+      <li>You can ask us to see, correct or delete your data at any time.</li>
+    </ul>
+    <p class="summary-note">This summary helps you read the policy. The full text below is what applies.</p>
+  </div>
+
+  <h2>Who we are</h2>
   <p>
-    {site.name} is responsible for the personal data described here.
-    {site.address ? <> Our business address is {site.address}.</> : <Tbc>legal entity name and business address</Tbc>}
-    Contact us at <a href={`mailto:${site.email}`}>{site.email}</a>.
+    {site.name} is a trading name of Sri Hari Haran Sharma, a sole proprietor based in {site.base}. We decide how and
+    why your personal data is used, which makes us its controller (a “data fiduciary” under Indian law).
+    {site.address ? <>Our business address is {site.address}.</> : <>Our postal address is available on request.</>}
+  </p>
+  <p>
+    For any privacy question, request or complaint, email Hariharan at
+    <a href={`mailto:${site.email}`}>{site.email}</a>.
   </p>
 
-  <h2>This website</h2>
+  <h2>What we collect and why</h2>
+
+  <h3>When you visit this website</h3>
   <ul>
-    <li>This website does not set cookies and has no forms.</li>
+    <li>This website sets no cookies, has no forms and loads no third-party trackers. Our fonts are hosted on our own site.</li>
     <li>
-      It is hosted on GitHub Pages. GitHub may log technical data, such as IP addresses, when you visit. See GitHub's
-      privacy statement for details.
+      It's hosted on GitHub Pages. GitHub logs visitors' IP addresses for security purposes, under the
+      <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub Privacy Statement</a>.
+      We can't see these logs.
     </li>
     {
       analytics.plausibleEnabled ? (
         <li>
-          We use Plausible Analytics to count visits and clicks on booking links. Plausible is designed to work without
-          cookies or personal data.
+          We use Plausible Analytics to count visits and clicks on booking links. Plausible works without cookies and
+          doesn't identify you.
         </li>
       ) : (
-        <li>
-          We may use Plausible Analytics to count visits and clicks on booking links. Plausible is designed to work without
-          cookies. We will update this page when it is turned on.
-        </li>
+        <li>We don't use analytics. If we ever add it, we'll update this page first.</li>
       )
     }
   </ul>
 
-  <h2>Booking a call</h2>
+  <h3>When you book a call</h3>
+  <ul>
+    <li><strong>What:</strong> your name, email address, the time you choose and anything you add to the booking.</li>
+    <li><strong>Why:</strong> to hold the call and talk about your project.</li>
+    <li><strong>Legal basis:</strong> taking steps at your request before entering a contract.</li>
+    <li>
+      Bookings run on <a href="https://cal.com/privacy" rel="noopener">Cal.com</a>, which processes them for us under a
+      data-processing agreement.
+    </li>
+  </ul>
+
+  <h3>When you email us</h3>
+  <ul>
+    <li><strong>What:</strong> your email address, name and whatever you write.</li>
+    <li><strong>Why:</strong> to reply and to keep a record of our conversation.</li>
+    <li><strong>Legal basis:</strong> our legitimate interest in answering you, or your consent in sending it.</li>
+    <li>Our email is hosted by Hostinger.</li>
+  </ul>
+
+  <h3>When you become a client</h3>
+  <ul>
+    <li><strong>What:</strong> contact details for you and your team, invoices, payment records and project messages.</li>
+    <li><strong>Why:</strong> to deliver the work, bill for it and keep accounts.</li>
+    <li><strong>Legal basis:</strong> performing our contract with you, and complying with tax and accounting law.</li>
+  </ul>
+
+  <h3>Data inside your app</h3>
   <p>
-    Booking links take you to Cal.com, where you give your name, email address and any details you choose to share.
-    Cal.com handles that data under its own privacy policy, and we receive the booking details.
+    When we work on your app, we may see personal data about your users. That data belongs to you: we handle it only on
+    your instructions, as your processor, under the data-processing agreement in our <a href="/terms/">terms</a>. We
+    never put it into external AI tools, and we delete or return it at the end of the engagement on request. If you are
+    one of our client's users, please contact that company about your data first.
   </p>
 
-  <h2>Email</h2>
-  <p>If you email us, we keep your message and contact details to reply and to manage our work with you.</p>
+  <h2>How long we keep it</h2>
+  <ul>
+    <li>Booking details and emails that don't lead to work: up to 12 months after our last contact.</li>
+    <li>Client project records and messages: for the engagement, then up to 3 years in case of questions or claims.</li>
+    <li>Invoices and accounting records: as long as tax and accounting law requires, currently up to 8 years.</li>
+  </ul>
+  <p>After that, we delete the data or make it anonymous.</p>
 
-  <h2>Client work</h2>
+  <h2>Who we share it with</h2>
+  <p>We never sell your personal data or use it for advertising. We only share it with:</p>
+  <ul>
+    <li>the services that help us run Suitup: Cal.com for bookings, Hostinger for email and GitHub for hosting;</li>
+    <li>payment and accounting providers, when we invoice you;</li>
+    <li>professional advisers, such as accountants and lawyers, under a duty of confidentiality;</li>
+    <li>authorities, where the law requires it.</li>
+  </ul>
+
+  <h2>International transfers</h2>
   <p>
-    When we work on your app, we may have access to personal data held in it. We access it only as needed for the
-    agreed work, never put it into external AI tools, and delete or return it at the end of the engagement on request.
-    For UK clients, a data-processing agreement and international data-transfer terms apply where personal data is
-    involved.
+    Suitup is based in India, and our service providers may store data in other countries, including the United States.
+    When personal data from the UK or the European Economic Area is handled outside them, we rely on safeguards the
+    law recognises, such as standard contractual clauses or the UK International Data Transfer Agreement.
   </p>
 
-  <h2>Where we are based</h2>
+  <h2>How we protect it</h2>
   <p>
-    Suitup is based in India. If you are in the UK or another country, your data may be accessed from India.
-    <Tbc>transfer safeguards for UK and EU personal data</Tbc>
+    We use MFA on every account, least-privilege access and encrypted connections, and we keep personal data only
+    where we need it. If a breach affects your personal data, we tell you, and the relevant regulator where the law
+    requires it, without undue delay.
   </p>
-
-  <h2>Lawful basis and retention</h2>
-  <p><Tbc>lawful basis for each purpose, and how long each type of data is kept</Tbc></p>
 
   <h2>Your rights</h2>
+  <p>Depending on where you live, you can ask us to:</p>
+  <ul>
+    <li>give you a copy or summary of the personal data we hold about you;</li>
+    <li>correct or complete it;</li>
+    <li>delete it;</li>
+    <li>restrict how we use it, or object to our using it;</li>
+    <li>send it to you or another company in a common format;</li>
+    <li>withdraw consent, where we rely on it, without affecting what we did before.</li>
+  </ul>
   <p>
-    You can ask us for a copy of your personal data, or ask us to correct or delete it, by emailing
-    <a href={`mailto:${site.email}`}>{site.email}</a>.
-    <Tbc>full list of rights under UK GDPR and other applicable laws, and how to complain to a regulator</Tbc>
+    Under India's Digital Personal Data Protection Act, you can also nominate someone to exercise your rights if you
+    die or can't do so yourself.
+  </p>
+  <p>
+    Email <a href={`mailto:${site.email}`}>{site.email}</a> to use any of these rights. We reply within one month and
+    may ask you to confirm your identity first. There's no charge.
   </p>
 
+  <h2>Complaints</h2>
+  <p>
+    Please contact us first and we'll try to put it right. You can also complain to your data protection regulator:
+    in the UK, the <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">Information Commissioner's Office</a>;
+    in the EU, your local supervisory authority; in India, the Data Protection Board of India, once you've raised it
+    with us.
+  </p>
+
+  <h2>Children</h2>
+  <p>Our services are for businesses. We don't knowingly collect personal data from anyone under 18.</p>
+
   <h2>Changes to this policy</h2>
-  <p>We will update this page when the way we handle personal data changes, and change the date at the top.</p>
+  <p>
+    We update this page when the way we handle personal data changes, and change the date at the top. If a change
+    matters to current clients, we'll tell them directly.
+  </p>
 </Legal>

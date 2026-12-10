@@ -1,111 +1,247 @@
 ---
 /**
- * DRAFT terms of service. Built only from facts in docs/brief.md.
- * Everything a lawyer must decide is marked with <Tbc>. Review before setting legal.draft to false.
+ * Terms of service: plain-English terms for business clients.
+ * Prices come from src/config.ts. Update legal.lastUpdated there when this page changes.
  */
 import Legal from '../layouts/Legal.astro';
-import Tbc from '../components/Tbc.astro';
 import { site, prices, customBuild, formatPrice } from '../config';
 ---
 
 <Legal
-  title="Terms of Service (Draft) | Suitup"
-  description="Draft terms of service for Suitup: App Health Check, Production Readiness Audit, App Rescue Sprint and the monthly Engineering Partner plan. Under review."
+  title="Terms of Service | Suitup"
+  description="Terms of service for Suitup: the App Health Check, Production Readiness Audit, App Rescue Sprint and monthly Engineering Partner plan, in plain English."
   heading="Terms of service"
-  lead="These terms cover the engineering services Suitup provides to clients. Each engagement also has its own written scope."
+  lead="These terms cover the engineering services Suitup provides to businesses. Each engagement also has its own written scope."
 >
-  <h2>1. Who we are</h2>
+  <div class="summary">
+    <p class="summary-title">The short version</p>
+    <ul>
+      <li>We agree a written scope and price before any work starts.</li>
+      <li>You own the code we deliver once it's paid for.</li>
+      <li>Nothing reaches production without your approval.</li>
+      <li>We only security-test systems you own and have authorised in writing.</li>
+      <li>We keep your code and data confidential, and never put secrets or customer data into AI tools.</li>
+      <li>If something we delivered breaks within 30 days, we fix it free.</li>
+    </ul>
+    <p class="summary-note">This summary helps you read the terms. The full text below is what applies.</p>
+  </div>
+
+  <h2>1. About these terms</h2>
   <p>
-    These terms are between you, the client, and {site.name}.
-    {site.address ? <> Our business address is {site.address}.</> : <Tbc>legal entity name, registration details and business address</Tbc>}
-    You can contact us at <a href={`mailto:${site.email}`}>{site.email}</a>.
+    These terms are an agreement between you, the client, and {site.name}. {site.name} is a trading name of Sri Hari
+    Haran Sharma, a sole proprietor based in {site.base}.
+    {site.address ? <>Our business address is {site.address}.</> : <>Our postal address is available on request.</>}
+    You can reach us at <a href={`mailto:${site.email}`}>{site.email}</a>.
+  </p>
+  <p>
+    Our services are for businesses, not consumers. By booking or paying for a service, or by approving a written
+    scope, you confirm that you're acting for a business and that you can accept these terms on its behalf.
+  </p>
+  <p>
+    Each engagement is made up of these terms and a written scope (an email is enough), and any non-disclosure or
+    data-processing agreement we sign with you. If they conflict, the signed agreement wins, then the scope, then these
+    terms.
   </p>
 
   <h2>2. Our services</h2>
-  <p>We offer four services:</p>
   <ul>
     <li><strong>App Health Check</strong> ({formatPrice(prices.healthCheck)}): one app, prioritised risks, a short written report and a 20-minute walkthrough.</li>
-    <li><strong>Security and Production Readiness Audit</strong> ({formatPrice(prices.audit)}): authentication and access rules, database policies, secrets and API keys, and dependencies, with evidence-backed findings and a fix plan.</li>
-    <li><strong>App Rescue Sprint</strong> ({formatPrice(prices.rescue).replace('From', 'from')}): an agreed scope, fixes implemented as tested pull requests, staging verification and handover notes. Larger custom builds {formatPrice(customBuild).replace('From', 'from')}.</li>
-    <li><strong>Overnight Engineering Partner</strong> ({formatPrice(prices.partner).replace('From', 'from')}): 40 engineering hours a month, one active workstream, a named engineering contact and a daily progress update.</li>
+    <li><strong>Production Readiness Audit</strong> ({formatPrice(prices.audit)}): authentication and access rules, database policies, secrets and API keys, and dependencies, with evidence-backed findings and a fix plan.</li>
+    <li><strong>App Rescue Sprint</strong> ({formatPrice(prices.rescue).replace('From', 'from')}): an agreed scope, fixes delivered as tested pull requests, staging verification and handover notes. Larger custom builds {formatPrice(customBuild).replace('From', 'from')}.</li>
+    <li><strong>Engineering Partner</strong> ({formatPrice(prices.partner).replace('From', 'from')}): 40 engineering hours a month, one active workstream, a named engineering contact and a daily progress update.</li>
   </ul>
+  <p>We may also build or integrate CRMs and AI tools, under a scope agreed for that work.</p>
 
-  <h2>3. Scope</h2>
+  <h2>3. Scope and changes</h2>
   <p>
-    We agree a written scope with you before work starts. If the scope needs to change, we quote the change first and
-    only start that work once you agree.
+    We agree a written scope with you before work starts. If the work needs to change, we tell you what the change
+    costs and how it affects timing. We only start changed work once you agree in writing.
   </p>
 
-  <h2>4. Prices and payment</h2>
-  <p>
-    Prices exclude taxes. USD prices are set price points, not currency conversions. The App Health Check fee is
-    credited toward an Audit or Rescue Sprint booked within 30 days.
-  </p>
-  <p><Tbc>invoicing schedule, payment due dates, deposits and late payment terms</Tbc></p>
-
-  <h2>5. The monthly Engineering Partner plan</h2>
-  <p>
-    The plan includes 40 engineering hours each month. Unused hours don't roll over to the next month. You can cancel
-    with 30 days' notice.
-  </p>
-
-  <h2>6. Ownership of work</h2>
-  <p>
-    You own all code and work we deliver, subject to third-party licences. We work in your own GitHub and cloud
-    accounts.
-  </p>
-
-  <h2>7. Access, environments and releases</h2>
+  <h2>4. What we need from you</h2>
   <ul>
-    <li>We use least-privilege access, MFA on every account and separate access per engineer.</li>
-    <li>Changes are built and tested on staging. Nothing reaches production without your approval.</li>
-    <li>All access is removed at the end of the engagement.</li>
+    <li>Access to the repositories, accounts and environments the work needs, given in time.</li>
+    <li>Answers and decisions within a reasonable time. Delays on your side may move our delivery dates.</li>
+    <li>Current backups of your code and data. We work carefully, but backups are your responsibility.</li>
+    <li>Accurate information about your systems, including which ones you own or control.</li>
   </ul>
 
-  <h2>8. Security testing</h2>
+  <h2>5. Prices and payment</h2>
+  <ul>
+    <li>App Health Check and Production Readiness Audit: paid in full before work starts.</li>
+    <li>App Rescue Sprint: 50% before work starts and 50% on delivery.</li>
+    <li>Engineering Partner: paid monthly in advance.</li>
+  </ul>
   <p>
-    We carry out security testing only on systems you own and have authorised in writing. You confirm that you have
-    the right to authorise testing of any system you ask us to review.
+    Invoices are due within 7 days. Prices exclude taxes, and you pay any taxes, bank charges and transfer fees on
+    your side. USD prices are set price points, not currency conversions. If an invoice is overdue, we may pause work
+    until it's paid, after telling you first.
+  </p>
+  <p>The App Health Check fee is credited toward an Audit or Rescue Sprint booked within 30 days.</p>
+
+  <h2>6. Cancellations and refunds</h2>
+  <ul>
+    <li>If you cancel before work starts, we refund what you've paid in full.</li>
+    <li>If we can't do the work, or we cancel, we refund the full amount for any work not delivered.</li>
+    <li>
+      If you end fixed-scope work after it starts, you pay for the work done up to that point, and we hand over
+      everything completed so far.
+    </li>
+  </ul>
+
+  <h2>7. The Engineering Partner plan</h2>
+  <p>
+    The plan runs month to month. It includes 40 engineering hours each month on one active workstream. Unused hours
+    don't roll over. Either of us can cancel with 30 days' written notice, and the plan ends at the close of the
+    month in which notice expires.
   </p>
 
-  <h2>9. AI tools</h2>
+  <h2>8. Ownership and licences</h2>
+  <ul>
+    <li>
+      Once you've paid for it, you own the code and other work we create for you, and we transfer to you any rights
+      we hold in it. We work in your own GitHub and cloud accounts.
+    </li>
+    <li>
+      Open-source and other third-party components stay under their own licences. We tell you about any that come
+      with significant conditions.
+    </li>
+    <li>
+      We keep our general know-how and any tools or snippets we had before your engagement. Where these are part of
+      your deliverables, you get a permanent, free licence to use and change them as part of your product.
+    </li>
+  </ul>
+
+  <h2>9. Access, environments and releases</h2>
+  <ul>
+    <li>We use least-privilege access, MFA on every account and separate access for each engineer.</li>
+    <li>Changes are built and tested on staging. Nothing reaches production without your approval.</li>
+    <li>We remove all of our access at the end of the engagement.</li>
+  </ul>
+
+  <h2>10. Security testing</h2>
+  <ul>
+    <li>
+      We only security-test systems you own or control and have authorised in writing, within the scope you
+      approved. You confirm that you have the right to give that authorisation.
+    </li>
+    <li>We don't test third-party services, such as your hosting or database provider, beyond what their own rules allow.</li>
+    <li>
+      An audit reflects your systems at the time we review them. It reduces risk but cannot guarantee that no
+      vulnerabilities remain, especially after later changes.
+    </li>
+    <li>We keep findings confidential and share them only with you.</li>
+  </ul>
+
+  <h2>11. AI tools</h2>
   <p>
-    We do not put your code or confidential data into external AI tools without your written permission. We never put
-    secrets or customer data into them.
+    We use AI tools to help us work faster, and we review everything we deliver. We don't put your code or
+    confidential data into external AI tools without your written permission. We never put secrets, credentials or
+    customer data into them.
   </p>
 
-  <h2>10. Confidentiality</h2>
+  <h2>12. Confidentiality</h2>
   <p>
-    We sign a non-disclosure agreement before we access your code. At the end of the engagement, we delete or return
-    your data on request.
+    We each keep the other's confidential information private and use it only for the engagement. That includes your
+    code, data, credentials, business plans and our findings. This lasts during the engagement and for five years
+    after it ends, and for as long as the information remains a trade secret or a credential. It doesn't cover
+    information that is already public, or that the law or a regulator requires us to disclose. We sign a
+    non-disclosure agreement before we access your code, if you'd like one. At the end of the engagement, we delete or
+    return your data on request.
   </p>
 
-  <h2>11. Warranty</h2>
+  <h2>13. Data protection</h2>
   <p>
-    If something we delivered causes a regression within 30 days, we fix it at no extra charge.
-  </p>
-  <p><Tbc>what counts as a regression, and any exclusions</Tbc></p>
-
-  <h2>12. Handover</h2>
-  <p>
-    When work ends, we provide documentation, return or rotate credentials, and give you a summary of open issues.
+    When we handle personal data in your systems, we do so only on your instructions and for the agreed work. Where
+    the work involves personal data, we sign a data-processing agreement with you. For UK and EU clients, it includes
+    the required international data-transfer terms. Our <a href="/privacy/">privacy policy</a> explains how we handle
+    personal data of our own.
   </p>
 
-  <h2>13. Incidents</h2>
-  <p>If something goes wrong, we tell you the same day with what happened and what we're doing about it.</p>
-
-  <h2>14. Data protection</h2>
-  <p>
-    Where personal data is involved, we provide a data-processing agreement and international data-transfer terms for
-    UK clients. Our <a href="/privacy/">privacy policy</a> explains how we handle personal data.
-  </p>
+  <h2>14. Our warranty</h2>
+  <ul>
+    <li>We do the work with reasonable skill and care, in line with good industry practice.</li>
+    <li>
+      <strong>30-day regression warranty.</strong> If something we delivered stops working, or breaks something that
+      worked before, within 30 days of delivery, we fix it at no extra charge. This doesn't cover problems caused by
+      later changes made by you or others, by third-party services, or by work outside the agreed scope.
+    </li>
+    <li>
+      Apart from these promises, and to the extent the law allows, we don't give other warranties. For example, we
+      don't promise your app will be free of all bugs or vulnerabilities, or that third-party services will keep
+      working.
+    </li>
+  </ul>
 
   <h2>15. Liability</h2>
-  <p><Tbc>limitation of liability</Tbc></p>
+  <ul>
+    <li>
+      Our total liability for an engagement is limited to the fees you paid us for that engagement. For the
+      Engineering Partner plan, that means the fees you paid in the 12 months before the claim.
+    </li>
+    <li>
+      Neither of us is liable for indirect or consequential losses, such as lost profits, revenue, goodwill or data.
+      Restoring lost data from your backups is your responsibility.
+    </li>
+    <li>
+      Nothing in these terms limits liability for fraud, for death or personal injury caused by negligence, or for
+      anything else the law doesn't allow to be limited.
+    </li>
+  </ul>
+  <p>
+    You're responsible for claims arising from systems you asked us to test without the right to authorise it, or
+    from materials you gave us without the right to use them.
+  </p>
 
-  <h2>16. Termination</h2>
-  <p><Tbc>termination rights for fixed-scope work, and what is payable on termination</Tbc></p>
+  <h2>16. Incidents</h2>
+  <p>If something goes wrong in our work, we tell you the same day: what happened, and what we're doing about it.</p>
 
-  <h2>17. Governing law</h2>
-  <p><Tbc>governing law and jurisdiction</Tbc></p>
+  <h2>17. Ending an engagement</h2>
+  <p>
+    Either of us can end an engagement by written notice if the other seriously breaks these terms and doesn't fix it
+    within 14 days of being told. Payment terms for work done, and the sections on ownership, confidentiality, data
+    protection and liability, continue after an engagement ends.
+  </p>
+
+  <h2>18. Handover</h2>
+  <p>
+    When work ends, we provide documentation, return or help you rotate credentials, remove our access, and give you a
+    summary of open issues.
+  </p>
+
+  <h2>19. Our team</h2>
+  <p>
+    Work may be carried out by members of the Suitup team, who are bound by the same confidentiality and security
+    rules. We stay responsible for their work. Hariharan, Suitup's founder, is your named engineering contact.
+  </p>
+
+  <h2>20. Publicity</h2>
+  <p>We don't name you as a client or describe your project publicly without your written permission.</p>
+
+  <h2>21. Events outside our control</h2>
+  <p>
+    Neither of us is responsible for delays caused by events outside reasonable control, such as major outages, natural
+    disasters or government action. We'll tell each other promptly and work around the problem where we can.
+  </p>
+
+  <h2>22. Changes to these terms</h2>
+  <p>
+    We may update these terms. Changes apply to new engagements and scopes from the date shown at the top of this page,
+    not to work already agreed, unless you agree otherwise.
+  </p>
+
+  <h2>23. General</h2>
+  <ul>
+    <li>We work as independent contractors. Nothing here creates a partnership or employment.</li>
+    <li>Notices can be given by email to the addresses we use for the engagement.</li>
+    <li>Neither of us can transfer an engagement to someone else without the other's written consent.</li>
+    <li>If part of these terms can't be enforced, the rest still applies.</li>
+    <li>Not enforcing a right straight away doesn't mean giving it up.</li>
+  </ul>
+
+  <h2>24. Governing law and disputes</h2>
+  <p>
+    If a dispute comes up, we'll first try to settle it by talking in good faith for at least 30 days. These terms are
+    governed by the laws of India, and the courts at Hyderabad, Telangana, have exclusive jurisdiction.
+  </p>
 </Legal>

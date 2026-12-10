@@ -95,11 +95,11 @@ export function bookingUrl(offer?: OfferId): string {
 }
 
 /**
- * Legal pages are drafts until reviewed by a lawyer.
- * While true: a draft banner shows, the pages are noindex, and they are left out of the sitemap.
+ * Legal pages. Set draft to true to show a draft banner, noindex the pages and drop them from the sitemap.
+ * Update lastUpdated whenever the terms or privacy policy change.
  */
 export const legal = {
-  draft: true,
+  draft: false,
   lastUpdated: '10 December 2026',
   draftPaths: ['/terms/', '/privacy/'],
 } as const;

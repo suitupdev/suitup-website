@@ -81,8 +81,8 @@ for (const file of htmlFiles) {
     if (hash && path.endsWith('/') && !targetHtml.includes(`id="${hash}"`)) fail(`missing anchor: ${href}`);
   }
 
-  // Every booking link must carry the Plausible event class.
-  for (const a of html.match(/<a\b[^>]*href="https:\/\/cal\.com[^"]*"[^>]*>/g) ?? []) {
+  // Every booking link (our own cal.com/suitupdev pages) must carry the Plausible event class.
+  for (const a of html.match(/<a\b[^>]*href="https:\/\/cal\.com\/suitupdev[^"]*"[^>]*>/g) ?? []) {
     if (!a.includes('plausible-event-name=')) fail(`booking link without Plausible event: ${a.slice(0, 100)}`);
   }
 }
