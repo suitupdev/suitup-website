@@ -50,7 +50,7 @@ export const offers: Offer[] = [
   {
     id: 'rescue',
     name: 'App Rescue Sprint',
-    line: 'We fix what matters most, with tested pull requests and a handover report.',
+    line: 'I fix what matters most, with tested pull requests and a handover report.',
     price: formatPrice(prices.rescue),
     href: '/pricing/#rescue-sprint',
     anchor: 'rescue-sprint',

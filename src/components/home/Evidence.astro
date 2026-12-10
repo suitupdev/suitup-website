@@ -6,25 +6,27 @@ import ProofPack from '../ProofPack.astro';
 <section class="section" aria-labelledby="evidence-title">
   <div class="container grid">
     <div class="copy">
-      <div class="section-head">
-        <h2 id="evidence-title">Every fix arrives with a proof pack.</h2>
+      <div class="section-head" data-reveal>
+        <h2 id="evidence-title">Every fix arrives with a <em>proof pack.</em></h2>
         <p class="lead">
-          A tested pull request, what changed, how it was verified, and a clear status. Nothing reaches production
-          until you approve it.
+          A tested pull request, what changed, how I verified it, and a clear status. Nothing reaches production until
+          you approve it.
         </p>
       </div>
 
-      <article class="demo card">
+      <article class="demo card" data-reveal style="--d: 0.1s">
         <CircleDashed aria-hidden="true" />
         <h3>Public rescue demo, in progress</h3>
         <p class="muted">
-          We're auditing, fixing and testing an AI-built app in a public repository, so you can see the work before
-          you hire us. Results will be published here.
+          I'm auditing, fixing and testing an AI-built app in a public repository, so you can see my work before you hire
+          me. Results will be published here.
         </p>
       </article>
     </div>
 
-    <ProofPack />
+    <div data-reveal style="--d: 0.15s">
+      <ProofPack />
+    </div>
   </div>
 </section>
 

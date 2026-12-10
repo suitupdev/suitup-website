@@ -30,9 +30,9 @@ const rules = [
     <div class="container rows">
       {
         offers.map((o, i) => (
-          <article class="row" id={o.anchor} aria-labelledby={`${o.anchor}-title`}>
+          <article class="row" id={o.anchor} aria-labelledby={`${o.anchor}-title`} data-reveal>
             <div class="head">
-              <span class="step" aria-hidden="true">{i + 1}</span>
+              <span class="step" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <h2 id={`${o.anchor}-title`}>{o.name}</h2>
               <p class="price">{o.price}</p>
               <BookingLink offer={o.id} variant={i === 0 ? 'primary' : 'ghost'} size="sm" location={`pricing-${o.anchor}`}>
@@ -81,21 +81,17 @@ const rules = [
     align-content: start;
   }
   .step {
-    font-family: var(--font-head);
-    font-size: 1rem;
-    color: var(--text-2);
-    width: 2rem;
-    height: 2rem;
-    display: grid;
-    place-items: center;
-    border: var(--line);
-    border-radius: 50%;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--accent);
     margin-bottom: 0.75rem;
   }
   .price {
-    font-family: var(--font-head);
-    font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-size: clamp(1.875rem, 1.6rem + 1vw, 2.5rem);
+    font-weight: 400;
     letter-spacing: -0.02em;
     color: var(--text);
     margin-bottom: 0.75rem;

@@ -10,11 +10,11 @@ export interface FaqItem {
 
 /** Word for word from the brief, except where noted in the step notes. */
 export const homeFaq: FaqItem[] = [
-  { q: 'Who owns the code?', a: 'You do. We work in your repositories and accounts.' },
+  { q: 'Who owns the code?', a: 'You do. I work in your repositories and accounts.' },
   {
     q: 'How do you keep my app and data safe?',
     a: 'Written NDA, least-privilege access with MFA, staging first, and you approve every release.',
-    link: { href: '/security/', label: 'See our security page' },
+    link: { href: '/security/', label: 'See how I handle security' },
   },
   {
     q: 'Do you use AI tools on my code?',
@@ -22,16 +22,16 @@ export const homeFaq: FaqItem[] = [
   },
   {
     q: 'Do I need to rebuild my app?',
-    a: 'We assess honestly and tell you whether repair or rebuild makes more sense.',
+    a: "I assess honestly and tell you whether repair or rebuild makes more sense.",
   },
   {
     q: 'How does the time difference work?',
-    a: 'We make progress during your night and keep a daily overlap window for questions.',
+    a: 'I make progress during your night and keep a daily overlap window for questions.',
   },
   { q: 'Can I start small?', a: `Yes, with the ${formatPrice(prices.healthCheck)} Health Check.` },
   {
     q: 'Who will I work with?',
-    a: "Hariharan, Suitup's founder, as your named engineering contact.",
+    a: "Me: Hariharan, Suitup's founder, as your named engineering contact.",
   },
 ];
 

@@ -49,7 +49,9 @@ for (const file of htmlFiles) {
   if (h1s !== 1) fail(`has ${h1s} <h1> elements (must be 1)`);
 
   for (const img of html.match(/<img\b[^>]*>/g) ?? []) {
-    if (!/\balt="[^"]+"/.test(img)) fail(`image without alt text: ${img.slice(0, 80)}`);
+    // Empty alt is allowed only for images explicitly marked decorative.
+    const decorative = /\balt=""/.test(img) && /aria-hidden="true"/.test(img);
+    if (!decorative && !/\balt="[^"]+"/.test(img)) fail(`image without alt text: ${img.slice(0, 80)}`);
     if (!/\bwidth="\d+"/.test(img) || !/\bheight="\d+"/.test(img)) fail(`image without width/height: ${img.slice(0, 80)}`);
   }
 

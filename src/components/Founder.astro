@@ -1,52 +1,76 @@
 ---
+/**
+ * A short first-person note from the founder. Facts only: see founder in src/config.ts.
+ */
 import { ArrowUpRight } from '@lucide/astro';
-import { founder } from '../config';
+import { founder, site } from '../config';
 
 interface Props {
   title?: string;
   id?: string;
+  /** Load the photo immediately when it sits near the top of the page. */
+  eager?: boolean;
 }
-const { title = 'Meet your engineering partner', id = 'founder' } = Astro.props;
+const { title = `Hi, I’m ${founder.name}.`, id = 'founder', eager = false } = Astro.props;
 ---
 
 <section class="section" id={id} aria-labelledby={`${id}-title`}>
   <div class="container grid">
-    <img
-      class="photo"
-      src={founder.photo}
-      alt={founder.photoAlt}
-      width="840"
-      height="1050"
-      loading="lazy"
-      decoding="async"
-    />
+    <figure class="portrait" data-reveal>
+      <picture>
+        <source
+          type="image/webp"
+          srcset="/brand/founder-420.webp 420w, /brand/founder-640.webp 640w, /brand/founder-840.webp 840w"
+          sizes="(min-width: 900px) 440px, calc(100vw - 2.5rem)"
+        />
+        <img
+          src={founder.photo}
+          alt={founder.photoAlt}
+          width="840"
+          height="1050"
+          loading={eager ? 'eager' : 'lazy'}
+          fetchpriority={eager ? 'high' : 'auto'}
+          decoding="async"
+        />
+      </picture>
+    </figure>
 
-    <div class="copy">
-      <h2 id={`${id}-title`}>{title}</h2>
-      <p class="name">
-        {founder.name}
-        <span class="muted">{founder.role}</span>
-      </p>
-      <div class="bio">
-        {founder.bio.map((p) => <p>{p}</p>)}
+    <div class="note">
+      <h2 id={`${id}-title`} data-reveal>{title}</h2>
+      <div class="body" data-reveal style="--d: 0.1s">
+        <p>
+          I'm a full-stack engineer based in {site.base}, and the founder of Suitup. I currently do security audits,
+          fixes and feature work for an AI video startup. I've also worked on AI agent evaluation, and I contribute to
+          the open-source Twenty CRM.
+        </p>
+        <p>
+          Tools like Lovable, Bolt, Cursor and Supabase get a product live fast. I help founders make it ready for real
+          users: secured, tested and safe to keep building on.
+        </p>
+        <p>When you work with Suitup, you work with me, as your named engineering contact.</p>
       </div>
-      <ul class="links" role="list">
-        <li>
-          <a href={founder.github} class="text-link" rel="me noopener" target="_blank">
-            GitHub <ArrowUpRight aria-hidden="true" /><span class="visually-hidden"> (opens in a new tab)</span>
-          </a>
-        </li>
-        {
-          founder.linkedin && (
-            <li>
-              <a href={founder.linkedin} class="text-link" rel="me noopener" target="_blank">
-                LinkedIn <ArrowUpRight aria-hidden="true" />
-                <span class="visually-hidden"> (opens in a new tab)</span>
-              </a>
-            </li>
-          )
-        }
-      </ul>
+
+      <div class="sign" data-reveal style="--d: 0.2s">
+        <p class="name">{founder.name}</p>
+        <p class="role">{founder.fullName} · Founder, Suitup</p>
+        <ul class="links" role="list">
+          <li>
+            <a href={founder.github} class="text-link" rel="me noopener" target="_blank">
+              GitHub <ArrowUpRight aria-hidden="true" /><span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </li>
+          {
+            founder.linkedin && (
+              <li>
+                <a href={founder.linkedin} class="text-link" rel="me noopener" target="_blank">
+                  LinkedIn <ArrowUpRight aria-hidden="true" />
+                  <span class="visually-hidden"> (opens in a new tab)</span>
+                </a>
+              </li>
+            )
+          }
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -57,44 +81,52 @@ const { title = 'Meet your engineering partner', id = 'founder' } = Astro.props;
     gap: 3rem;
     align-items: center;
   }
-  .photo {
+  .portrait {
+    margin: 0;
+    max-width: 440px;
+  }
+  .portrait img {
     width: 100%;
-    max-width: 420px;
     aspect-ratio: 4 / 5;
     object-fit: cover;
     border-radius: var(--radius);
     border: var(--line);
     background: var(--surface);
   }
-  .copy {
+  .note {
     display: grid;
-    gap: 1.75rem;
-    max-width: 38rem;
+    gap: 2rem;
+    max-width: 36rem;
   }
-  .name {
+  .body {
+    display: grid;
+    gap: 1.25rem;
+    font-size: var(--fs-lead);
+    line-height: 1.65;
+    color: var(--text-2);
+  }
+  .body p:first-child {
+    color: var(--text);
+  }
+  .sign {
     display: grid;
     gap: 0.25rem;
-    font-family: var(--font-head);
-    font-size: 1.5rem;
-    font-weight: 600;
-    letter-spacing: -0.015em;
+    padding-top: 1.5rem;
+    border-top: var(--line);
   }
-  .name .muted {
-    font-family: var(--font-body);
-    font-size: 1rem;
-    font-weight: 400;
-    letter-spacing: 0;
+  .name {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 2rem;
+    line-height: 1.1;
   }
-  .bio {
-    display: grid;
-    gap: 1rem;
-    font-size: var(--fs-lead);
+  .role {
     color: var(--text-2);
-    line-height: 1.6;
+    font-size: var(--fs-small);
   }
   .links {
     list-style: none;
-    margin: 0;
+    margin: 0.75rem 0 0;
     padding: 0;
     display: flex;
     gap: 2rem;

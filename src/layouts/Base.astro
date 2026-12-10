@@ -5,8 +5,8 @@ import Footer from '../components/Footer.astro';
 import { site, analytics } from '../config';
 import { organization } from '../data/schema';
 // Preload the two fonts visible above the fold (latin subset only).
-import headFont from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
-import bodyFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import headFont from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
+import bodyFont from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 
 interface Props {
   /** Full <title>, under 60 characters. */
@@ -76,5 +76,8 @@ const imageUrl = new URL(image, site.url).href;
       <slot />
     </main>
     <Footer />
+    <script>
+      import '../scripts/motion.ts';
+    </script>
   </body>
 </html>

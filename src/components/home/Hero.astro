@@ -1,27 +1,46 @@
 ---
 import { ArrowRight } from '@lucide/astro';
 import BookingLink from '../BookingLink.astro';
+import { founder } from '../../config';
 
 const technologies = ['Lovable', 'Bolt', 'Cursor', 'Supabase', 'Next.js', 'Stripe'];
 ---
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="glow" aria-hidden="true"></div>
-  <div class="container inner">
-    <h1 id="hero-title">You built it with AI. We'll make it production-ready.</h1>
+  <div class="container">
+    <a class="byline" href="#founder">
+      <img src="/brand/founder-avatar.jpg" alt="" aria-hidden="true" width="96" height="96" />
+      <span>{founder.name}, founder of Suitup</span>
+    </a>
+
+    <h1 id="hero-title">You built it with AI. I’ll make it <em>production&#8209;ready.</em></h1>
+
     <p class="lead sub">
-      Real engineers for Lovable, Bolt, Cursor and Supabase apps that need to survive real users. Tested fixes, clear
+      I'm an engineer for Lovable, Bolt, Cursor and Supabase apps that need to survive real users. Tested fixes, clear
       reports, and you approve every release.
     </p>
+
     <div class="actions">
       <BookingLink offer="healthCheck" location="hero">Get your app checked</BookingLink>
-      <a href="#how-it-works" class="btn btn-ghost">See how we work <ArrowRight aria-hidden="true" /></a>
+      <a href="#how-it-works" class="btn btn-ghost">See how I work <ArrowRight aria-hidden="true" /></a>
     </div>
 
     <p class="tech">
-      <span class="tech-label">Technologies we work with<span class="visually-hidden">:</span></span>
+      <span class="tech-label">Technologies I work with<span class="visually-hidden">:</span></span>
       <span class="tech-list">
-        {technologies.map((t, i) => <span>{t}{i < technologies.length - 1 && <span class="sep" aria-hidden="true">/</span>}</span>)}
+        {
+          technologies.map((t, i) => (
+            <span>
+              {t}
+              {i < technologies.length - 1 && (
+                <span class="sep" aria-hidden="true">
+                  ·
+                </span>
+              )}
+            </span>
+          ))
+        }
       </span>
     </p>
   </div>
@@ -32,18 +51,18 @@ const technologies = ['Lovable', 'Bolt', 'Cursor', 'Supabase', 'Next.js', 'Strip
     position: relative;
     overflow: hidden;
     isolation: isolate;
-    padding-block: clamp(5rem, 3rem + 9vw, 11rem) clamp(4rem, 3rem + 5vw, 7rem);
+    padding-block: clamp(3.5rem, 2rem + 6vw, 8rem) clamp(4rem, 3rem + 5vw, 7rem);
   }
 
-  /* The one decorative animation on the site: a slow cyan glow, like a core powering on. */
+  /* The one ambient animation on the site: a slow cyan glow, like a core powering on. */
   .glow {
     position: absolute;
     z-index: -1;
-    top: -20%;
-    right: -15%;
-    width: min(1000px, 140vw);
+    top: -25%;
+    right: -18%;
+    width: min(1100px, 150vw);
     aspect-ratio: 1;
-    background: radial-gradient(closest-side, rgb(56 189 248 / 0.22), rgb(56 189 248 / 0.06) 55%, transparent 75%);
+    background: radial-gradient(closest-side, rgb(56 189 248 / 0.2), rgb(56 189 248 / 0.05) 55%, transparent 75%);
     opacity: 0.85;
     pointer-events: none;
   }
@@ -52,6 +71,25 @@ const technologies = ['Lovable', 'Bolt', 'Cursor', 'Supabase', 'Next.js', 'Strip
       animation:
         power-on 2.4s var(--ease) both,
         breathe 9s ease-in-out 2.4s infinite;
+    }
+    /* The headline sharpens into focus. It stays fully opaque, so it paints immediately. */
+    h1 {
+      animation: focus-in 1.1s var(--ease) both;
+    }
+    .byline,
+    .sub,
+    .actions,
+    .tech {
+      animation: rise 0.9s var(--ease) both;
+    }
+    .sub {
+      animation-delay: 0.15s;
+    }
+    .actions {
+      animation-delay: 0.25s;
+    }
+    .tech {
+      animation-delay: 0.4s;
     }
   }
   @keyframes power-on {
@@ -73,13 +111,58 @@ const technologies = ['Lovable', 'Bolt', 'Cursor', 'Supabase', 'Next.js', 'Strip
       opacity: 0.6;
     }
   }
+  @keyframes focus-in {
+    from {
+      filter: blur(12px);
+      transform: translateY(8px);
+    }
+    to {
+      filter: none;
+      transform: none;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .byline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 44px;
+    padding: 0.3125rem 1.125rem 0.3125rem 0.3125rem;
+    border: var(--line);
+    border-radius: 999px;
+    background: rgb(17 24 39 / 0.6);
+    color: var(--text-2);
+    font-size: var(--fs-small);
+    margin-bottom: clamp(2rem, 1.5rem + 2vw, 3rem);
+    transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .byline:hover {
+    text-decoration: none;
+    color: var(--text);
+    border-color: #374151;
+  }
+  .byline img {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+  }
 
   h1 {
-    max-width: 15ch;
+    max-width: 12ch;
   }
   .sub {
     margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
-    max-width: 36rem;
+    max-width: 34rem;
   }
   .actions {
     display: flex;
@@ -89,7 +172,7 @@ const technologies = ['Lovable', 'Bolt', 'Cursor', 'Supabase', 'Next.js', 'Strip
   }
 
   .tech {
-    margin-top: clamp(4rem, 3rem + 5vw, 7.5rem);
+    margin-top: clamp(4rem, 3rem + 5vw, 7rem);
     display: grid;
     gap: 0.75rem;
     color: var(--text-2);
@@ -101,10 +184,8 @@ const technologies = ['Lovable', 'Bolt', 'Cursor', 'Supabase', 'Next.js', 'Strip
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem 0;
-    font-family: var(--font-head);
-    font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
-    font-weight: 500;
-    letter-spacing: -0.01em;
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
     color: var(--text);
   }
   .sep {

@@ -12,14 +12,14 @@ const items: { q: string; a: string[] }[] = [
   {
     q: 'Who owns the code?',
     a: [
-      'You own all code and work we deliver, subject to third-party licences.',
-      'Work happens in your own GitHub and cloud accounts.',
+      'You own all code and work I deliver, subject to third-party licences.',
+      'I work in your own GitHub and cloud accounts.',
     ],
   },
   {
     q: 'Who gets access, and how?',
     a: [
-      'Least privilege: we ask only for the access a task needs.',
+      'Least privilege: I ask only for the access a task needs.',
       'MFA on every account, and separate access per engineer.',
       'All access is removed at the end of the engagement.',
     ],
@@ -39,18 +39,18 @@ const items: { q: string; a: string[] }[] = [
   },
   {
     q: 'How do you keep things confidential?',
-    a: ['We sign an NDA before code access.', 'Your data is deleted or returned at the end, on request.'],
+    a: ['I sign an NDA before I access your code.', 'Your data is deleted or returned at the end, on request.'],
   },
   {
     q: 'Who reviews the work?',
     a: [
-      'You have a named engineering contact: Hariharan, Suitup’s founder.',
-      'Self-reviewed by the founder, with automated tests and staging checks.',
+      'I do. I’m your named engineering contact, and I review my own work, with automated tests and staging checks.',
+      'There is no second reviewer yet. I’ll say so clearly if that changes.',
     ],
   },
   {
     q: 'Do you test systems you don’t own?',
-    a: ['No. Security testing only happens on systems you own and have authorised in writing.'],
+    a: ['No. I only security-test systems you own and have authorised in writing.'],
   },
   {
     q: 'What happens when the work ends?',
@@ -58,7 +58,7 @@ const items: { q: string; a: string[] }[] = [
   },
   {
     q: 'What if something goes wrong?',
-    a: ["We tell you the same day, with what happened and what we're doing about it."],
+    a: ["I tell you the same day, with what happened and what I'm doing about it."],
   },
 ];
 const title = 'Security, Code Ownership and Access | Suitup';
@@ -70,14 +70,14 @@ const jsonLd = [webPage('/security/', title, description, 'WebPage')];
 <Base {title} {description} {jsonLd}>
   <PageHeader
     title="Security and trust"
-    lead="You own the code, we work in your accounts with least-privilege access, and nothing reaches production without your approval. Here is what a careful founder should know before giving us access."
+    lead="You own the code, I work in your accounts with least-privilege access, and nothing reaches production without your approval. Here is what you should know before giving me access."
   />
 
   <section class="section" aria-label="Security answers">
     <div class="container rows">
       {
         items.map((item) => (
-          <div class="row">
+          <div class="row" data-reveal>
             <h2>{item.q}</h2>
             <div class="row-body">
               {item.a.map((p) => <p>{p}</p>)}
@@ -85,7 +85,7 @@ const jsonLd = [webPage('/security/', title, description, 'WebPage')];
           </div>
         ))
       }
-      <div class="row">
+      <div class="row" data-reveal>
         <h2>Legal and data protection</h2>
         <div class="row-body">
           <p>
@@ -93,7 +93,7 @@ const jsonLd = [webPage('/security/', title, description, 'WebPage')];
             {site.address && <> Business address: {site.address}.</>}
           </p>
           <p>
-            For UK clients, we provide a data-processing agreement and international data-transfer terms where personal
+            For UK clients, I provide a data-processing agreement and international data-transfer terms where personal
             data is involved.
           </p>
         </div>
