@@ -7,6 +7,11 @@ import FinalCta from '../components/FinalCta.astro';
 import { offers } from '../data/offers';
 import { pricingFaq } from '../data/faq';
 import { prices, formatPrice } from '../config';
+import { professionalService, faqPage, webPage } from '../data/schema';
+
+const title = 'Pricing: Cost to Fix a Lovable App | Suitup';
+const description = `Suitup pricing: App Health Check ${formatPrice(prices.healthCheck)}, Production Readiness Audit, App Rescue Sprint and a monthly engineering plan. Written scope first.`;
+const jsonLd = [webPage('/pricing/', title, description), professionalService(), faqPage(pricingFaq, '/pricing/')];
 
 const rules = [
   'Written scope before work starts; changes to scope are quoted first.',
@@ -15,10 +20,7 @@ const rules = [
 ];
 ---
 
-<Base
-  title="Pricing: Cost to Fix a Lovable App | Suitup"
-  description={`Suitup pricing: App Health Check ${formatPrice(prices.healthCheck)}, Production Readiness Audit, App Rescue Sprint and a monthly engineering plan. Written scope first.`}
->
+<Base {title} {description} {jsonLd}>
   <PageHeader
     title="Pricing"
     lead={`Four offers for AI-built apps, with prices published up front. Start with a ${formatPrice(prices.healthCheck)} App Health Check, then go further only when it's worth it.`}

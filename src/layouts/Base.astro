@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site, analytics } from '../config';
+import { organization } from '../data/schema';
 
 interface Props {
   /** Full <title>, under 60 characters. */
@@ -19,6 +20,8 @@ interface Props {
 const { title, description, image = '/og.png', jsonLd = [], noindex = false } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, site.url).href;
+// Organization is on every page; pages add their own nodes.
+const graph = [organization(), ...jsonLd];
 const imageUrl = new URL(image, site.url).href;
 ---
 
@@ -53,14 +56,7 @@ const imageUrl = new URL(image, site.url).href;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
 
-    {
-      jsonLd.length > 0 && (
-        <script
-          type="application/ld+json"
-          set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': jsonLd })}
-        />
-      )
-    }
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
 
     {
       analytics.plausibleEnabled && (

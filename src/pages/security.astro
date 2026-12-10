@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import FinalCta from '../components/FinalCta.astro';
+import { webPage } from '../data/schema';
 import { site } from '../config';
 
 /**
@@ -60,12 +61,13 @@ const items: { q: string; a: string[] }[] = [
     a: ["We tell you the same day, with what happened and what we're doing about it."],
   },
 ];
+const title = 'Security, Code Ownership and Access | Suitup';
+const description =
+  'How Suitup protects your app: you own the code, least-privilege access with MFA, staging first, NDA before code access, no AI tools without permission.';
+const jsonLd = [webPage('/security/', title, description, 'WebPage')];
 ---
 
-<Base
-  title="Security, Code Ownership and Access | Suitup"
-  description="How Suitup protects your app: you own the code, least-privilege access with MFA, staging first, NDA before code access, no AI tools without permission."
->
+<Base {title} {description} {jsonLd}>
   <PageHeader
     title="Security and trust"
     lead="You own the code, we work in your accounts with least-privilege access, and nothing reaches production without your approval. Here is what a careful founder should know before giving us access."

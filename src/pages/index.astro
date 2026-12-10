@@ -9,13 +9,18 @@ import Guarantees from '../components/home/Guarantees.astro';
 import Faq from '../components/Faq.astro';
 import FinalCta from '../components/FinalCta.astro';
 import { homeFaq } from '../data/faq';
+import { website, professionalService, person, faqPage, webPage } from '../data/schema';
 
-// Title and description are finalised in the SEO step (step 5).
+const title = 'AI App Rescue & Production Readiness | Suitup';
+const description =
+  'Real engineers for Lovable, Bolt, Cursor and Supabase apps that need to survive real users. Tested fixes, clear reports, and you approve every release.';
+const jsonLd = [website(), webPage('/', title, description), professionalService(), person(), faqPage(homeFaq, '/')];
 ---
 
 <Base
-  title="AI App Rescue & Production Readiness | Suitup"
-  description="Real engineers for Lovable, Bolt, Cursor and Supabase apps that need to survive real users. Tested fixes, clear reports, and you approve every release."
+  {title}
+  {description}
+  {jsonLd}
 >
   <Hero />
   <Evidence />

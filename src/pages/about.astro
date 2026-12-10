@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Founder from '../components/Founder.astro';
 import FinalCta from '../components/FinalCta.astro';
+import { webPage, person } from '../data/schema';
 import { site, links } from '../config';
 
 const why = [
@@ -11,12 +12,13 @@ const why = [
   { title: 'Client-owned code', body: 'We work in your repositories and accounts. You own what we deliver.' },
   { title: 'Overnight progress', body: 'Scoped tasks move forward during your night, with a daily overlap window for questions.' },
 ];
+const title = 'About Suitup | Founder-Led Engineering for AI-Built Apps';
+const description =
+  'Suitup is a founder-led engineering team based in Hyderabad, India. We secure, fix and extend apps built with Lovable, Bolt, Cursor and Supabase.';
+const jsonLd = [webPage('/about/', title, description, 'AboutPage'), person()];
 ---
 
-<Base
-  title="About Suitup | Founder-Led Engineering for AI-Built Apps"
-  description="Suitup is a founder-led engineering team based in Hyderabad, India. We secure, fix and extend apps built with Lovable, Bolt, Cursor and Supabase."
->
+<Base {title} {description} {jsonLd}>
   <PageHeader
     title="The engineering team behind AI-built startups"
     lead="Suitup secures, fixes and extends products built with tools like Lovable, Bolt, Cursor and Supabase, with tested changes, and you approve every release."
