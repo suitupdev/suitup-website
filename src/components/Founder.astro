@@ -1,21 +1,24 @@
 ---
 /**
- * A short first-person note from the founder. Facts only: see founder in src/config.ts.
+ * Meet the team: the founder's own first-person intro. Facts only: see founder in src/config.ts.
  */
 import { ArrowUpRight } from '@lucide/astro';
 import { founder } from '../config';
 
 interface Props {
   title?: string;
+  heading?: string;
   id?: string;
   /** Load the photo immediately when it sits near the top of the page. */
   eager?: boolean;
 }
-const { title = `Hi, I’m ${founder.name}.`, id = 'founder', eager = false } = Astro.props;
+const { title = `Hi, I’m ${founder.name}.`, heading = 'Meet the team', id = 'team', eager = false } = Astro.props;
 ---
 
 <section class="section" id={id} aria-labelledby={`${id}-title`}>
-  <div class="container grid">
+  <div class="container">
+    <h2 id={`${id}-title`} class="team-title">{heading}</h2>
+    <div class="grid">
     <figure class="portrait">
       <picture>
         <source
@@ -36,7 +39,7 @@ const { title = `Hi, I’m ${founder.name}.`, id = 'founder', eager = false } = 
     </figure>
 
     <div class="note">
-      <h2 id={`${id}-title`}>{title}</h2>
+      <h3 class="hello">{title}</h3>
       <div class="body">
         <p>I’m an AI-native builder, problem solver, open-source contributor, and founder of Suitup.</p>
         <p>
@@ -68,14 +71,21 @@ const { title = `Hi, I’m ${founder.name}.`, id = 'founder', eager = false } = 
         </ul>
       </div>
     </div>
+    </div>
   </div>
 </section>
 
 <style>
+  .team-title {
+    margin-bottom: clamp(2rem, 1.6rem + 1.6vw, 3rem);
+  }
   .grid {
     display: grid;
     gap: 3rem;
     align-items: center;
+  }
+  .hello {
+    font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
   }
   .portrait {
     margin: 0;
