@@ -1,0 +1,38 @@
+---
+/**
+ * Every booking link goes through here so it always gets the Plausible event.
+ * Uses Plausible's tagged-events classes: no custom JavaScript needed.
+ *
+ * Keep Cal.com as a plain link, never an embedded widget: the privacy policy says this
+ * site sets no cookies, and an embed would make that untrue.
+ */
+import { analytics, bookingUrl, type OfferId } from '../config';
+
+interface Props {
+  offer?: OfferId;
+  variant?: 'primary' | 'ghost';
+  size?: 'md' | 'sm';
+  class?: string;
+  /** Where on the page the click came from, sent as an event property. */
+  location?: string;
+}
+
+const { offer, variant = 'primary', size = 'md', class: extra = '', location = 'page' } = Astro.props;
+const eventName = analytics.bookingEvent.replace(/ /g, '+');
+const classes = [
+  'btn',
+  `btn-${variant}`,
+  size === 'sm' ? 'btn-sm' : '',
+  `plausible-event-name=${eventName}`,
+  `plausible-event-offer=${offer ?? 'general'}`,
+  `plausible-event-location=${location}`,
+  extra,
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+<a href={bookingUrl(offer)} class={classes} rel="noopener" target="_blank">
+  <slot />
+  <span class="visually-hidden"> (opens in a new tab)</span>
+</a>

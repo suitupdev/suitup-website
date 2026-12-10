@@ -1,0 +1,40 @@
+/* Design tokens from docs/brief.md "Design system" */
+:root {
+  /* Colour */
+  --bg: #0b0f17;
+  --surface: #111827;
+  --border: #1f2937;
+  --text: #e6edf3;
+  --text-2: #8b98a9;
+  --accent: #38bdf8;
+  --accent-ink: #0b0f17; /* text on cyan buttons */
+  --gold: #f5b841;
+
+  /* Type */
+  --font-head: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --fs-body: 1.0625rem; /* 17px */
+  --fs-lead: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem);
+  --fs-small: 0.9375rem;
+  --fs-h1: clamp(2.5rem, 1.6rem + 4.2vw, 5rem);
+  --fs-h2: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+  --fs-h3: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+
+  /* Layout */
+  --max: 1200px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section: 64px; /* mobile; desktop set below */
+  --radius: 12px;
+  --line: 1px solid var(--border);
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (min-width: 960px) {
+  :root {
+    --section: 128px;
+  }
+}

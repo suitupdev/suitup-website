@@ -1,0 +1,53 @@
+---
+/**
+ * Shield icon (from public/brand/shield-icon.svg) plus the "suitup." wordmark set in live text.
+ */
+interface Props {
+  size?: number;
+  wordmark?: boolean;
+}
+const { size = 28, wordmark = true } = Astro.props;
+---
+
+<span class="logo">
+  <svg
+    width={size}
+    height={size}
+    viewBox="128 120 256 316"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path
+      d="M128 168 L196 132 L256 252 L316 132 L384 168 L384 270 C384 340 330 390 256 424 C182 390 128 340 128 270 Z"
+      fill="#E6EDF3"></path>
+    <path d="M146 158 L168 146 L250 262 Z" fill="#0B0F17"></path>
+    <path d="M366 158 L344 146 L262 262 Z" fill="#0B0F17"></path>
+    <circle cx="256" cy="326" r="30" fill="#38BDF8"></circle>
+  </svg>
+  {
+    wordmark && (
+      <span class="wordmark">
+        suitup<span class="dot">.</span>
+      </span>
+    )
+  }
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: var(--text);
+  }
+  .wordmark {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1.375rem;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .dot {
+    color: var(--accent);
+  }
+</style>

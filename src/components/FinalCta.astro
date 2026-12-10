@@ -1,0 +1,28 @@
+---
+import BookingLink from './BookingLink.astro';
+import { prices, formatPrice } from '../config';
+---
+
+<section class="section final" aria-labelledby="final-title">
+  <div class="container inner">
+    <h2 id="final-title">Your app works. Let's make it ready for real users.</h2>
+    <BookingLink offer="healthCheck" location="final-cta">Get your app checked</BookingLink>
+    <p class="muted small">App Health Check: {formatPrice(prices.healthCheck)}, credited toward a fix.</p>
+  </div>
+</section>
+
+<style>
+  .inner {
+    display: grid;
+    justify-items: start;
+    gap: 2.5rem;
+  }
+  h2 {
+    font-size: clamp(2.25rem, 1.5rem + 3.4vw, 4.25rem);
+    max-width: 18ch;
+  }
+  .small {
+    margin-top: -1rem;
+    font-size: var(--fs-small);
+  }
+</style>

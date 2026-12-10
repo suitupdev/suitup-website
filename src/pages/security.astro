@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { site } from '../config';
+
+/**
+ * From the brief's "Trust and security" section. Only publish promises the team actually follows.
+ */
+const items: { q: string; a: string[] }[] = [
+  {
+    q: 'Who owns the code?',
+    a: [
+      'You own all code and work we deliver, subject to third-party licences.',
+      'Work happens in your own GitHub and cloud accounts.',
+    ],
+  },
+  {
+    q: 'Who gets access, and how?',
+    a: [
+      'Least privilege: we ask only for the access a task needs.',
+      'MFA on every account, and separate access per engineer.',
+      'All access is removed at the end of the engagement.',
+    ],
+  },
+  {
+    q: 'Can you change production?',
+    a: [
+      "Changes are built and tested on staging. Nothing reaches production without your approval.",
+    ],
+  },
+  {
+    q: 'Do you use AI tools on my code?',
+    a: [
+      "Your code and confidential data are not put into external AI tools without your written permission.",
+      'Secrets and customer data never are.',
+    ],
+  },
+  {
+    q: 'How do you keep things confidential?',
+    a: ['We sign an NDA before code access.', 'Your data is deleted or returned at the end, on request.'],
+  },
+  {
+    q: 'Who reviews the work?',
+    a: [
+      'You have a named engineering contact: Hariharan, Suitup’s founder.',
+      'Self-reviewed by the founder, with automated tests and staging checks.',
+    ],
+  },
+  {
+    q: 'Do you test systems you don’t own?',
+    a: ['No. Security testing only happens on systems you own and have authorised in writing.'],
+  },
+  {
+    q: 'What happens when the work ends?',
+    a: ['Documentation, credentials returned or rotated, and a summary of open issues.'],
+  },
+  {
+    q: 'What if something goes wrong?',
+    a: ["We tell you the same day, with what happened and what we're doing about it."],
+  },
+];
+---
+
+<Base
+  title="Security, Code Ownership and Access | Suitup"
+  description="How Suitup protects your app: you own the code, least-privilege access with MFA, staging first, NDA before code access, no AI tools without permission."
+>
+  <PageHeader
+    title="Security and trust"
+    lead="You own the code, we work in your accounts with least-privilege access, and nothing reaches production without your approval. Here is what a careful founder should know before giving us access."
+  />
+
+  <section class="section" aria-label="Security answers">
+    <div class="container rows">
+      {
+        items.map((item) => (
+          <div class="row">
+            <h2>{item.q}</h2>
+            <div class="row-body">
+              {item.a.map((p) => <p>{p}</p>)}
+            </div>
+          </div>
+        ))
+      }
+      <div class="row">
+        <h2>Legal and data protection</h2>
+        <div class="row-body">
+          <p>
+            {site.name} publishes its <a href="/terms/">terms of service</a> and <a href="/privacy/">privacy policy</a>.
+            {site.address && <> Business address: {site.address}.</>}
+          </p>
+          <p>
+            For UK clients, we provide a data-processing agreement and international data-transfer terms where personal
+            data is involved.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FinalCta />
+</Base>

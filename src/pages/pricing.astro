@@ -1,0 +1,132 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import BookingLink from '../components/BookingLink.astro';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { offers } from '../data/offers';
+import { pricingFaq } from '../data/faq';
+import { prices, formatPrice } from '../config';
+
+const rules = [
+  'Written scope before work starts; changes to scope are quoted first.',
+  'Security testing only on systems you own and have authorised in writing.',
+  'Prices exclude taxes; USD prices are set price points, not currency conversions.',
+];
+---
+
+<Base
+  title="Pricing: Cost to Fix a Lovable App | Suitup"
+  description={`Suitup pricing: App Health Check ${formatPrice(prices.healthCheck)}, Production Readiness Audit, App Rescue Sprint and a monthly engineering plan. Written scope first.`}
+>
+  <PageHeader
+    title="Pricing"
+    lead={`Four offers for AI-built apps, with prices published up front. Start with a ${formatPrice(prices.healthCheck)} App Health Check, then go further only when it's worth it.`}
+  />
+
+  <section class="section" aria-label="Offers">
+    <div class="container rows">
+      {
+        offers.map((o, i) => (
+          <article class="row" id={o.anchor} aria-labelledby={`${o.anchor}-title`}>
+            <div class="head">
+              <span class="step" aria-hidden="true">{i + 1}</span>
+              <h2 id={`${o.anchor}-title`}>{o.name}</h2>
+              <p class="price">{o.price}</p>
+              <BookingLink offer={o.id} variant={i === 0 ? 'primary' : 'ghost'} size="sm" location={`pricing-${o.anchor}`}>
+                {i === 0 ? 'Get your app checked' : 'Book a call'}
+              </BookingLink>
+            </div>
+            <div class="row-body">
+              <p class="line">{o.line}</p>
+              <ul class="ticks">
+                {o.includes.map((item) => <li>{item}</li>)}
+              </ul>
+              {o.terms && o.terms.map((t) => <p class="term">{t}</p>)}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="rules-title">
+    <div class="container rules">
+      <div>
+        <h2 id="rules-title">Rules for every offer</h2>
+      </div>
+      <div class="rules-body">
+        <ul class="ticks">
+          {rules.map((r) => <li>{r}</li>)}
+        </ul>
+        <div class="warranty card">
+          <h3>30-day regression warranty</h3>
+          <p class="muted">If something we delivered causes a regression within 30 days, we fix it at no extra charge.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={pricingFaq} title="Pricing questions" id="pricing-faq" />
+  <FinalCta />
+</Base>
+
+<style>
+  .head {
+    display: grid;
+    justify-items: start;
+    gap: 0.75rem;
+    align-content: start;
+  }
+  .step {
+    font-family: var(--font-head);
+    font-size: 1rem;
+    color: var(--text-2);
+    width: 2rem;
+    height: 2rem;
+    display: grid;
+    place-items: center;
+    border: var(--line);
+    border-radius: 50%;
+    margin-bottom: 0.75rem;
+  }
+  .price {
+    font-family: var(--font-head);
+    font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+  .line {
+    font-size: var(--fs-lead);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .ticks {
+    color: var(--text);
+  }
+  .term {
+    font-size: var(--fs-small);
+  }
+  .rules {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .rules-body {
+    display: grid;
+    gap: 2.5rem;
+    max-width: 42rem;
+  }
+  .warranty {
+    padding: 1.75rem;
+    display: grid;
+    gap: 0.625rem;
+  }
+  @media (min-width: 900px) {
+    .rules {
+      grid-template-columns: 5fr 7fr;
+      gap: 4rem;
+    }
+  }
+</style>

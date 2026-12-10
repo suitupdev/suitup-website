@@ -1,0 +1,111 @@
+---
+/**
+ * DRAFT terms of service. Built only from facts in docs/brief.md.
+ * Everything a lawyer must decide is marked with <Tbc>. Review before setting legal.draft to false.
+ */
+import Legal from '../layouts/Legal.astro';
+import Tbc from '../components/Tbc.astro';
+import { site, prices, customBuild, formatPrice } from '../config';
+---
+
+<Legal
+  title="Terms of Service (Draft) | Suitup"
+  description="Draft terms of service for Suitup: App Health Check, Production Readiness Audit, App Rescue Sprint and the monthly Engineering Partner plan. Under review."
+  heading="Terms of service"
+  lead="These terms cover the engineering services Suitup provides to clients. Each engagement also has its own written scope."
+>
+  <h2>1. Who we are</h2>
+  <p>
+    These terms are between you, the client, and {site.name}.
+    {site.address ? <> Our business address is {site.address}.</> : <Tbc>legal entity name, registration details and business address</Tbc>}
+    You can contact us at <a href={`mailto:${site.email}`}>{site.email}</a>.
+  </p>
+
+  <h2>2. Our services</h2>
+  <p>We offer four services:</p>
+  <ul>
+    <li><strong>App Health Check</strong> ({formatPrice(prices.healthCheck)}): one app, prioritised risks, a short written report and a 20-minute walkthrough.</li>
+    <li><strong>Security and Production Readiness Audit</strong> ({formatPrice(prices.audit)}): authentication and access rules, database policies, secrets and API keys, and dependencies, with evidence-backed findings and a fix plan.</li>
+    <li><strong>App Rescue Sprint</strong> ({formatPrice(prices.rescue).replace('From', 'from')}): an agreed scope, fixes implemented as tested pull requests, staging verification and handover notes. Larger custom builds {formatPrice(customBuild).replace('From', 'from')}.</li>
+    <li><strong>Overnight Engineering Partner</strong> ({formatPrice(prices.partner).replace('From', 'from')}): 40 engineering hours a month, one active workstream, a named engineering contact and a daily progress update.</li>
+  </ul>
+
+  <h2>3. Scope</h2>
+  <p>
+    We agree a written scope with you before work starts. If the scope needs to change, we quote the change first and
+    only start that work once you agree.
+  </p>
+
+  <h2>4. Prices and payment</h2>
+  <p>
+    Prices exclude taxes. USD prices are set price points, not currency conversions. The App Health Check fee is
+    credited toward an Audit or Rescue Sprint booked within 30 days.
+  </p>
+  <p><Tbc>invoicing schedule, payment due dates, deposits and late payment terms</Tbc></p>
+
+  <h2>5. The monthly Engineering Partner plan</h2>
+  <p>
+    The plan includes 40 engineering hours each month. Unused hours don't roll over to the next month. You can cancel
+    with 30 days' notice.
+  </p>
+
+  <h2>6. Ownership of work</h2>
+  <p>
+    You own all code and work we deliver, subject to third-party licences. We work in your own GitHub and cloud
+    accounts.
+  </p>
+
+  <h2>7. Access, environments and releases</h2>
+  <ul>
+    <li>We use least-privilege access, MFA on every account and separate access per engineer.</li>
+    <li>Changes are built and tested on staging. Nothing reaches production without your approval.</li>
+    <li>All access is removed at the end of the engagement.</li>
+  </ul>
+
+  <h2>8. Security testing</h2>
+  <p>
+    We carry out security testing only on systems you own and have authorised in writing. You confirm that you have
+    the right to authorise testing of any system you ask us to review.
+  </p>
+
+  <h2>9. AI tools</h2>
+  <p>
+    We do not put your code or confidential data into external AI tools without your written permission. We never put
+    secrets or customer data into them.
+  </p>
+
+  <h2>10. Confidentiality</h2>
+  <p>
+    We sign a non-disclosure agreement before we access your code. At the end of the engagement, we delete or return
+    your data on request.
+  </p>
+
+  <h2>11. Warranty</h2>
+  <p>
+    If something we delivered causes a regression within 30 days, we fix it at no extra charge.
+  </p>
+  <p><Tbc>what counts as a regression, and any exclusions</Tbc></p>
+
+  <h2>12. Handover</h2>
+  <p>
+    When work ends, we provide documentation, return or rotate credentials, and give you a summary of open issues.
+  </p>
+
+  <h2>13. Incidents</h2>
+  <p>If something goes wrong, we tell you the same day with what happened and what we're doing about it.</p>
+
+  <h2>14. Data protection</h2>
+  <p>
+    Where personal data is involved, we provide a data-processing agreement and international data-transfer terms for
+    UK clients. Our <a href="/privacy/">privacy policy</a> explains how we handle personal data.
+  </p>
+
+  <h2>15. Liability</h2>
+  <p><Tbc>limitation of liability</Tbc></p>
+
+  <h2>16. Termination</h2>
+  <p><Tbc>termination rights for fixed-scope work, and what is payable on termination</Tbc></p>
+
+  <h2>17. Governing law</h2>
+  <p><Tbc>governing law and jurisdiction</Tbc></p>
+</Legal>

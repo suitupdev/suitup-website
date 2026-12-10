@@ -1,0 +1,109 @@
+---
+import Logo from './Logo.astro';
+import { site, links } from '../config';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="top">
+      <div class="brand">
+        <a href="/" aria-label="Suitup home" class="home"><Logo size={32} /></a>
+        <p class="tagline">{site.tagline}</p>
+      </div>
+
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="/pricing/">Pricing</a></li>
+          <li><a href="/security/">Security</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a href={links.github} rel="me noopener" target="_blank">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          {links.linkedin && <li><a href={links.linkedin} rel="me noopener" target="_blank">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="bottom">
+      <p>© {year} {site.name}{site.address ? ` · ${site.address}` : ''}</p>
+      <ul>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: var(--line);
+    padding-block: 80px 40px;
+  }
+  .top {
+    display: grid;
+    gap: 3rem;
+  }
+  .home {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+  .home:hover {
+    text-decoration: none;
+  }
+  .tagline {
+    margin-top: 1.5rem;
+    font-family: var(--font-head);
+    font-size: clamp(2rem, 1.4rem + 2.5vw, 3.25rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  nav ul {
+    display: grid;
+    gap: 0.25rem;
+  }
+  a:not(.home) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--text-2);
+  }
+  a:not(.home):hover {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .bottom {
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    color: var(--text-2);
+    font-size: var(--fs-small);
+  }
+  .bottom ul {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 820px) {
+    .top {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+    nav ul {
+      grid-template-columns: repeat(2, auto);
+      column-gap: 3rem;
+    }
+  }
+</style>

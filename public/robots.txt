@@ -1,0 +1,15 @@
+# Search crawlers we want to be found by.
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# OpenAI search (used for ChatGPT search results), separate from GPTBot training.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://suitup.dev/sitemap-index.xml

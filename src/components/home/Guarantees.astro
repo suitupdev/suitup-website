@@ -1,0 +1,76 @@
+---
+import { ArrowRight, FolderGit2, KeyRound, FlaskConical, Bot, FileLock, RotateCcw } from '@lucide/astro';
+
+const promises = [
+  { icon: FolderGit2, title: 'You own the code', body: 'We work in your repositories and accounts.' },
+  { icon: KeyRound, title: 'Least-privilege access', body: 'MFA on every account, and all access removed when the engagement ends.' },
+  { icon: FlaskConical, title: 'Staging first', body: 'Nothing reaches production without your approval.' },
+  { icon: Bot, title: 'AI tools only with permission', body: 'Never with secrets or customer data.' },
+  { icon: FileLock, title: 'NDA before code access', body: 'Your data is deleted or returned at the end, on request.' },
+  {
+    icon: RotateCcw,
+    title: '30-day regression warranty',
+    body: 'If something we delivered causes a regression within 30 days, we fix it at no extra charge.',
+  },
+];
+---
+
+<section class="section" aria-labelledby="guarantees-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="guarantees-title">Security, ownership and guarantees</h2>
+      <p class="lead">What we promise before you give us access to your code.</p>
+    </div>
+
+    <ul class="grid" role="list">
+      {
+        promises.map(({ icon: Icon, title, body }) => (
+          <li>
+            <Icon aria-hidden="true" />
+            <h3>{title}</h3>
+            <p class="muted">{body}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <a href="/security/" class="text-link more">How we handle security <ArrowRight aria-hidden="true" /></a>
+  </div>
+</section>
+
+<style>
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2.5rem 3rem;
+  }
+  li {
+    display: grid;
+    gap: 0.625rem;
+    align-content: start;
+  }
+  li :global(svg) {
+    width: 22px;
+    height: 22px;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  h3 {
+    font-size: 1.1875rem;
+  }
+  .more {
+    margin-top: 3rem;
+  }
+  @media (min-width: 700px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1000px) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

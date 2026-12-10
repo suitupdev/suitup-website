@@ -1,0 +1,96 @@
+---
+import Base from './Base.astro';
+import { legal } from '../config';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  lead: string;
+}
+const { title, description, heading, lead } = Astro.props;
+---
+
+<Base title={title} description={description} noindex={legal.draft}>
+  <article class="container legal">
+    {
+      legal.draft && (
+        <aside class="draft" role="note" aria-label="Draft notice">
+          <strong>Draft for legal review.</strong> This page has not yet been reviewed by a lawyer and may change.
+          Items marked “To be confirmed” are not final.
+        </aside>
+      )
+    }
+    <header>
+      <h1>{heading}</h1>
+      <p class="lead">{lead}</p>
+      <p class="updated">Last updated: {legal.lastUpdated}</p>
+    </header>
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .legal {
+    max-width: calc(46rem + var(--gutter) * 2);
+    padding-block: clamp(3rem, 2rem + 4vw, 6rem) var(--section);
+  }
+  .draft {
+    margin-bottom: 3rem;
+    padding: 1.125rem 1.25rem;
+    border: 1px solid rgb(245 184 65 / 0.45);
+    border-radius: var(--radius);
+    background: rgb(245 184 65 / 0.06);
+    color: var(--text);
+    font-size: var(--fs-small);
+  }
+  .draft strong {
+    color: var(--gold);
+    font-weight: 600;
+  }
+  header {
+    display: grid;
+    gap: 1.5rem;
+    padding-bottom: 3rem;
+    margin-bottom: 3rem;
+    border-bottom: var(--line);
+  }
+  h1 {
+    font-size: clamp(2.5rem, 1.8rem + 3vw, 4rem);
+  }
+  .updated {
+    font-size: var(--fs-small);
+    color: var(--text-2);
+  }
+
+  .prose {
+    display: grid;
+    gap: 1.25rem;
+    color: var(--text-2);
+  }
+  .prose :global(h2) {
+    font-size: var(--fs-h3);
+    color: var(--text);
+    margin-top: 2.25rem;
+  }
+  .prose :global(ul) {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .prose :global(strong) {
+    color: var(--text);
+    font-weight: 500;
+  }
+  .prose :global(.tbc) {
+    display: inline;
+    padding: 0.125rem 0.375rem;
+    border-radius: 4px;
+    background: rgb(245 184 65 / 0.1);
+    color: var(--gold);
+    font-size: 0.9375rem;
+  }
+</style>

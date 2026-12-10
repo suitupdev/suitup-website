@@ -1,0 +1,186 @@
+---
+import Logo from './Logo.astro';
+import BookingLink from './BookingLink.astro';
+
+const nav = [
+  { href: '/pricing/', label: 'Pricing' },
+  { href: '/security/', label: 'Security' },
+  { href: '/about/', label: 'About' },
+];
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || path === href.replace(/\/$/, '');
+---
+
+<header class="site-header">
+  <div class="container bar">
+    <a href="/" class="home" aria-label="Suitup home">
+      <Logo />
+    </a>
+
+    <nav aria-label="Main" class="nav-desktop">
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <BookingLink offer="healthCheck" size="sm" location="header">Get your app checked</BookingLink>
+    </nav>
+
+    <details class="nav-mobile">
+      <summary aria-label="Menu">
+        <span class="bars" aria-hidden="true"></span>
+      </summary>
+      <nav aria-label="Main mobile" class="sheet">
+        <ul>
+          {
+            nav.map((item) => (
+              <li>
+                <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <BookingLink offer="healthCheck" location="header-mobile">Get your app checked</BookingLink>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(11 15 23 / 0.8);
+    backdrop-filter: saturate(140%) blur(12px);
+    -webkit-backdrop-filter: saturate(140%) blur(12px);
+    border-bottom: 1px solid transparent;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+  .home {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .home:hover {
+    text-decoration: none;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-desktop {
+    display: none;
+    align-items: center;
+    gap: 2.5rem;
+  }
+  .nav-desktop ul {
+    display: flex;
+    gap: 2rem;
+  }
+  .nav-desktop a:not(.btn),
+  .sheet a:not(.btn) {
+    color: var(--text-2);
+    font-size: 0.9375rem;
+    transition: color 0.2s var(--ease);
+  }
+  .nav-desktop a:not(.btn):hover,
+  .sheet a:not(.btn):hover,
+  [aria-current='page'] {
+    color: var(--text) !important;
+    text-decoration: none;
+  }
+
+  /* Mobile menu: native <details>, no JavaScript */
+  .nav-mobile summary {
+    list-style: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    border-radius: 8px;
+  }
+  .nav-mobile summary::-webkit-details-marker {
+    display: none;
+  }
+  .bars,
+  .bars::before,
+  .bars::after {
+    display: block;
+    width: 20px;
+    height: 1.5px;
+    background: var(--text);
+    transition: transform 0.2s var(--ease), opacity 0.2s var(--ease);
+  }
+  .bars {
+    position: relative;
+  }
+  .bars::before,
+  .bars::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+  .bars::before {
+    top: -6px;
+  }
+  .bars::after {
+    top: 6px;
+  }
+  .nav-mobile[open] .bars {
+    background: transparent;
+  }
+  .nav-mobile[open] .bars::before {
+    transform: translateY(6px) rotate(45deg);
+  }
+  .nav-mobile[open] .bars::after {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  .sheet {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 72px;
+    padding: 1.5rem var(--gutter) 2rem;
+    background: var(--bg);
+    border-bottom: var(--line);
+    display: grid;
+    gap: 1.5rem;
+  }
+  .sheet ul {
+    display: grid;
+  }
+  .sheet a:not(.btn) {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    font-size: 1.125rem;
+  }
+
+  @media (min-width: 820px) {
+    .nav-desktop {
+      display: flex;
+    }
+    .nav-mobile {
+      display: none;
+    }
+  }
+</style>

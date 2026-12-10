@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/home/Hero.astro';
+import Evidence from '../components/home/Evidence.astro';
+import Offers from '../components/home/Offers.astro';
+import HowItWorks from '../components/home/HowItWorks.astro';
+import Founder from '../components/Founder.astro';
+import Guarantees from '../components/home/Guarantees.astro';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { homeFaq } from '../data/faq';
+
+// Title and description are finalised in the SEO step (step 5).
+---
+
+<Base
+  title="AI App Rescue & Production Readiness | Suitup"
+  description="Real engineers for Lovable, Bolt, Cursor and Supabase apps that need to survive real users. Tested fixes, clear reports, and you approve every release."
+>
+  <Hero />
+  <Evidence />
+  <Offers />
+  <HowItWorks />
+  <Founder />
+  <Guarantees />
+  <Faq items={homeFaq} />
+  <FinalCta />
+</Base>

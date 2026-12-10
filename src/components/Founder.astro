@@ -1,0 +1,108 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import { founder } from '../config';
+
+interface Props {
+  title?: string;
+  id?: string;
+}
+const { title = 'Meet your engineering partner', id = 'founder' } = Astro.props;
+---
+
+<section class="section" id={id} aria-labelledby={`${id}-title`}>
+  <div class="container grid">
+    <img
+      class="photo"
+      src={founder.photo}
+      alt={founder.photoAlt}
+      width="720"
+      height="900"
+      loading="lazy"
+      decoding="async"
+    />
+
+    <div class="copy">
+      <h2 id={`${id}-title`}>{title}</h2>
+      <p class="name">
+        {founder.name}
+        <span class="muted">{founder.role}</span>
+      </p>
+      <div class="bio">
+        {founder.bio.map((p) => <p>{p}</p>)}
+      </div>
+      <ul class="links" role="list">
+        <li>
+          <a href={founder.github} class="text-link" rel="me noopener" target="_blank">
+            GitHub <ArrowUpRight aria-hidden="true" /><span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </li>
+        {
+          founder.linkedin && (
+            <li>
+              <a href={founder.linkedin} class="text-link" rel="me noopener" target="_blank">
+                LinkedIn <ArrowUpRight aria-hidden="true" />
+                <span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </li>
+          )
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+  .photo {
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius);
+    border: var(--line);
+    background: var(--surface);
+  }
+  .copy {
+    display: grid;
+    gap: 1.75rem;
+    max-width: 38rem;
+  }
+  .name {
+    display: grid;
+    gap: 0.25rem;
+    font-family: var(--font-head);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .name .muted {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  .bio {
+    display: grid;
+    gap: 1rem;
+    font-size: var(--fs-lead);
+    color: var(--text-2);
+    line-height: 1.6;
+  }
+  .links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 2rem;
+  }
+  @media (min-width: 900px) {
+    .grid {
+      grid-template-columns: 5fr 7fr;
+      gap: 6rem;
+    }
+  }
+</style>

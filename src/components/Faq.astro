@@ -1,0 +1,92 @@
+---
+import { Plus } from '@lucide/astro';
+import type { FaqItem } from '../data/faq';
+
+interface Props {
+  items: FaqItem[];
+  title?: string;
+  id?: string;
+}
+const { items, title = 'Questions founders ask', id = 'faq' } = Astro.props;
+---
+
+<section class="section" id={id} aria-labelledby={`${id}-title`}>
+  <div class="container grid">
+    <h2 id={`${id}-title`}>{title}</h2>
+    <div class="list">
+      {
+        items.map((item) => (
+          <details>
+            <summary>
+              <h3>{item.q}</h3>
+              <Plus aria-hidden="true" />
+            </summary>
+            <p class="muted">
+              {item.a}
+              {item.link && (
+                <>
+                  {' '}
+                  <a href={item.link.href}>{item.link.label}</a>.
+                </>
+              )}
+            </p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    gap: 3rem;
+  }
+  details {
+    border-bottom: var(--line);
+  }
+  details:first-child {
+    border-top: var(--line);
+  }
+  summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 72px;
+    padding-block: 1.25rem;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary h3 {
+    font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+    font-weight: 500;
+  }
+  summary :global(svg) {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: var(--text-2);
+    transition: transform 0.25s var(--ease);
+  }
+  details[open] summary :global(svg) {
+    transform: rotate(45deg);
+  }
+  summary:hover h3 {
+    color: var(--accent);
+  }
+  details p {
+    padding-bottom: 1.75rem;
+    max-width: 40rem;
+    font-size: 1.0625rem;
+  }
+  @media (min-width: 900px) {
+    .grid {
+      grid-template-columns: 5fr 7fr;
+      gap: 6rem;
+    }
+  }
+</style>
