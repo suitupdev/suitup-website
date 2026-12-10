@@ -1,8 +1,10 @@
 ---
 /**
- * Case study: real work for an AI video startup, shown as small charts built from real facts only.
- * Described by problem type (no code, data or client name). Name the client only once they approve it in writing.
+ * Case study: Shoowai, shown as small charts built from real facts only, described by problem type (no code or data).
+ * Client name, link and quote approved in writing by Marianna Obino, Founder & Director of Shoowai. Keep the quote word for word.
  */
+import { ArrowUpRight } from '@lucide/astro';
+
 const fixes = [
   { area: 'Private user data', before: 'Visible to other users', after: 'Owner and admins only' },
   { area: 'Account settings', before: 'Editable beyond what the app allows', after: 'Locked to what the app uses' },
@@ -15,11 +17,15 @@ const roles = ['Guest', 'Signed in', 'Second account'];
 <section class="section case" id="recent-work" aria-labelledby="case-title">
   <div class="container">
     <div class="section-head">
-      <h2 id="case-title">Recent work: security and features for an AI video startup</h2>
+      <h2 id="case-title">Recent work: Shoowai</h2>
       <p class="lead">
-        A marketplace where creators show their work and get hired. We audited and secured the app, then kept building
-        new features on it, with no rebuild. Ongoing since October 2026.
+        <a href="https://shoowai.com/" rel="noopener" target="_blank">Shoowai<span class="visually-hidden"> (opens in a new tab)</span></a>
+        is a platform where AI creators show their video work and get hired. We audited and secured the app, then kept
+        building new features on it, with no rebuild. Ongoing since October 2026.
       </p>
+      <a class="text-link visit" href="https://shoowai.com/" rel="noopener" target="_blank"
+        >Visit shoowai.com <ArrowUpRight aria-hidden="true" /><span class="visually-hidden"> (opens in a new tab)</span></a
+      >
     </div>
 
     <div class="board">
@@ -93,10 +99,45 @@ const roles = ['Guest', 'Signed in', 'Second account'];
         </div>
       </div>
     </div>
+
+    <figure class="quote">
+      <blockquote>
+        <p>
+          “Working with Hari has been an absolute pleasure. He’s an exceptionally talented and skilled developer, with an
+          impressive ability to understand complex problems and find smart, effective solutions. What I appreciate most is
+          his professionalism, reliability and attention to detail. He consistently delivers high-quality work, always
+          respects deadlines and estimated timelines, and communicates clearly throughout every project. He’s proactive,
+          patient, trustworthy and genuinely cares about the success of what we’re building. It’s rare to find someone who
+          combines such strong technical skills with this level of dedication and professionalism. I couldn’t ask for a
+          better developer!”
+        </p>
+      </blockquote>
+      <figcaption><strong>Marianna Obino</strong>, Founder &amp; Director, Shoowai</figcaption>
+    </figure>
   </div>
 </section>
 
 <style>
+  .visit {
+    margin-top: 1.25rem;
+  }
+  .quote {
+    margin: clamp(2.5rem, 2rem + 2vw, 4rem) 0 0;
+    padding-top: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+    border-top: var(--line-strong);
+    display: grid;
+    gap: 1.25rem;
+  }
+  .quote blockquote {
+    margin: 0;
+    max-width: 52rem;
+    font-size: var(--fs-lead);
+    line-height: 1.55;
+  }
+  .quote figcaption {
+    margin: 0;
+    font-size: var(--fs-small);
+  }
   .board {
     margin-top: clamp(2rem, 1.6rem + 1.6vw, 3rem);
     display: grid;
@@ -224,7 +265,24 @@ const roles = ['Guest', 'Signed in', 'Second account'];
   }
 
   @media (min-width: 1000px) {
-    .board {
+    .quote {
+    margin: clamp(2.5rem, 2rem + 2vw, 4rem) 0 0;
+    padding-top: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+    border-top: var(--line-strong);
+    display: grid;
+    gap: 1.25rem;
+  }
+  .quote blockquote {
+    margin: 0;
+    max-width: 52rem;
+    font-size: var(--fs-lead);
+    line-height: 1.55;
+  }
+  .quote figcaption {
+    margin: 0;
+    font-size: var(--fs-small);
+  }
+  .board {
       grid-template-columns: 7fr 5fr;
     }
   }
