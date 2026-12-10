@@ -1,14 +1,40 @@
 ---
 /** Technologies, not clients: the label must always say so. */
-const technologies = ['Lovable', 'Bolt', 'Cursor', 'Supabase', 'Next.js', 'React', 'Stripe'];
+import { tech, techId } from '../../data/tech';
+
+const size = 28;
+const items = tech.map((t) => {
+  const [, , w, h] = t.viewBox.split(' ').map(Number);
+  return {
+    ...t,
+    id: techId(t.name),
+    width: Math.round((size * w) / h),
+    height: size,
+  };
+});
 ---
 
 <section class="band" aria-labelledby="tech-title">
   <div class="container">
     <h2 id="tech-title" class="title">Technologies we work with</h2>
-    <ul role="list">
-      {technologies.map((t) => <li>{t}</li>)}
-    </ul>
+  </div>
+  <div class="viewport">
+    <div class="track">
+      {
+        [0, 1].map((copy) => (
+          <ul role="list" aria-hidden={copy === 1 ? 'true' : undefined}>
+            {items.map((t) => (
+              <li>
+                <svg width={t.width} height={t.height} fill="currentColor" aria-hidden="true" focusable="false">
+                  <use href={`/brand/tech.svg#${t.id}`} />
+                </svg>
+                <span>{t.name}</span>
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
   </div>
 </section>
 
@@ -25,18 +51,65 @@ const technologies = ['Lovable', 'Bolt', 'Cursor', 'Supabase', 'Next.js', 'React
     line-height: 1.3;
     color: var(--text-2);
   }
+
+  .viewport {
+    margin-top: 1.75rem;
+    overflow: hidden;
+  }
+  .track {
+    display: flex;
+    width: max-content;
+    animation: flow 40s linear infinite;
+  }
+  .viewport:hover .track {
+    animation-play-state: paused;
+  }
   ul {
     list-style: none;
-    margin: 1.5rem 0 0;
-    padding: 0;
+    margin: 0;
+    padding: 0 0 0 3.5rem;
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 2.5rem;
+    align-items: center;
+    gap: 3.5rem;
   }
   li {
-    font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
     font-weight: 700;
     letter-spacing: -0.02em;
-    line-height: 1.1;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  svg {
+    flex: none;
+  }
+
+  @keyframes flow {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* No motion: a still, wrapping row aligned with the page, and only one copy. */
+  @media (prefers-reduced-motion: reduce) {
+    .viewport {
+      max-width: calc(var(--max) + var(--gutter) * 2);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+    .track {
+      animation: none;
+      width: auto;
+    }
+    ul {
+      flex-wrap: wrap;
+      padding: 0;
+      gap: 1.25rem 2.5rem;
+    }
+    ul[aria-hidden='true'] {
+      display: none;
+    }
   }
 </style>
