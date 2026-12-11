@@ -54,6 +54,9 @@ export interface TeamMember {
   focus: string;
   github?: string;
   linkedin?: string;
+  /** Square photo, 560x560. Supply photoAlt with it. Members without one show no image. */
+  photo?: string;
+  photoAlt?: string;
 }
 
 export const team: TeamMember[] = [
@@ -61,6 +64,8 @@ export const team: TeamMember[] = [
     name: 'Wasif Ahmed',
     role: 'Full-stack engineer, security audits',
     focus: 'Works across the whole stack and deep in the internals of client apps, and runs our security audits.',
+    photo: '/brand/team/wasif-ahmed.jpg',
+    photoAlt: 'Wasif Ahmed, full-stack engineer at Suitup',
   },
   {
     name: 'Pavan',
