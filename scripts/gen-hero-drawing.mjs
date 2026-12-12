@@ -100,18 +100,36 @@ function lock(x0, n = 5, pitch = 26) {
     d += ` L${f(cx)},${f(sBot)}`;
     parts.push(path(d, `fill="none" ${stroke(W.fine)}`));
     parts.push(rect(cx - 5, sBot, cx + 5, -RI, PART)); // driver pin
-    parts.push(path(`M${f(cx - 5)},${f(-RI)} V${f(-RI + L - 4)} L${f(cx)},${f(-RI + L)} L${f(cx + 5)},${f(-RI + L - 4)} V${f(-RI)} Z`, PART)); // key pin
+    parts.push(path(`M${f(cx - 5)},${f(-RI)} V${f(-RI + L - 2.5)} L${f(cx - 2.5)},${f(-RI + L)} H${f(cx + 2.5)} L${f(cx + 5)},${f(-RI + L - 2.5)} V${f(-RI)} Z`, PART)); // key pin, its 90-degree tip seated in the cut
     keyTop.push([cx, -RI + L]);
   }
-  // The key blade: its top edge follows the pins, with V cuts between them.
-  let kd = `M${f(x0 - 70)},${f(8)} L${f(x0 - 70)},${f(-RI + 18)} L${f(x0 - 22)},${f(-RI + 18)}`;
+  // The key blade, drawn like a machinist's profile: a 90-degree V cut under each pin, with a small
+  // flat root where the pin tip rests, ridges where neighbouring cuts meet (never above the uncut
+  // blade), a stop shoulder at the bow end, a chamfered tip and two warding grooves.
+  const uncut = -RI + 6; // top of the blade before any cut
+  const bottom = 10;
+  const root = 2.5; // half-width of the flat at the bottom of each cut
+  const sx = x0 - 34; // shoulder
+  const pts = [[x0 - 72, bottom], [x0 - 72, -RI + 1], [sx, -RI + 1], [sx, uncut]];
+  const toUncut = (x, y, dir) => [x + dir * (y - uncut), uncut]; // 45-degree flank up to the blade top
+  pts.push(toUncut(keyTop[0][0] - root, keyTop[0][1], -1));
   keyTop.forEach(([cx, y], i) => {
-    kd += ` L${f(cx - 8)},${f(y)} L${f(cx + 8)},${f(y)}`;
-    if (i < keyTop.length - 1) kd += ` L${f(cx + pitch / 2)},${f(Math.max(y, keyTop[i + 1][1]) + 6)}`;
+    pts.push([cx - root, y], [cx + root, y]);
+    if (i < keyTop.length - 1) {
+      const [nx, ny] = keyTop[i + 1];
+      const a = cx + root, b = nx - root;
+      const rx = (y - ny + a + b) / 2; // where the two rising flanks meet
+      const ry = y - (rx - a);
+      if (ry >= uncut) pts.push([rx, ry]);
+      else pts.push(toUncut(a, y, 1), toUncut(b, ny, -1));
+    }
   });
-  kd += ` L${f(x1 + 22)},${f(-RI + 18)} L${f(x1 + 30)},${f(-2)} L${f(x1 + 30)},${f(8)} Z`;
-  const key = path(kd, `fill="#f1f2ed" ${stroke()}`);
-  const grooves = line(x0 - 66, 0, x1 + 20, 0, stroke(W.fine, INK, 0.45));
+  const [lx, ly] = keyTop[keyTop.length - 1];
+  const tipX = x1 + 34;
+  pts.push(toUncut(lx + root, ly, 1), [tipX - 12, uncut], [tipX, uncut + 12], [tipX, bottom]);
+  const key = path('M' + pts.map(([x, y]) => `${f(x)},${f(y)}`).join(' L') + ' Z', `fill="#f1f2ed" ${stroke()}`);
+  const grooves =
+    line(x0 - 66, -2, tipX - 6, -2, stroke(W.fine, INK, 0.45)) + line(x0 - 66, 4, tipX - 4, 4, stroke(W.fine, INK, 0.45));
   const shear = line(x0 - 22, -RI, x1 + 22, -RI, `stroke="${EM}" stroke-width="2"`);
   return housing + parts.join('') + key + grooves + shear;
 }
