@@ -10,7 +10,7 @@ import { analytics, bookingUrl, type OfferId } from '../config';
 
 interface Props {
   offer?: OfferId;
-  variant?: 'primary' | 'ghost' | 'light';
+  variant?: 'primary' | 'ghost' | 'light' | 'text';
   size?: 'md' | 'sm';
   class?: string;
   /** Where on the page the click came from, sent as an event property. */
@@ -20,9 +20,7 @@ interface Props {
 const { offer, variant = 'primary', size = 'md', class: extra = '', location = 'page' } = Astro.props;
 const eventName = analytics.bookingEvent.replace(/ /g, '+');
 const classes = [
-  'btn',
-  `btn-${variant}`,
-  size === 'sm' ? 'btn-sm' : '',
+  ...(variant === 'text' ? ['text-link'] : ['btn', `btn-${variant}`, size === 'sm' ? 'btn-sm' : '']),
   `plausible-event-name=${eventName}`,
   `plausible-event-offer=${offer ?? 'general'}`,
   `plausible-event-location=${location}`,
@@ -33,6 +31,4 @@ const classes = [
 ---
 
 <a href={bookingUrl(offer)} class={classes} rel="noopener" target="_blank">
-  <slot />
-  <span class="visually-hidden"> (opens in a new tab)</span>
-</a>
+  <slot /><span class="visually-hidden"> (opens in a new tab)</span></a>

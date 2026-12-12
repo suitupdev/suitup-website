@@ -12,16 +12,16 @@ const why = [
   { title: 'Client-owned code', body: 'We work in your repositories and accounts. You own what we deliver.' },
   { title: 'Overnight progress', body: 'Scoped tasks move forward during your night, with a daily overlap window for questions.' },
 ];
-const title = 'About Suitup | Founder-Led Engineering for AI-Built Apps';
+const title = 'About Suitup | Founder-Led Engineering Studio';
 const description =
-  'Suitup is a founder-led team, run by Hariharan from Hyderabad, India. We secure, fix and extend apps built with Lovable, Bolt, Cursor and Supabase.';
+  'Suitup is an independent engineering studio led by Hariharan in Hyderabad, India. We design, build and secure software for founders and businesses.';
 const jsonLd = [webPage('/about/', title, description, 'AboutPage'), person()];
 ---
 
 <Base {title} {description} {jsonLd}>
   <PageHeader
     title="About Suitup"
-    lead="Suitup is a founder-led team. We secure, fix and extend products built with tools like Lovable, Bolt, Cursor and Supabase, with tested changes, and you approve every release."
+    lead="Suitup is a small, founder-led engineering studio. We design, build and secure software, test every change, and nothing reaches production without your approval."
   />
 
   <Founder id="about-founder" eager showTeam />
@@ -35,12 +35,12 @@ const jsonLd = [webPage('/about/', title, description, 'AboutPage'), person()];
             Founders and CTOs of teams of 1 to 15 people, with no dedicated engineer or an overloaded one.
           </p>
           <p>
-            Your product is a live SaaS or AI web app built with Lovable, Bolt, Cursor, React or Supabase, with paying
-            users, early revenue or funding.
+            Some are starting a new product. Others run a live SaaS or AI web app, often built with React, Supabase or
+            tools like Lovable, Bolt and Cursor, with paying users, early revenue or funding.
           </p>
           <p>
-            Usually something has changed: an upcoming launch, bugs, security worries, customer complaints or a growing
-            backlog.
+            Usually something has changed: a new idea to build, an upcoming launch, security worries, customer complaints or
+            a growing backlog.
           </p>
         </div>
       </div>
@@ -65,8 +65,7 @@ const jsonLd = [webPage('/about/', title, description, 'AboutPage'), person()];
             {site.name} is a small team led by its founder, Hariharan, from {site.base}. Every change is reviewed
             before it reaches you, with automated tests and staging checks.
           </p>
-          <p>For existing clients, we can also help with CRMs, AI agents and data work.</p>
-        </div>
+                  </div>
       </div>
 
       <div class="row">

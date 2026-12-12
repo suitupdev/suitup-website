@@ -1,0 +1,141 @@
+---
+import { ArrowRight, ArrowUpRight } from '@lucide/astro';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import BookingLink from '../components/BookingLink.astro';
+import { webPage } from '../data/schema';
+import { site, prices, customBuild, formatPrice, overlapHours } from '../config';
+
+/**
+ * The general enquiry route. Every option is a plain email to the founder, except the App Health Check,
+ * which is a paid, fixed-price review booked on Cal.com and is labelled as such. No forms: the privacy
+ * policy says the site has none.
+ */
+const mail = (subject: string, body: string) =>
+  `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+const enquiries = [
+  {
+    id: 'project',
+    title: 'A new product or feature',
+    text: `A first version of a product, or new features on one you already run. Send a few lines on what you want to build, who it is for and when you need it. We reply with questions or a time to talk, then a written scope and quote. Custom builds ${formatPrice(customBuild).replace('From', 'from')}.`,
+    href: mail('New project', 'What we want to build:\n\nWho it is for:\n\nTimeline:\n\nAnything already built (links welcome):\n'),
+    action: 'Email us about a project',
+  },
+  {
+    id: 'security',
+    title: 'Security and production readiness',
+    text: `A review of authentication and access rules, database policies, secrets and API keys, and dependencies, with evidence-backed findings and a fix plan. The Production Readiness Audit is ${formatPrice(prices.audit)}.`,
+    href: mail('Security and production readiness', 'The product:\n\nWhat worries us:\n\nWhen we plan to launch:\n'),
+    action: 'Email us about security',
+  },
+  {
+    id: 'integrations',
+    title: 'AI integrations or a custom CRM',
+    text: 'Models and automation inside your product, or a CRM built around how your team sells. Scoped and quoted in writing after a call.',
+    href: mail('AI integration or CRM', 'What we want to build or connect:\n\nTools we use today:\n'),
+    action: 'Email us about an integration',
+  },
+  {
+    id: 'ongoing',
+    title: 'Ongoing engineering',
+    text: `40 engineering hours a month on your backlog, with a daily progress update and a named engineering contact. ${formatPrice(prices.partner)}.`,
+    href: mail('Ongoing engineering', 'The product:\n\nWhat is on the backlog:\n'),
+    action: 'Email us about ongoing work',
+  },
+];
+
+const title = 'Discuss Your Project | Suitup';
+const description =
+  'Start a conversation with Suitup about a new product, security work, AI integrations or ongoing engineering, or book the fixed-price App Health Check.';
+const jsonLd = [webPage('/contact/', title, description, 'ContactPage')];
+---
+
+<Base {title} {description} {jsonLd}>
+  <PageHeader
+    title="Discuss your project"
+    lead={`Choose what you need and send us a few lines. Every email goes to ${site.email} and is read by Hariharan, our founder.`}
+  />
+
+  <section class="section" aria-label="Enquiry options">
+    <div class="container rows">
+      {enquiries.slice(0, 1).map((e) => (
+          <div class="row" id={e.id}>
+            <h2>{e.title}</h2>
+            <div class="row-body">
+              <p>{e.text}</p>
+              <p>
+                <a class="text-link" href={e.href}>
+                  {e.action} <ArrowRight aria-hidden="true" />
+                </a>
+              </p>
+            </div>
+          </div>
+      ))}
+
+      <div class="row check" id="rescue">
+        <h2>An app built with AI tools that isn’t ready yet</h2>
+        <div class="row-body">
+          <p>
+            If your product was built with Lovable, Bolt, Cursor or similar and you’re unsure it will hold up, start with
+            the App Health Check: a fixed-price review of {formatPrice(prices.healthCheck)}, credited toward an Audit or
+            Rescue Sprint booked within 30 days.
+          </p>
+          <div>
+            <BookingLink offer="healthCheck" location="contact">
+              Book the App Health Check <ArrowUpRight aria-hidden="true" />
+            </BookingLink>
+          </div>
+          <p class="where">
+            The button opens Cal.com, where you book the paid Health Check. To ask a question first, or to discuss a
+            Rescue Sprint, <a href={mail('AI application rescue', 'The product and what it was built with:\n\nWhat worries us:\n')}>email us</a>.
+          </p>
+        </div>
+      </div>
+
+      {enquiries.slice(1).map((e) => (
+          <div class="row" id={e.id}>
+            <h2>{e.title}</h2>
+            <div class="row-body">
+              <p>{e.text}</p>
+              <p>
+                <a class="text-link" href={e.href}>
+                  {e.action} <ArrowRight aria-hidden="true" />
+                </a>
+              </p>
+            </div>
+          </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="direct" aria-label="Direct contact">
+    <div class="container">
+      <p>
+        Prefer to write freely? <a href={`mailto:${site.email}`}>{site.email}</a>. We work from {site.base} with a daily
+        overlap window of {overlapHours}.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .row-body :global(.text-link svg) {
+    width: 1em;
+    height: 1em;
+  }
+  .where {
+    font-size: var(--fs-small);
+    color: var(--text-2);
+  }
+  .check {
+    border-top: 2px solid var(--accent);
+  }
+  .direct {
+    padding-block: 0 var(--section);
+  }
+  .direct p {
+    max-width: 44rem;
+    color: var(--text-2);
+  }
+</style>

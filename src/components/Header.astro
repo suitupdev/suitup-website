@@ -1,18 +1,15 @@
 ---
 import Logo from './Logo.astro';
-import BookingLink from './BookingLink.astro';
 
 const nav = [
   { href: '/#services', label: 'Services' },
   { href: '/#work', label: 'Work' },
   { href: '/#process', label: 'Process' },
+  { href: '/pricing/', label: 'Pricing' },
   { href: '/about/', label: 'About' },
 ];
-/** The mobile menu has room for the two pages the desktop bar leaves to the footer. */
-const more = [
-  { href: '/pricing/', label: 'Pricing' },
-  { href: '/security/', label: 'Security' },
-];
+/** The mobile menu has room for the page the desktop bar leaves to the footer. */
+const more = [{ href: '/security/', label: 'Security' }];
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => !href.includes('#') && (path === href || path === href.replace(/\/$/, ''));
 ---
@@ -20,7 +17,7 @@ const isCurrent = (href: string) => !href.includes('#') && (path === href || pat
 <header class="site-header">
   <div class="container bar">
     <a href="/" class="home" aria-label="Suitup home">
-      <Logo height={26} />
+      <Logo height={32} />
     </a>
 
     <nav aria-label="Main" class="nav-desktop">
@@ -37,7 +34,7 @@ const isCurrent = (href: string) => !href.includes('#') && (path === href || pat
       </ul>
     </nav>
     <div class="cta-desktop">
-      <BookingLink offer="healthCheck" size="sm" location="header">Get your app checked</BookingLink>
+      <a href="/contact/" class="btn btn-primary btn-sm">Discuss your project</a>
     </div>
 
     <details class="nav-mobile">
@@ -56,11 +53,28 @@ const isCurrent = (href: string) => !href.includes('#') && (path === href || pat
             ))
           }
         </ul>
-        <BookingLink offer="healthCheck" location="header-mobile">Get your app checked</BookingLink>
+        <a href="/contact/" class="btn btn-primary">Discuss your project</a>
       </nav>
     </details>
   </div>
 </header>
+
+<script is:inline>
+  // The menu works without JavaScript; this only closes it after a same-page link and on Escape.
+  (function () {
+    var menu = document.querySelector('.nav-mobile');
+    if (!menu) return;
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest('a')) menu.open = false;
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    });
+  })();
+</script>
 
 <style>
   .site-header {
@@ -116,7 +130,7 @@ const isCurrent = (href: string) => !href.includes('#') && (path === href || pat
     color: var(--text);
   }
 
-  /* Mobile menu: native <details>, no JavaScript. */
+  /* Mobile menu: native <details>; a few lines of script close it after a link or on Escape. */
   .nav-mobile summary {
     list-style: none;
     display: grid;
@@ -175,6 +189,10 @@ const isCurrent = (href: string) => !href.includes('#') && (path === href || pat
     display: grid;
     align-content: start;
     gap: 2rem;
+  }
+  /* Closed <details> content can still take part in layout; keep the hidden sheet out of it entirely. */
+  .nav-mobile:not([open]) .sheet {
+    display: none;
   }
   .sheet ul {
     display: grid;

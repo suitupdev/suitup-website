@@ -1,17 +1,12 @@
 <!doctype html>
-<!-- Template for public/og.png (1200x630). Rendered by scripts/gen-og.mjs. -->
+<!-- Template for public/og.png (1200x630). Rendered by scripts/gen-og.mjs, which inserts the hero artwork. -->
 <html>
   <head>
     <meta charset="utf-8" />
     <style>
       @font-face {
-        font-family: 'Space Grotesk';
-        src: url('../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2') format('woff2');
-        font-weight: 300 700;
-      }
-      @font-face {
-        font-family: 'Inter';
-        src: url('../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+        font-family: 'Inter Tight';
+        src: url('../node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2') format('woff2');
         font-weight: 100 900;
       }
       html,
@@ -20,83 +15,74 @@
         width: 1200px;
         height: 630px;
         overflow: hidden;
-        background: #0b0f17;
+        background: #fafaf7;
       }
       .card {
         position: relative;
+        box-sizing: border-box;
         width: 1200px;
         height: 630px;
-        box-sizing: border-box;
-        padding: 88px 96px;
+        padding: 76px 80px 68px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        overflow: hidden;
-        color: #e6edf3;
-      }
-      .glow {
-        position: absolute;
-        width: 900px;
-        height: 900px;
-        right: -260px;
-        top: -260px;
-        background: radial-gradient(closest-side, rgb(56 189 248 / 0.24), rgb(56 189 248 / 0.06) 55%, transparent 75%);
+        font-family: 'Inter Tight';
+        color: #111311;
       }
       .logo {
-        position: relative;
-        display: flex;
-        align-items: center;
-        gap: 22px;
+        align-self: flex-start;
+        height: 54px;
+        width: auto;
+        display: block;
       }
-      .logo svg {
-        width: 72px;
-        height: 89px;
-      }
-      .wordmark {
-        font-family: 'Space Grotesk';
-        font-weight: 700;
-        font-size: 64px;
-        letter-spacing: -0.04em;
-        line-height: 1;
-      }
-      .dot {
-        color: #38bdf8;
-      }
-      .tagline {
-        position: relative;
-        font-family: 'Space Grotesk';
-        font-weight: 700;
-        font-size: 112px;
-        letter-spacing: -0.04em;
-        line-height: 1;
+      h1 {
         margin: 0;
+        font-size: 92px;
+        font-weight: 450;
+        line-height: 1.04;
+        letter-spacing: -0.04em;
+        max-width: 660px;
       }
-      .sub {
-        position: relative;
-        margin: 24px 0 0;
-        font-family: 'Inter';
-        font-size: 30px;
-        color: #8b98a9;
+      .foot {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-top: 28px;
+        padding-top: 22px;
+        border-top: 1px solid #daddd6;
+        font-size: 24px;
+        color: #555b55;
         letter-spacing: -0.01em;
+      }
+      .foot strong {
+        color: #111311;
+        font-weight: 500;
+      }
+      .art {
+        position: absolute;
+        right: 40px;
+        top: 70px;
+        width: 520px;
+      }
+      .art svg {
+        width: 100%;
+        height: auto;
+        overflow: visible;
+        display: block;
       }
     </style>
   </head>
   <body>
     <div class="card">
-      <div class="glow"></div>
-      <div class="logo">
-        <svg viewBox="128 120 256 316" aria-hidden="true">
-          <path d="M128 168 L196 132 L256 252 L316 132 L384 168 L384 270 C384 340 330 390 256 424 C182 390 128 340 128 270 Z" fill="#E6EDF3" />
-          <path d="M146 158 L168 146 L250 262 Z" fill="#0B0F17" />
-          <path d="M366 158 L344 146 L262 262 Z" fill="#0B0F17" />
-          <circle cx="256" cy="326" r="30" fill="#38BDF8" />
-        </svg>
-        <span class="wordmark">suitup<span class="dot">.</span></span>
-      </div>
+      <img class="logo" src="../public/brand/suitup-wordmark.svg" alt="Suitup" />
       <div>
-        <p class="tagline">You sleep. We ship.</p>
-        <p class="sub">The engineering team behind AI-built startups.</p>
+        <h1>Software, meticulously engineered.</h1>
+        <div class="foot">
+          <span>Product engineering, security and AI application rescue</span>
+          <strong>suitup.dev</strong>
+        </div>
       </div>
     </div>
+    <div class="art"><!--ART--></div>
   </body>
 </html>

@@ -1,4 +1,4 @@
-import { prices, formatPrice } from '../config';
+import { prices, customBuild, formatPrice } from '../config';
 
 export interface FaqItem {
   q: string;
@@ -11,8 +11,12 @@ export interface FaqItem {
 /** Home FAQ. Every answer restates a policy already published on /security, /pricing or /terms. */
 export const homeFaq: FaqItem[] = [
   {
+    q: 'Do you build new products?',
+    a: `Yes. We scope a new product or feature in writing, build it in your repositories and release it with you. Custom builds start ${formatPrice(customBuild).replace('From', 'from')}.`,
+  },
+  {
     q: 'Will you work with my existing application?',
-    a: 'Yes. We fix and extend the app you already have. If a rebuild would genuinely make more sense, we tell you honestly.',
+    a: 'Yes. We fix and extend the app you already have. If a rebuild would genuinely make more sense, we tell you.',
   },
   {
     q: 'Do I have to share production access?',
@@ -24,20 +28,20 @@ export const homeFaq: FaqItem[] = [
     a: 'Yes. You own the code we deliver once it’s paid for, and we work in your own repositories and accounts.',
   },
   {
-    q: 'What happens after the review?',
+    q: 'What happens after an App Health Check?',
     a: `You get a short written report of prioritised risks and a 20-minute walkthrough. If you want them fixed, the ${formatPrice(prices.healthCheck)} fee is credited toward an Audit or Rescue Sprint booked within 30 days.`,
   },
   {
     q: 'Can you work with Lovable, Bolt and Cursor?',
-    a: 'Yes. That’s what we do: we secure, fix and extend apps built with Lovable, Bolt, Cursor and Supabase.',
+    a: 'Yes. AI application rescue is one of our core services: we secure, fix and extend apps built with Lovable, Bolt, Cursor and Supabase.',
   },
   {
     q: 'Who approves changes?',
     a: 'You do. Every change is tested on staging first, and nothing reaches production without your approval.',
   },
   {
-    q: 'How much will the fixes cost?',
-    a: `It depends on what needs fixing. The Health Check tells you, with a written scope and price before any work starts. A Rescue Sprint starts ${formatPrice(prices.rescue).replace('From', 'from')}.`,
+    q: 'How do you price larger work?',
+    a: `Every project gets a written scope and price before work starts, and changes to scope are quoted first. A Rescue Sprint starts ${formatPrice(prices.rescue).replace('From', 'from')}, custom builds ${formatPrice(customBuild).replace('From', 'from')}.`,
   },
   {
     q: 'Do you use AI tools on my code?',

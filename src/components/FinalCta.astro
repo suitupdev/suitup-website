@@ -8,12 +8,15 @@ import { prices, formatPrice } from '../config';
 <section class="final" aria-labelledby="final-title">
   <div class="container grid-12 inner">
     <div class="copy">
-      <h2 id="final-title">Launch with confidence.</h2>
-      <p class="sub">Let an engineer take a closer look.</p>
-      <BookingLink offer="healthCheck" variant="light" location="final-cta">Get your app checked <ArrowRight aria-hidden="true" /></BookingLink>
-      <p class="small">App Health Check, {formatPrice(prices.healthCheck)}. Credited toward any fixes.</p>
+      <h2 id="final-title">Let’s build it properly.</h2>
+      <p class="sub">Tell us what you’re working on, and we’ll come back with questions, a scope or a time to talk.</p>
+      <a href="/contact/" class="btn btn-light">Discuss your project <ArrowRight aria-hidden="true" /></a>
+      <p class="small">
+        Have an app built with AI tools?
+        <BookingLink offer="healthCheck" variant="text" location="final-cta">Book the App Health Check</BookingLink>,
+        a paid review at {formatPrice(prices.healthCheck)}, on Cal.com.
+      </p>
     </div>
-    <div class="weave pinstripe" aria-hidden="true"></div>
   </div>
   <div class="container mark">
     <Logo tone="light" height={120} />
@@ -40,33 +43,31 @@ import { prices, formatPrice } from '../config';
   h2 {
     font-size: var(--fs-hero);
     font-weight: 450;
-    letter-spacing: -0.055em;
-    line-height: 0.98;
-    max-width: 9ch;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+    max-width: 10ch;
     color: var(--on-dark);
   }
   .sub {
-    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+    font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
     color: var(--on-dark-2);
+    max-width: 32rem;
     margin-bottom: 0.75rem;
   }
   .small {
     font-size: var(--fs-small);
     color: var(--on-dark-2);
   }
+  .small :global(a) {
+    display: inline;
+    min-height: 0;
+    color: var(--on-dark);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--on-dark) 50%, transparent);
+    text-underline-offset: 0.2em;
+  }
   .final :global(:focus-visible) {
     outline-color: var(--on-dark);
-  }
-
-  /* Architectural detail: a panel of fine parallel lines, fading out like cloth at a fold. */
-  .weave {
-    display: none;
-    color: var(--on-dark);
-    opacity: 0.22;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%, #000 70%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 35%, #000 70%, transparent);
-    border-top: 1px solid currentColor;
-    border-bottom: 1px solid currentColor;
   }
 
   .mark {
@@ -81,11 +82,6 @@ import { prices, formatPrice } from '../config';
   @media (min-width: 1000px) {
     .copy {
       grid-column: 1 / span 7;
-    }
-    .weave {
-      display: block;
-      grid-column: 9 / -1;
-      min-height: 100%;
     }
   }
 </style>

@@ -6,9 +6,9 @@
 export const site = {
   name: 'Suitup',
   url: 'https://suitup.dev',
-  tagline: 'You sleep. We ship.',
+  tagline: 'Software, meticulously engineered.',
   description:
-    'Suitup is the engineering team behind AI-built startups: we secure, fix and extend products built with tools like Lovable, Bolt, Cursor and Supabase.',
+    'Suitup is an independent engineering studio. We design, build and secure software for ambitious founders and businesses, from prototype to production.',
   email: 'hari@suitup.dev',
   // TODO: add the registered business address before launch. Do not invent one.
   address: '',

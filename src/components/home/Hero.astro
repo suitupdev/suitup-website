@@ -1,28 +1,24 @@
 ---
 import { ArrowRight } from '@lucide/astro';
-import BookingLink from '../BookingLink.astro';
 import HeroArt from './HeroArt.astro';
-import { prices, formatPrice } from '../../config';
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="container grid-12">
+  <div class="container grid-12 layout">
     <h1 id="hero-title" class="title">
-      <span class="line">You built it with AI.</span>
-      <span class="line">We’ll make it ready.</span>
+      <span class="line">Software,</span>
+      <span class="line">meticulously engineered.</span>
     </h1>
 
     <div class="copy">
       <p class="sub">
-        Real engineers review, secure and improve your application before your customers depend on it.
+        We design, build and secure software for ambitious founders and businesses. From the first prototype to
+        production and beyond.
       </p>
       <div class="actions">
-        <BookingLink offer="healthCheck" location="hero">Get your app checked <ArrowRight aria-hidden="true" /></BookingLink>
-        <a href="#work" class="btn btn-ghost">Explore our work</a>
+        <a href="/contact/" class="btn btn-primary">Discuss your project <ArrowRight aria-hidden="true" /></a>
+        <a href="#work" class="btn btn-ghost">See our work</a>
       </div>
-      <p class="note">
-        Start with an App Health Check: {formatPrice(prices.healthCheck)}, credited toward any fixes.
-      </p>
     </div>
 
     <div class="art">
@@ -33,16 +29,17 @@ import { prices, formatPrice } from '../../config';
 
 <style>
   .hero {
-    padding-block: clamp(3.5rem, 2rem + 6vw, 8rem) clamp(4rem, 2rem + 6vw, 8rem);
+    padding-block: clamp(2.5rem, 1.5rem + 4.3vw, 5.75rem) clamp(3.5rem, 2rem + 5vw, 7rem);
     overflow: hidden;
   }
 
   .title {
     font-size: var(--fs-hero);
     font-weight: 450;
-    line-height: 0.98;
-    letter-spacing: -0.055em;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
     text-wrap: initial;
+    font-kerning: normal;
   }
   .line {
     display: block;
@@ -63,34 +60,26 @@ import { prices, formatPrice } from '../../config';
   }
 
   .copy {
-    margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+    margin-top: clamp(1.75rem, 1.25rem + 1.6vw, 2.75rem);
     display: grid;
     align-content: start;
     gap: 2rem;
   }
   .sub {
-    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+    font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
     line-height: 1.45;
     letter-spacing: -0.01em;
     color: var(--text-2);
-    max-width: 30rem;
+    max-width: 31rem;
   }
   .actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
   }
-  .note {
-    font-size: var(--fs-small);
-    color: var(--text-2);
-    max-width: 26rem;
-    padding-top: 1.25rem;
-    border-top: var(--line);
-  }
 
   .art {
-    margin-top: clamp(2.5rem, 1rem + 4vw, 3rem);
-    margin-inline: -4%;
+    margin-top: clamp(2.5rem, 1rem + 4vw, 3.5rem);
   }
 
   @media (min-width: 600px) and (max-width: 999px) {
@@ -100,20 +89,29 @@ import { prices, formatPrice } from '../../config';
     }
   }
   @media (max-width: 599px) {
-    .actions > :global(*) {
+    .actions > * {
       flex: 1 1 100%;
     }
   }
 
+  /* Desktop: the headline and the artwork share the top row, so the object sits beside the type. */
   @media (min-width: 1000px) {
+    .layout {
+      align-items: center;
+    }
+    .title {
+      grid-column: 1 / span 7;
+      grid-row: 1;
+      align-self: end;
+    }
     .copy {
-      grid-column: 1 / span 5;
+      grid-column: 1 / span 6;
       grid-row: 2;
     }
     .art {
-      grid-column: 6 / -1;
-      grid-row: 2;
-      margin: 4.5rem 0 0;
+      grid-column: 7 / -1;
+      grid-row: 1 / span 2;
+      margin: 0 -3% 0 2%;
     }
   }
 </style>

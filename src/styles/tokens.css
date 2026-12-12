@@ -27,18 +27,18 @@
   --fs-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); /* 17 to 19px */
   --fs-lead: clamp(1.1875rem, 1.05rem + 0.55vw, 1.3125rem); /* 19 to 21px */
   --fs-small: 0.9375rem;
-  --fs-hero: clamp(2.125rem, 1rem + 7.4vw, 7.5rem); /* 34 to 120px */
+  --fs-hero: clamp(2.5rem, 1rem + 6.6vw, 7rem); /* 40 to 112px */
   --fs-h1: clamp(2.625rem, 1.4rem + 4.6vw, 5rem); /* inner pages */
   --fs-h2: clamp(2.25rem, 1.2rem + 4vw, 5rem); /* 36 to 80px */
   --fs-h2-sm: clamp(1.875rem, 1.3rem + 2.2vw, 3.25rem);
   --fs-h3: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
-  --track-display: -0.045em;
+  --track-display: -0.04em;
 
   /* Layout: 12 columns, up to 1440px of content. */
   --max: 1440px;
   --gutter: clamp(1.25rem, 4.5vw, 5rem);
   --col-gap: clamp(1rem, 2vw, 2rem);
-  --section: clamp(5rem, 3rem + 8vw, 10rem);
+  --section: clamp(4.5rem, 2.5rem + 6vw, 8rem);
   --radius: 2px;
   --line: 1px solid var(--border);
   --line-strong: 1px solid var(--rule);

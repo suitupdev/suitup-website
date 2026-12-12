@@ -6,32 +6,38 @@
 import { ArrowRight } from '@lucide/astro';
 import BookingLink from '../BookingLink.astro';
 import { offers } from '../../data/offers';
+import { customBuild, formatPrice } from '../../config';
 
 const health = offers.find((o) => o.id === 'healthCheck')!;
-const rest = offers.filter((o) => o.id !== 'healthCheck');
+const rest = [
+  { name: 'Custom builds', price: formatPrice(customBuild), href: '/contact/#project' },
+  ...offers.filter((o) => o.id !== 'healthCheck'),
+];
 ---
 
 <section class="section pricing" id="pricing" aria-labelledby="pricing-title">
   <div class="container grid-12">
     <div class="intro">
-      <h2 id="pricing-title">Start with a Health Check.</h2>
-      <p class="lead">One fixed price, a clear answer, and the fee comes off any fixes you book with us.</p>
+      <h2 id="pricing-title">Clear prices, agreed up front.</h2>
+      <p class="lead">Fixed prices for defined work, and a written quote before anything larger starts.</p>
     </div>
 
     <div class="offer">
       <div class="offer-head">
         <h3>{health.name}</h3>
         <p class="price">{health.price}</p>
+        <p class="what">For an app built with AI tools: its biggest risks, ranked, before customers find them.</p>
       </div>
       <ul class="ticks" role="list">
         {health.includes.map((i) => <li>{i}</li>)}
       </ul>
       <p class="credit">{health.terms?.[0]}</p>
-      <BookingLink offer="healthCheck" location="pricing-home">Get your app checked <ArrowRight aria-hidden="true" /></BookingLink>
+      <BookingLink offer="healthCheck" location="pricing-home">Book the App Health Check <ArrowRight aria-hidden="true" /></BookingLink>
+      <p class="small">Books the paid review on Cal.com.</p>
     </div>
 
     <div class="then">
-      <p class="then-title">Then, only if it’s worth it</p>
+      <p class="then-title">Other engagements</p>
       <ul role="list">
         {
           rest.map((o) => (
@@ -77,9 +83,17 @@ const rest = offers.filter((o) => o.id !== 'healthCheck');
     border-top: 3px solid var(--accent);
     border-radius: var(--radius);
   }
+  .offer {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .offer-head {
     display: grid;
     gap: 0.5rem;
+    width: 100%;
+  }
+  .what {
+    color: var(--text-2);
+    margin-top: 0.5rem;
   }
   .offer h3 {
     font-size: var(--fs-h3);

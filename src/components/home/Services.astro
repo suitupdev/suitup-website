@@ -14,8 +14,8 @@ import { services } from '../../data/services';
     <div class="head grid-12">
       <h2 id="services-title">Engineering for what comes next.</h2>
       <p class="lead">
-        Most founders start with a Health Check. From there, we fix, build or stay on as your engineering team, only
-        where it’s worth it.
+        From a first version to a product that has outgrown its prototype. Every engagement starts with a written
+        scope, and nothing reaches production without your approval.
       </p>
     </div>
 
@@ -57,18 +57,17 @@ import { services } from '../../data/services';
                 </div>
               </dl>
               <div class="next">
-                {s.offer === 'healthCheck' ? (
-                  <BookingLink offer="healthCheck" location={`services-${s.id}`}>
-                    {s.cta.label} <ArrowRight aria-hidden="true" />
-                  </BookingLink>
-                ) : s.offer ? (
-                  <BookingLink offer={s.offer} variant="ghost" location={`services-${s.id}`}>
-                    {s.cta.label} <ArrowRight aria-hidden="true" />
-                  </BookingLink>
+                {'offer' in s.cta ? (
+                  <>
+                    <BookingLink offer="healthCheck" location={`services-${s.id}`}>
+                      {s.cta.label} <ArrowRight aria-hidden="true" />
+                    </BookingLink>
+                    <p class="dest">Opens Cal.com to book the paid review. Questions first? <a href="/contact/#rescue">Contact us</a>.</p>
+                  </>
                 ) : (
-                  <BookingLink variant="ghost" location={`services-${s.id}`}>
+                  <a href={s.cta.href} class="btn btn-ghost">
                     {s.cta.label} <ArrowRight aria-hidden="true" />
-                  </BookingLink>
+                  </a>
                 )}
               </div>
             </div>
@@ -190,8 +189,17 @@ import { services } from '../../data/services';
   .ticks {
     gap: 0.375rem;
   }
+  .next {
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+  }
   .next :global(.btn) {
     width: 100%;
+  }
+  .dest {
+    font-size: var(--fs-small);
+    color: var(--text-2);
   }
 
   .foot {

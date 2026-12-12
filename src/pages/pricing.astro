@@ -5,11 +5,12 @@ import BookingLink from '../components/BookingLink.astro';
 import Faq from '../components/Faq.astro';
 import FinalCta from '../components/FinalCta.astro';
 import { offers } from '../data/offers';
+import { enquiryFor } from '../data/services';
 import { pricingFaq } from '../data/faq';
-import { prices, formatPrice } from '../config';
+import { prices, customBuild, formatPrice } from '../config';
 import { professionalService, faqPage, webPage } from '../data/schema';
 
-const title = 'Pricing: Cost to Fix a Lovable App | Suitup';
+const title = 'Pricing: Engineering, Security and App Rescue | Suitup';
 const description = `Suitup pricing: App Health Check ${formatPrice(prices.healthCheck)}, Production Readiness Audit, App Rescue Sprint and a monthly engineering plan. Written scope first.`;
 const jsonLd = [webPage('/pricing/', title, description), professionalService(), faqPage(pricingFaq, '/pricing/')];
 
@@ -23,20 +24,29 @@ const rules = [
 <Base {title} {description} {jsonLd}>
   <PageHeader
     title="Pricing"
-    lead={`Four offers for AI-built apps, with prices published up front. Start with a ${formatPrice(prices.healthCheck)} App Health Check, then go further only when it's worth it.`}
+    lead={`Published prices for defined work, and a written quote before anything larger starts. Custom builds begin ${formatPrice(customBuild).replace('From', 'from')}.`}
   />
 
   <section class="section" aria-label="Offers">
     <div class="container rows">
       {
-        offers.map((o, i) => (
+        offers.map((o) => (
           <article class="row" id={o.anchor} aria-labelledby={`${o.anchor}-title`}>
             <div class="head">
               <h2 id={`${o.anchor}-title`}>{o.name}</h2>
               <p class="price">{o.price}</p>
-              <BookingLink offer={o.id} variant={i === 0 ? 'primary' : 'ghost'} size="sm" location={`pricing-${o.anchor}`}>
-                {i === 0 ? 'Get your app checked' : 'Book a call'}
-              </BookingLink>
+              {o.id === 'healthCheck' ? (
+                <>
+                  <BookingLink offer="healthCheck" size="sm" location={`pricing-${o.anchor}`}>
+                    Book the App Health Check
+                  </BookingLink>
+                  <p class="dest">Books the paid review on Cal.com.</p>
+                </>
+              ) : (
+                <a href={enquiryFor[o.id]} class="btn btn-ghost btn-sm">
+                  Discuss scope
+                </a>
+              )}
             </div>
             <div class="row-body">
               <p class="line">{o.line}</p>
@@ -73,6 +83,10 @@ const rules = [
 </Base>
 
 <style>
+  .dest {
+    font-size: var(--fs-small);
+    color: var(--text-2);
+  }
   .head {
     display: grid;
     justify-items: start;
