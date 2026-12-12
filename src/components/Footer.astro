@@ -52,7 +52,7 @@ const pages = [
     outline-color: var(--on-dark);
   }
   .top {
-    row-gap: 2.5rem;
+    row-gap: 2rem;
   }
   ul {
     list-style: none;
@@ -83,9 +83,16 @@ const pages = [
     justify-self: start;
     margin-bottom: 0.75rem;
   }
-  .pages ul,
-  .social {
+  .pages ul {
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, max-content));
+    column-gap: 3rem;
+    align-content: start;
+  }
+  .social {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 2rem;
     align-content: start;
   }
   .pages a,
@@ -116,13 +123,6 @@ const pages = [
     min-height: 44px;
   }
 
-  @media (min-width: 720px) {
-    .pages ul {
-      grid-template-columns: repeat(2, auto);
-      column-gap: 3rem;
-      justify-content: start;
-    }
-  }
   @media (min-width: 1000px) {
     .contact {
       grid-column: 1 / span 6;
@@ -132,6 +132,7 @@ const pages = [
     }
     .social {
       grid-column: 11 / -1;
+      display: grid;
     }
   }
 </style>

@@ -38,7 +38,7 @@
   --max: 1440px;
   --gutter: clamp(1.25rem, 4.5vw, 5rem);
   --col-gap: clamp(1rem, 2vw, 2rem);
-  --section: clamp(4.5rem, 2.5rem + 6vw, 8rem);
+  --section: clamp(3.75rem, 2rem + 4.5vw, 6.5rem);
   --radius: 2px;
   --line: 1px solid var(--border);
   --line-strong: 1px solid var(--rule);

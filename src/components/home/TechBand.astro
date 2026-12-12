@@ -36,7 +36,7 @@ const items = tech.map((t) => {
 
 <style>
   .band {
-    padding-block: 0 clamp(3.5rem, 2.5rem + 3vw, 5rem);
+    padding-block: 0 clamp(3rem, 2rem + 2.5vw, 4rem);
   }
   .band .container:first-child {
     border-top: 0;
@@ -54,11 +54,23 @@ const items = tech.map((t) => {
     list-style: none;
     margin: 1.25rem 0 0;
     padding: 0;
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
-    gap: 1rem 2.25rem;
+    gap: 1.125rem var(--col-gap);
     color: var(--text-2);
+  }
+  @media (min-width: 900px) {
+    ul {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1200px) {
+    ul {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
   }
   li {
     display: flex;
@@ -70,9 +82,10 @@ const items = tech.map((t) => {
     line-height: 1;
     white-space: nowrap;
   }
+  /* Every mark sits in the same square, so wide and narrow logos read at one optical size. */
   svg {
     flex: none;
-    width: auto;
-    height: 1.2em;
+    width: 1.25em;
+    height: 1.25em;
   }
 </style>

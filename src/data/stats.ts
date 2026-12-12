@@ -1,5 +1,6 @@
 /**
- * Third-party statistics shown on the homepage. Every item must link to its source.
+ * Third-party statistics, sourced and kept for reference. Not shown on the site since the studio
+ * repositioning (December 2026). Every item must link to its source if it is used again.
  * Re-check these before relying on them, and update `checked` when you do.
  * Researched and checked 10 December 2026.
  */

@@ -2,6 +2,9 @@
 /**
  * One schematic per launch problem, drawn in the site's line language:
  * neutral boxes for parts of the system, ink for what goes wrong, emerald for the point we check and fix.
+ *
+ * Each problem has two drawings: a wide one (560 x 320) and a tall one (310 wide) for narrow frames, laid
+ * out vertically so every node, connector and label fits at 320px without scrolling or tiny type.
  */
 import type { ProblemKind } from '../../data/problems';
 interface Props {
@@ -11,107 +14,221 @@ const { kind } = Astro.props;
 
 const INK = '#111311';
 const EM = '#12684f';
-const id = `pd-${kind}`;
+const MUTED = '#555b55';
 
-const node = (x: number, y: number, w: number, h: number, label: string, sub = '') =>
-  `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#ffffff" stroke="${INK}" stroke-opacity="0.7"/>` +
-  `<text x="${x + 14}" y="${y + (sub ? h / 2 - 4 : h / 2 + 5)}" font-size="14" font-weight="500" fill="${INK}">${label}</text>` +
-  (sub ? `<text x="${x + 14}" y="${y + h / 2 + 15}" font-size="12.5" fill="#555b55">${sub}</text>` : '') +
-  `</g>`;
-const line = (x1: number, y1: number, x2: number, y2: number, opts: { dash?: boolean; color?: string; head?: boolean } = {}) =>
-  `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${opts.color ?? INK}" stroke-width="1.25"${
-    opts.dash ? ' stroke-dasharray="4 4"' : ''
-  }${opts.head === false ? '' : ` marker-end="url(#${id}-${opts.color === EM ? 'em' : 'ink'})"`}/>`;
-const cross = (x: number, y: number) =>
-  `<g stroke="${INK}" stroke-width="1.5"><line x1="${x - 6}" y1="${y - 6}" x2="${x + 6}" y2="${y + 6}"/><line x1="${x - 6}" y1="${y + 6}" x2="${x + 6}" y2="${y - 6}"/></g>`;
-/** The emerald checkpoint: a short bar across a path, with a label. */
-const check = (x: number, y: number, label: string, place: 'below' | 'right' = 'below') => {
-  const bar = `<line x1="${x - 16}" y1="${y}" x2="${x + 16}" y2="${y}" stroke="${EM}" stroke-width="3"/>`;
-  const text =
-    place === 'below'
-      ? `<text x="${x}" y="${y + 36}" text-anchor="middle"`
-      : `<text x="${x + 26}" y="${y + 4}" text-anchor="start"`;
-  return `${bar}${text} font-size="12.5" font-weight="500" fill="${EM}">${label}</text>`;
-};
-const charge = (x: number, y: number) =>
-  `<g><rect x="${x}" y="${y}" width="104" height="34" rx="2" fill="#f1f2ed" stroke="${INK}" stroke-opacity="0.35"/><text x="${x + 12}" y="${y + 22}" font-size="13" fill="${INK}">Charge £49.00</text></g>`;
+/** Drawing helpers for one SVG. `t` is the type scale: phones get slightly larger text, since the drawing is scaled down. */
+function kit(prefix: string, t: number) {
+  const fs = { label: 14 * t, sub: 12.5 * t, note: 12.5 * t, charge: 13 * t };
+  const node = (x: number, y: number, w: number, h: number, label: string, sub = '') =>
+    `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#ffffff" stroke="${INK}" stroke-opacity="0.7"/>` +
+    `<text x="${x + 14}" y="${y + (sub ? h / 2 - 4 * t : h / 2 + 5)}" font-size="${fs.label}" font-weight="500" fill="${INK}">${label}</text>` +
+    (sub ? `<text x="${x + 14}" y="${y + h / 2 + 15 * t}" font-size="${fs.sub}" fill="${MUTED}">${sub}</text>` : '') +
+    `</g>`;
+  const line = (x1: number, y1: number, x2: number, y2: number, opts: { dash?: boolean; color?: string; head?: boolean } = {}) =>
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${opts.color ?? INK}" stroke-width="1.25"${
+      opts.dash ? ' stroke-dasharray="4 4"' : ''
+    }${opts.head === false ? '' : ` marker-end="url(#${prefix}-${opts.color === EM ? 'em' : 'ink'})"`}/>`;
+  const cross = (x: number, y: number) =>
+    `<g stroke="${INK}" stroke-width="1.5"><line x1="${x - 6}" y1="${y - 6}" x2="${x + 6}" y2="${y + 6}"/><line x1="${x - 6}" y1="${y + 6}" x2="${x + 6}" y2="${y - 6}"/></g>`;
+  /** Text in one or more lines. */
+  const text = (x: number, y: number, lines: string[], opts: { anchor?: string; color?: string; weight?: number } = {}) =>
+    lines
+      .map(
+        (l, i) =>
+          `<text x="${x}" y="${y + i * fs.note * 1.3}" text-anchor="${opts.anchor ?? 'start'}" font-size="${fs.note}"${
+            opts.weight ? ` font-weight="${opts.weight}"` : ''
+          } fill="${opts.color ?? MUTED}">${l}</text>`,
+      )
+      .join('');
+  /** The emerald checkpoint: a short bar across a path, with a label below it or to its right. */
+  const check = (x: number, y: number, label: string | string[], place: 'below' | 'right' = 'below') => {
+    const lines = Array.isArray(label) ? label : [label];
+    const bar = `<line x1="${x - 16}" y1="${y}" x2="${x + 16}" y2="${y}" stroke="${EM}" stroke-width="3"/>`;
+    const lead = ((lines.length - 1) * fs.note * 1.3) / 2;
+    return (
+      bar +
+      (place === 'below'
+        ? text(x, y + 36, lines, { anchor: 'middle', color: EM, weight: 500 })
+        : text(x + 26, y + 4 - lead, lines, { color: EM, weight: 500 }))
+    );
+  };
+  const charge = (x: number, y: number) =>
+    `<g><rect x="${x}" y="${y}" width="${104 * t}" height="34" rx="2" fill="#f1f2ed" stroke="${INK}" stroke-opacity="0.35"/><text x="${x + 12}" y="${y + 22}" font-size="${fs.charge}" fill="${INK}">Charge £49.00</text></g>`;
+  return { node, line, cross, text, check, charge };
+}
 
-let body = '';
-switch (kind) {
-  case 'payments':
-    body =
-      node(20, 138, 112, 50, 'Customer', 'pays once') +
-      line(132, 163, 196, 163) +
-      node(200, 138, 112, 50, 'Checkout', 'refreshes') +
-      line(312, 155, 372, 105) +
-      line(312, 171, 372, 221) +
-      node(376, 80, 150, 50, 'Payments', 'request 1') +
-      node(376, 196, 150, 50, 'Payments', 'request 2, retried') +
-      charge(400, 26) +
-      charge(400, 262) +
-      check(256, 222, 'One order, one charge');
-    break;
-  case 'access':
-    body =
-      node(40, 40, 150, 50, 'Account A', 'the owner') +
-      node(370, 40, 150, 50, 'Account B', 'a stranger') +
-      node(190, 220, 180, 56, 'Storage', 'invoice-0142.pdf') +
-      line(115, 90, 240, 216) +
-      line(445, 90, 322, 216, { dash: true }) +
-      check(392, 150, 'Access rule', 'right') +
-      cross(372, 175);
-    break;
-  case 'email':
-    body =
-      node(20, 135, 120, 50, 'Customer', 'forgot password') +
-      line(140, 160, 186, 160) +
-      node(190, 135, 120, 50, 'Your app', 'sends reset') +
-      line(310, 160, 356, 160) +
-      node(360, 135, 120, 50, 'Email service', 'unverified domain') +
-      line(480, 160, 520, 160, { dash: true, head: false }) +
-      cross(536, 160) +
-      check(420, 214, 'Domain and delivery checked');
-    break;
-  case 'integration':
-    body =
-      node(30, 135, 140, 50, 'Your app', 'saves an order') +
-      line(170, 150, 256, 150, { dash: true, head: false }) +
-      cross(272, 150) +
-      line(288, 150, 382, 150, { dash: true }) +
-      line(384, 172, 172, 172, { color: EM }) +
-      node(386, 135, 150, 50, 'Connected tool', 'CRM or calendar') +
-      `<text x="279" y="128" text-anchor="middle" font-size="12.5" fill="#555b55">API changed, no alert</text>` +
-      `<text x="279" y="200" text-anchor="middle" font-size="12.5" font-weight="500" fill="${EM}">Retry, then alert you</text>`;
-    break;
-  case 'performance': {
-    const ys = [40, 80, 120, 160, 200, 240, 280];
-    body =
-      ys.map((y) => line(30, y, 250, 160 + (y - 160) * 0.12, { head: false })).join('') +
-      `<text x="30" y="26" font-size="12.5" fill="#555b55">Launch day traffic</text>` +
-      node(254, 132, 130, 56, 'Database', 'slow query') +
-      line(384, 160, 446, 160) +
-      node(450, 132, 90, 56, 'Page', '8.2s') +
-      check(318, 222, 'Indexed and measured');
-    break;
+function wide(k: ReturnType<typeof kit>): string {
+  const { node, line, cross, text, check, charge } = k;
+  switch (kind) {
+    case 'payments':
+      return (
+        node(20, 138, 112, 50, 'Customer', 'pays once') +
+        line(132, 163, 196, 163) +
+        node(200, 138, 112, 50, 'Checkout', 'refreshes') +
+        line(312, 155, 372, 105) +
+        line(312, 171, 372, 221) +
+        node(376, 80, 150, 50, 'Payments', 'request 1') +
+        node(376, 196, 150, 50, 'Payments', 'request 2, retried') +
+        charge(400, 26) +
+        charge(400, 262) +
+        check(256, 222, 'One order, one charge')
+      );
+    case 'access':
+      return (
+        node(40, 40, 150, 50, 'Account A', 'the owner') +
+        node(370, 40, 150, 50, 'Account B', 'a stranger') +
+        node(190, 220, 180, 56, 'Storage', 'invoice-0142.pdf') +
+        line(115, 90, 240, 216) +
+        line(445, 90, 322, 216, { dash: true }) +
+        check(392, 150, 'Access rule', 'right') +
+        cross(372, 175)
+      );
+    case 'email':
+      return (
+        node(20, 135, 120, 50, 'Customer', 'forgot password') +
+        line(140, 160, 186, 160) +
+        node(190, 135, 120, 50, 'Your app', 'sends reset') +
+        line(310, 160, 356, 160) +
+        node(360, 135, 120, 50, 'Email service', 'unverified domain') +
+        line(480, 160, 520, 160, { dash: true, head: false }) +
+        cross(536, 160) +
+        check(420, 214, 'Domain and delivery checked')
+      );
+    case 'integration':
+      return (
+        node(30, 135, 140, 50, 'Your app', 'saves an order') +
+        line(170, 150, 256, 150, { dash: true, head: false }) +
+        cross(272, 150) +
+        line(288, 150, 382, 150, { dash: true }) +
+        line(384, 172, 172, 172, { color: EM }) +
+        node(386, 135, 150, 50, 'Connected tool', 'CRM or calendar') +
+        text(279, 128, ['API changed, no alert'], { anchor: 'middle' }) +
+        text(279, 200, ['Retry, then alert you'], { anchor: 'middle', color: EM, weight: 500 })
+      );
+    case 'performance': {
+      const ys = [40, 80, 120, 160, 200, 240, 280];
+      return (
+        ys.map((y) => line(30, y, 250, 160 + (y - 160) * 0.12, { head: false })).join('') +
+        text(30, 26, ['Launch day traffic']) +
+        node(254, 132, 130, 56, 'Database', 'slow query') +
+        line(384, 160, 446, 160) +
+        node(450, 132, 90, 56, 'Page', '8.2s') +
+        check(318, 222, 'Indexed and measured')
+      );
+    }
   }
 }
+
+/** Phone layouts: 310 wide, read top to bottom. Returns the drawing and its height. */
+function tall(k: ReturnType<typeof kit>): [string, number] {
+  const { node, line, cross, text, check, charge } = k;
+  switch (kind) {
+    case 'payments':
+      return [
+        node(55, 4, 200, 54, 'Customer', 'pays once') +
+          line(155, 58, 155, 104) +
+          check(155, 80, ['One order,', 'one charge'], 'right') +
+          node(55, 108, 200, 54, 'Checkout', 'refreshes') +
+          line(120, 162, 82, 200) +
+          line(190, 162, 228, 200) +
+          node(4, 204, 146, 54, 'Payments', 'request 1') +
+          node(160, 204, 146, 54, 'Payments', 'request 2, retried') +
+          charge(12, 274) +
+          charge(168, 274),
+        312,
+      ];
+    case 'access':
+      return [
+        node(4, 4, 136, 54, 'Account A', 'the owner') +
+          node(170, 4, 136, 54, 'Account B', 'a stranger') +
+          node(60, 236, 190, 58, 'Storage', 'invoice-0142.pdf') +
+          line(72, 58, 120, 232) +
+          line(238, 58, 192, 232, { dash: true }) +
+          check(222, 116, ['Access', 'rule'], 'right') +
+          cross(205, 178),
+        298,
+      ];
+    case 'email':
+      return [
+        node(40, 4, 200, 54, 'Customer', 'forgot password') +
+          line(140, 58, 140, 92) +
+          node(40, 96, 200, 54, 'Your app', 'sends reset') +
+          line(140, 150, 140, 184) +
+          check(140, 167, ['Domain and', 'delivery checked'], 'right') +
+          node(40, 188, 200, 54, 'Email service', 'unverified domain') +
+          line(140, 242, 140, 270, { dash: true, head: false }) +
+          cross(140, 284),
+        296,
+      ];
+    case 'integration':
+      return [
+        node(40, 4, 230, 54, 'Your app', 'saves an order') +
+          line(120, 58, 120, 110, { dash: true, head: false }) +
+          cross(120, 124) +
+          line(120, 138, 120, 196, { dash: true }) +
+          line(196, 198, 196, 62, { color: EM }) +
+          node(40, 200, 230, 54, 'Connected tool', 'CRM or calendar') +
+          text(108, 120, ['API changed,', 'no alert'], { anchor: 'end' }) +
+          text(208, 120, ['Retry, then', 'alert you'], { color: EM, weight: 500 }),
+        258,
+      ];
+    case 'performance': {
+      const xs = [20, 65, 110, 155, 200, 245, 290];
+      return [
+        text(20, 16, ['Launch day traffic']) +
+          xs.map((x) => line(x, 30, 155 + (x - 155) * 0.12, 112, { head: false })).join('') +
+          node(85, 116, 140, 56, 'Database', 'slow query') +
+          line(155, 172, 155, 214) +
+          check(155, 193, ['Indexed and', 'measured'], 'right') +
+          node(110, 218, 90, 56, 'Page', '8.2s'),
+        278,
+      ];
+    }
+  }
+}
+
+const wId = `pd-${kind}-w`;
+const tId = `pd-${kind}-t`;
+const wideBody = wide(kit(wId, 1));
+const [tallBody, tallH] = tall(kit(tId, 1.12));
+
+const markers = (prefix: string) =>
+  [INK, EM]
+    .map(
+      (c) =>
+        `<marker id="${prefix}-${c === EM ? 'em' : 'ink'}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="${c}" stroke-width="1.4"/></marker>`,
+    )
+    .join('');
 ---
 
-<svg class="diagram" viewBox="0 0 560 320" role="img" aria-hidden="true" focusable="false">
-  <defs>
-    <marker id={`${id}-ink`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 1 L9 5 L0 9" fill="none" stroke={INK} stroke-width="1.4" />
-    </marker>
-    <marker id={`${id}-em`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 1 L9 5 L0 9" fill="none" stroke={EM} stroke-width="1.4" />
-    </marker>
-  </defs>
-  <g font-family="inherit" set:html={body} />
+<svg class="diagram wide" viewBox="0 0 560 320" aria-hidden="true" focusable="false">
+  <defs set:html={markers(wId)} />
+  <g font-family="inherit" set:html={wideBody} />
+</svg>
+<svg class="diagram tall" viewBox={`0 0 310 ${tallH}`} aria-hidden="true" focusable="false">
+  <defs set:html={markers(tId)} />
+  <g font-family="inherit" set:html={tallBody} />
 </svg>
 
 <style>
   .diagram {
+    display: block;
     width: 100%;
     height: auto;
+    overflow: visible;
+  }
+  .tall {
+    display: none;
+    max-width: 360px;
+    margin-inline: auto;
+  }
+  /* The frame's own width decides (container query), so a narrow panel on a mid-size screen also gets the tall drawing. */
+  @container figure (max-width: 519px) {
+    .wide {
+      display: none;
+    }
+    .tall {
+      display: block;
+    }
   }
 </style>

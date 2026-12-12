@@ -111,13 +111,41 @@ const jsonLd = [webPage('/contact/', title, description, 'ContactPage')];
 
   <section class="direct" aria-label="Direct contact">
     <div class="container">
-      <p>
-        Prefer to write freely? <a href={`mailto:${site.email}`}>{site.email}</a>. We work from {site.base} with a daily
-        overlap window of {overlapHours}.
+      <p>Prefer to write freely? Email us directly.</p>
+      <p class="addr">
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <button type="button" class="copy" data-copy={site.email} hidden>Copy email</button>
+        <span class="copied" role="status" aria-live="polite"></span>
       </p>
+      <p>We work from {site.base} with a daily overlap window of {overlapHours}.</p>
     </div>
   </section>
 </Base>
+
+<script is:inline>
+  // Copy email: shown only when the clipboard is available, with a spoken and visible confirmation.
+  (function () {
+    var btn = document.querySelector('[data-copy]');
+    if (!btn || !navigator.clipboard) return;
+    var status = btn.parentNode.querySelector('.copied');
+    var timer;
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      navigator.clipboard.writeText(btn.getAttribute('data-copy')).then(
+        function () {
+          status.textContent = 'Email address copied';
+        },
+        function () {
+          status.textContent = 'Couldn’t copy. Select the address instead.';
+        }
+      );
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        status.textContent = '';
+      }, 4000);
+    });
+  })();
+</script>
 
 <style>
   .row-body :global(.text-link svg) {
@@ -134,8 +162,48 @@ const jsonLd = [webPage('/contact/', title, description, 'ContactPage')];
   .direct {
     padding-block: 0 var(--section);
   }
+  .direct .container {
+    display: grid;
+    gap: 0.75rem;
+  }
   .direct p {
     max-width: 44rem;
     color: var(--text-2);
+  }
+  .addr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+  }
+  .addr a {
+    font-size: clamp(1.375rem, 1.1rem + 1.2vw, 1.875rem);
+    letter-spacing: -0.03em;
+    color: var(--text);
+  }
+  .copy {
+    appearance: none;
+    font: inherit;
+    font-size: var(--fs-small);
+    font-weight: 500;
+    color: var(--text);
+    background: none;
+    border: var(--line);
+    border-radius: var(--radius);
+    min-height: 36px;
+    padding: 0 0.875rem;
+    cursor: pointer;
+    transition: border-color 0.2s var(--ease);
+  }
+  .copy:hover {
+    border-color: var(--text);
+  }
+  .copy[hidden] {
+    display: none;
+  }
+  .copied {
+    font-size: var(--fs-small);
+    color: var(--accent);
+    font-weight: 500;
   }
 </style>

@@ -36,10 +36,6 @@ export const homeFaq: FaqItem[] = [
     a: 'Yes. AI application rescue is one of our core services: we secure, fix and extend apps built with Lovable, Bolt, Cursor and Supabase.',
   },
   {
-    q: 'Who approves changes?',
-    a: 'You do. Every change is tested on staging first, and nothing reaches production without your approval.',
-  },
-  {
     q: 'How do you price larger work?',
     a: `Every project gets a written scope and price before work starts, and changes to scope are quoted first. A Rescue Sprint starts ${formatPrice(prices.rescue).replace('From', 'from')}, custom builds ${formatPrice(customBuild).replace('From', 'from')}.`,
   },

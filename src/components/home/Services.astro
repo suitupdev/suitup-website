@@ -21,8 +21,8 @@ import { services } from '../../data/services';
 
     <div class="directory">
       {
-        services.map((s, i) => (
-          <details name="services" open={i === 0}>
+        services.map((s) => (
+          <details name="services">
             <summary>
               <span class="name">{s.name}</span>
               <span class="line">{s.line}</span>
@@ -85,7 +85,7 @@ import { services } from '../../data/services';
 <style>
   .head {
     row-gap: 1.5rem;
-    margin-bottom: clamp(3rem, 2rem + 4vw, 6rem);
+    margin-bottom: clamp(2.5rem, 1.75rem + 3vw, 4.5rem);
   }
   .head h2 {
     max-width: 12ch;

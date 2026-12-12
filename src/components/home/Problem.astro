@@ -2,11 +2,9 @@
 /**
  * The problem: what goes wrong after launch, shown one case at a time.
  * Choosing a problem swaps the schematic and its consequences. Without JavaScript, every case is shown.
- * Figures below are third-party and linked to their sources (src/data/stats.ts).
  */
 import ProblemDiagram from './ProblemDiagram.astro';
 import type { ProblemKind } from '../../data/problems';
-import { stats } from '../../data/stats';
 
 const problems: { kind: ProblemKind; title: string; sees: string; cost: string; check: string }[] = [
   {
@@ -45,8 +43,6 @@ const problems: { kind: ProblemKind; title: string; sees: string; cost: string; 
     check: 'Slow queries, missing indexes and heavy pages, measured before and after each fix.',
   },
 ];
-
-const figures = stats.filter((s) => ['~1M', '25%', '2,000+'].includes(s.figure));
 ---
 
 <section class="section problem" id="problem" aria-labelledby="problem-title">
@@ -105,20 +101,6 @@ const figures = stats.filter((s) => ['~1M', '25%', '2,000+'].includes(s.figure))
       </div>
     </div>
 
-    <ul class="figures" role="list">
-      {
-        figures.map((s) => (
-          <li>
-            <p class="figure">{s.figure}</p>
-            <p class="caption">{s.caption}</p>
-            <a class="src" href={s.href} rel="noopener" target="_blank">
-              {s.source}, {s.date}
-              <span class="visually-hidden"> (source for “{s.figure} {s.caption}”, opens in a new tab)</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
   </div>
 </section>
 
@@ -181,21 +163,16 @@ const figures = stats.filter((s) => ['~1M', '25%', '2,000+'].includes(s.figure))
     display: none;
   }
   .figure-wrap {
+    container: figure / inline-size;
     background: var(--card);
     border: var(--line);
     border-radius: var(--radius);
     padding: clamp(1rem, 0.5rem + 2vw, 2.5rem);
   }
-  /* Phones: keep labels readable; the schematic scrolls sideways inside its frame. */
+  /* Phones get a vertical drawing (see ProblemDiagram); keep the frame's padding small so it can use the width. */
   @media (max-width: 599px) {
     .figure-wrap {
-      overflow-x: auto;
-      overscroll-behavior-x: contain;
-      padding: 0.75rem;
-    }
-    .figure-wrap :global(.diagram) {
-      width: 520px;
-      max-width: none;
+      padding: 1rem 0.5rem;
     }
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -277,42 +254,7 @@ const figures = stats.filter((s) => ['~1M', '25%', '2,000+'].includes(s.figure))
     transform: scaleY(1);
   }
 
-  /* Figures */
-  .figures {
-    list-style: none;
-    margin: clamp(4rem, 3rem + 4vw, 7rem) 0 0;
-    padding: 0;
-    display: grid;
-    gap: 2rem;
-    border-top: var(--line);
-    padding-top: 2.5rem;
-  }
-  .figures li {
-    display: grid;
-    align-content: start;
-    gap: 0.5rem;
-  }
-  .figure {
-    font-size: clamp(2.5rem, 1.8rem + 2.6vw, 4rem);
-    font-weight: 400;
-    letter-spacing: -0.04em;
-    line-height: 1;
-  }
-  .caption {
-    max-width: 22rem;
-    color: var(--text);
-  }
-  .src {
-    justify-self: start;
-    font-size: var(--fs-small);
-    color: var(--text-2);
-  }
-
   @media (min-width: 720px) {
-    .figures {
-      grid-template-columns: repeat(3, 1fr);
-      column-gap: var(--col-gap);
-    }
     dl {
       grid-template-columns: repeat(3, 1fr);
       column-gap: var(--col-gap);
