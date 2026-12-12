@@ -77,8 +77,8 @@ export const team: TeamMember[] = [
   },
 ];
 
-/** Daily overlap window for questions. Confirmed by the owner, 10 December 2026. */
-export const overlapHours = '1:30–2:30 pm UK / 9–10 am US Eastern';
+/** Daily overlap window for questions (owner, 10 December 2026). UK and US Eastern are 5 hours apart except for a few weeks around the March and October/November clock changes, when the US side is an hour later. */
+export const overlapHours = '1:30–2:30 pm UK / 8:30–9:30 am US Eastern';
 
 export type OfferId = 'healthCheck' | 'audit' | 'rescue' | 'partner';
 

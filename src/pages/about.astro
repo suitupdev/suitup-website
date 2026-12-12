@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import FinalCta from '../components/FinalCta.astro';
 import { webPage, person } from '../data/schema';
-import { site, links, overlapHours, founder, team } from '../config';
+import { overlapHours, founder, team } from '../config';
 
 /** Everyone, founder first, with equal weight. Roles and descriptions are the owner's own words. */
 const people = [
@@ -91,26 +91,6 @@ const jsonLd = [webPage('/about/', title, description, 'AboutPage'), person()];
           <p>
             Nothing reaches production until you approve it. There is a daily window for questions,
             {overlapHours}, and the <a href="/security/">security page</a> sets out how we handle access and data.
-          </p>
-        </div>
-      </div>
-
-      <div class="row">
-        <h2>Contact</h2>
-        <div class="row-body">
-          <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
-          <p>
-            <a href={links.github} rel="me noopener" target="_blank">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
-            {
-              links.linkedin && (
-                <>
-                  {' · '}
-                  <a href={links.linkedin} rel="me noopener" target="_blank">
-                    LinkedIn<span class="visually-hidden"> (opens in a new tab)</span>
-                  </a>
-                </>
-              )
-            }
           </p>
         </div>
       </div>
