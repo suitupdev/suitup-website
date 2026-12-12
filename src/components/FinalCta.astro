@@ -1,34 +1,91 @@
 ---
+import { ArrowRight } from '@lucide/astro';
 import BookingLink from './BookingLink.astro';
+import Logo from './Logo.astro';
 import { prices, formatPrice } from '../config';
 ---
 
-<section class="section final grid-paper" aria-labelledby="final-title">
-  <div class="container inner">
-    <h2 id="final-title">Your app works. Let’s make it ready for real users.</h2>
-    <BookingLink offer="healthCheck" location="final-cta">Get your app checked</BookingLink>
-    <p class="muted small">App Health Check: {formatPrice(prices.healthCheck)}, credited toward a fix.</p>
+<section class="final" aria-labelledby="final-title">
+  <div class="container grid-12 inner">
+    <div class="copy">
+      <h2 id="final-title">Launch with confidence.</h2>
+      <p class="sub">Let an engineer take a closer look.</p>
+      <BookingLink offer="healthCheck" variant="light" location="final-cta">Get your app checked <ArrowRight aria-hidden="true" /></BookingLink>
+      <p class="small">App Health Check, {formatPrice(prices.healthCheck)}. Credited toward any fixes.</p>
+    </div>
+    <div class="weave pinstripe" aria-hidden="true"></div>
+  </div>
+  <div class="container mark">
+    <Logo tone="light" height={120} />
   </div>
 </section>
 
 <style>
   .final {
-    position: relative;
+    background: var(--accent-deep);
+    color: var(--on-dark);
+    padding-top: var(--section);
     overflow: hidden;
-    isolation: isolate;
   }
   .inner {
+    row-gap: 3rem;
+    align-items: stretch;
+  }
+  .copy {
     display: grid;
-    justify-items: center;
-    text-align: center;
-    gap: 2.5rem;
+    gap: 1.75rem;
+    justify-items: start;
+    align-content: start;
   }
   h2 {
-    font-size: clamp(2.75rem, 1.6rem + 5.4vw, 6.5rem);
-    max-width: 16ch;
+    font-size: var(--fs-hero);
+    font-weight: 450;
+    letter-spacing: -0.055em;
+    line-height: 0.98;
+    max-width: 9ch;
+    color: var(--on-dark);
+  }
+  .sub {
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+    color: var(--on-dark-2);
+    margin-bottom: 0.75rem;
   }
   .small {
-    margin-top: -1rem;
     font-size: var(--fs-small);
+    color: var(--on-dark-2);
+  }
+  .final :global(:focus-visible) {
+    outline-color: var(--on-dark);
+  }
+
+  /* Architectural detail: a panel of fine parallel lines, fading out like cloth at a fold. */
+  .weave {
+    display: none;
+    color: var(--on-dark);
+    opacity: 0.22;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%, #000 70%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 35%, #000 70%, transparent);
+    border-top: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+  }
+
+  .mark {
+    margin-top: clamp(4rem, 3rem + 6vw, 9rem);
+    padding-bottom: clamp(1.5rem, 1rem + 2vw, 3rem);
+  }
+  .mark :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+
+  @media (min-width: 1000px) {
+    .copy {
+      grid-column: 1 / span 7;
+    }
+    .weave {
+      display: block;
+      grid-column: 9 / -1;
+      min-height: 100%;
+    }
   }
 </style>

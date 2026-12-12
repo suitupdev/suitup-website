@@ -8,30 +8,40 @@ export interface FaqItem {
   link?: { href: string; label: string };
 }
 
-/** Word for word from the brief, except where noted in the step notes. */
+/** Home FAQ. Every answer restates a policy already published on /security, /pricing or /terms. */
 export const homeFaq: FaqItem[] = [
-  { q: 'Who owns the code?', a: 'You do. We work in your repositories and accounts.' },
   {
-    q: 'How do you keep my app and data safe?',
-    a: 'Written NDA, least-privilege access with MFA, staging first, and you approve every release.',
+    q: 'Will you work with my existing application?',
+    a: 'Yes. We fix and extend the app you already have. If a rebuild would genuinely make more sense, we tell you honestly.',
+  },
+  {
+    q: 'Do I have to share production access?',
+    a: 'We ask only for the access a task needs, with MFA and separate access for each engineer. Changes are built and tested on staging, and we remove all access when the work ends.',
     link: { href: '/security/', label: 'See how we handle security' },
+  },
+  {
+    q: 'Will I retain ownership of my code?',
+    a: 'Yes. You own the code we deliver once it’s paid for, and we work in your own repositories and accounts.',
+  },
+  {
+    q: 'What happens after the review?',
+    a: `You get a short written report of prioritised risks and a 20-minute walkthrough. If you want them fixed, the ${formatPrice(prices.healthCheck)} fee is credited toward an Audit or Rescue Sprint booked within 30 days.`,
+  },
+  {
+    q: 'Can you work with Lovable, Bolt and Cursor?',
+    a: 'Yes. That’s what we do: we secure, fix and extend apps built with Lovable, Bolt, Cursor and Supabase.',
+  },
+  {
+    q: 'Who approves changes?',
+    a: 'You do. Every change is tested on staging first, and nothing reaches production without your approval.',
+  },
+  {
+    q: 'How much will the fixes cost?',
+    a: `It depends on what needs fixing. The Health Check tells you, with a written scope and price before any work starts. A Rescue Sprint starts ${formatPrice(prices.rescue).replace('From', 'from')}.`,
   },
   {
     q: 'Do you use AI tools on my code?',
     a: 'Only with your written permission, and never with secrets or customer data.',
-  },
-  {
-    q: 'Do I need to rebuild my app?',
-    a: 'We assess honestly and tell you whether repair or rebuild makes more sense.',
-  },
-  {
-    q: 'How does the time difference work?',
-    a: 'We make progress during your night and keep a daily overlap window for questions.',
-  },
-  { q: 'Can I start small?', a: `Yes, with the ${formatPrice(prices.healthCheck)} Health Check.` },
-  {
-    q: 'Who will I work with?',
-    a: "The Suitup team, with Hariharan, Suitup's founder, as your named engineering contact.",
   },
 ];
 

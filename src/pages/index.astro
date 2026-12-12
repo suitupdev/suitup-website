@@ -3,11 +3,11 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/home/Hero.astro';
 import TechBand from '../components/home/TechBand.astro';
 import Problem from '../components/home/Problem.astro';
+import Services from '../components/home/Services.astro';
 import CaseStudy from '../components/home/CaseStudy.astro';
-import Offers from '../components/home/Offers.astro';
-import HowItWorks from '../components/home/HowItWorks.astro';
+import Process from '../components/home/Process.astro';
+import Pricing from '../components/home/Pricing.astro';
 import Founder from '../components/Founder.astro';
-import Guarantees from '../components/home/Guarantees.astro';
 import Faq from '../components/Faq.astro';
 import FinalCta from '../components/FinalCta.astro';
 import { homeFaq } from '../data/faq';
@@ -25,13 +25,13 @@ const jsonLd = [website(), webPage('/', title, description), professionalService
   {jsonLd}
 >
   <Hero />
-  <Problem />
-  <CaseStudy />
   <TechBand />
+  <Problem />
+  <Services />
+  <CaseStudy />
+  <Process />
   <Founder />
-  <Offers />
-  <HowItWorks />
-  <Guarantees />
+  <Pricing />
   <Faq items={homeFaq} />
   <FinalCta />
 </Base>

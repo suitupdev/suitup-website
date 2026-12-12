@@ -9,7 +9,7 @@ interface Props {
 const { title, lead } = Astro.props;
 ---
 
-<header class="page-header grid-paper">
+<header class="page-header">
   <div class="container">
     <h1>{title}</h1>
     <p class="lead">{lead}</p>
@@ -19,19 +19,18 @@ const { title, lead } = Astro.props;
 
 <style>
   .page-header {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    padding-block: clamp(4.5rem, 3rem + 6vw, 8.5rem) clamp(3.5rem, 2.5rem + 4vw, 6rem);
-    border-bottom: var(--line-strong);
+    padding-block: clamp(4rem, 2.5rem + 6vw, 9rem) clamp(3rem, 2rem + 4vw, 6rem);
+    border-bottom: var(--line);
   }
   h1 {
     font-size: var(--fs-h1);
-    max-width: 22ch;
+    font-weight: 450;
+    letter-spacing: -0.05em;
+    max-width: 16ch;
   }
   .lead {
-    margin-top: 1.75rem;
-    max-width: 42rem;
+    margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+    max-width: 40rem;
   }
   .page-header :global(.btn) {
     margin-top: 2.5rem;

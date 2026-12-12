@@ -1,0 +1,191 @@
+---
+import { overlapHours } from '../../config';
+
+const stages = [
+  {
+    name: 'Review',
+    body: 'We read your code, test the flows your customers rely on and look for risks.',
+    get: 'Clear findings, with evidence.',
+  },
+  {
+    name: 'Prioritise',
+    body: 'We rank what we found by business impact, so effort goes to what matters first.',
+    get: 'A fix plan you approve.',
+  },
+  {
+    name: 'Implement',
+    body: 'We make the changes in your repositories, as small pull requests you can follow.',
+    get: 'Tested pull requests.',
+  },
+  {
+    name: 'Verify',
+    body: 'Every change runs through automated tests and is checked on a staging copy of your app.',
+    get: 'Proof of what changed and how we checked it.',
+  },
+  {
+    name: 'Release',
+    body: 'Nothing reaches production until you say so.',
+    get: 'Your decision, every time.',
+  },
+];
+---
+
+<section class="section process" id="process" aria-labelledby="process-title">
+  <div class="container">
+    <div class="head grid-12">
+      <h2 id="process-title">You stay in control.</h2>
+      <p class="lead">
+        Every engagement follows the same path. You see what we found, decide what gets fixed, and approve every
+        release.
+      </p>
+    </div>
+
+    <ol class="flow" role="list">
+      {
+        stages.map((s, i) => (
+          <li class:list={{ final: i === stages.length - 1 }}>
+            <span class="rail" aria-hidden="true" />
+            <h3>{s.name}</h3>
+            <p class="body">{s.body}</p>
+            <p class="get">
+              <span class="visually-hidden">You receive: </span>
+              {s.get}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="overlap">
+      Work moves forward during your night, and we keep a daily overlap window for questions:
+      <strong>{overlapHours}</strong>.
+    </p>
+  </div>
+</section>
+
+<style>
+  .head {
+    row-gap: 1.5rem;
+    margin-bottom: clamp(3rem, 2rem + 4vw, 6rem);
+  }
+
+  .flow {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+  }
+  li {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+    padding: 0 0 2.5rem 2rem;
+  }
+  /* Mobile: one continuous vertical line, a short tick at each stage. */
+  .rail {
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    bottom: -0.6em;
+    width: 1px;
+    background: var(--border);
+  }
+  .rail::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 0;
+    width: 13px;
+    height: 1px;
+    background: var(--text);
+  }
+  li:last-child .rail {
+    bottom: auto;
+    height: 1px;
+  }
+  .final .rail::before {
+    background: var(--accent);
+    height: 3px;
+    top: -1px;
+  }
+
+  h3 {
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+  }
+  .final h3 {
+    color: var(--accent-deep);
+  }
+  .body {
+    color: var(--text-2);
+    max-width: 26rem;
+  }
+  .get {
+    font-size: var(--fs-small);
+    font-weight: 500;
+    padding-top: 0.75rem;
+    border-top: var(--line);
+    max-width: 26rem;
+  }
+  .final .get {
+    color: var(--accent);
+  }
+
+  .overlap {
+    margin-top: clamp(2rem, 1.5rem + 2vw, 4rem);
+    color: var(--text-2);
+    max-width: 44rem;
+  }
+  .overlap strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* Desktop: the same line runs horizontally through all five stages. */
+  @media (min-width: 1000px) {
+    .head h2 {
+      grid-column: 1 / span 6;
+    }
+    .head .lead {
+      grid-column: 8 / -1;
+      align-self: end;
+    }
+    .flow {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      column-gap: var(--col-gap);
+    }
+    li {
+      padding: 2.75rem 0 0;
+    }
+    .rail {
+      left: 0;
+      right: calc(var(--col-gap) * -1);
+      top: 0;
+      bottom: auto;
+      width: auto;
+      height: 1px;
+      transition: background-color 0.3s var(--ease);
+    }
+    li:last-child .rail {
+      right: 0;
+    }
+    .rail::before {
+      left: 0;
+      top: -8px;
+      width: 1px;
+      height: 17px;
+    }
+    .final .rail::before {
+      width: 3px;
+      height: 17px;
+      top: -8px;
+      left: -1px;
+    }
+    li:hover .rail {
+      background: var(--text);
+    }
+  }
+</style>

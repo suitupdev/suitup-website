@@ -1,111 +1,136 @@
 ---
-import Logo from './Logo.astro';
 import { site, links } from '../config';
 
 const year = new Date().getFullYear();
+const pages = [
+  { href: '/#services', label: 'Services' },
+  { href: '/#work', label: 'Work' },
+  { href: '/#process', label: 'Process' },
+  { href: '/pricing/', label: 'Pricing' },
+  { href: '/security/', label: 'Security' },
+  { href: '/about/', label: 'About' },
+];
 ---
 
 <footer class="site-footer">
-  <div class="container">
-    <div class="top">
-      <div class="brand">
-        <a href="/" aria-label="Suitup home" class="home"><Logo height={34} /></a>
-        <p class="tagline">{site.tagline}</p>
-      </div>
-
-      <nav aria-label="Footer">
-        <ul>
-          <li><a href="/pricing/">Pricing</a></li>
-          <li><a href="/security/">Security</a></li>
-          <li><a href="/about/">About</a></li>
-          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-          <li><a href={links.github} rel="me noopener" target="_blank">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-          {links.linkedin && <li><a href={links.linkedin} rel="me noopener" target="_blank">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>}
-        </ul>
-      </nav>
+  <div class="container grid-12 top">
+    <div class="contact">
+      <p class="say">Questions before you book? Email us.</p>
+      <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
+      <p class="base">Based in {site.base}, with a daily overlap window for UK and US time zones.</p>
     </div>
 
-    <div class="bottom">
-      <p>© {year} {site.name}{site.address ? ` · ${site.address}` : ''}</p>
-      <ul>
-        <li><a href="/terms/">Terms</a></li>
-        <li><a href="/privacy/">Privacy</a></li>
+    <nav aria-label="Footer" class="pages">
+      <ul role="list">
+        {pages.map((p) => <li><a href={p.href}>{p.label}</a></li>)}
       </ul>
-    </div>
+    </nav>
+
+    <ul class="social" role="list">
+      <li><a href={links.github} rel="me noopener" target="_blank">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+      {links.linkedin && <li><a href={links.linkedin} rel="me noopener" target="_blank">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>}
+    </ul>
+  </div>
+
+  <div class="container bottom">
+    <p>© {year} {site.name}{site.address ? ` · ${site.address}` : ''}</p>
+    <ul role="list">
+      <li><a href="/terms/">Terms</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+    </ul>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    border-top: var(--line-strong);
-    padding-block: 80px 40px;
+    background: var(--dark);
+    color: var(--on-dark);
+    padding-block: clamp(3.5rem, 3rem + 3vw, 6rem) 2rem;
+  }
+  .site-footer :global(:focus-visible) {
+    outline-color: var(--on-dark);
   }
   .top {
-    display: grid;
-    gap: 3rem;
-  }
-  .home {
-    display: inline-flex;
-    min-height: 44px;
-    align-items: center;
-  }
-  .home,
-  .home:hover {
-    text-decoration: none;
-  }
-  .tagline {
-    margin-top: 1.5rem;
-    font-family: var(--font-display);
-    font-size: var(--fs-h2);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
+    row-gap: 2.5rem;
   }
   ul {
     list-style: none;
     margin: 0;
     padding: 0;
   }
-  nav ul {
-    display: grid;
-    gap: 0.25rem;
-  }
-  a:not(.home) {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--text);
-    font-weight: 500;
+  a {
+    color: var(--on-dark);
     text-decoration: none;
   }
-  a:not(.home):hover {
+  a:hover {
     text-decoration: underline;
+    text-decoration-color: var(--on-dark-2);
+  }
+  .contact {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+  }
+  .say,
+  .base {
+    color: var(--on-dark-2);
+  }
+  .email {
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+    justify-self: start;
+    margin-bottom: 0.75rem;
+  }
+  .pages ul,
+  .social {
+    display: grid;
+    align-content: start;
+  }
+  .pages a,
+  .social a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
   }
   .bottom {
-    margin-top: 4rem;
+    margin-top: clamp(3rem, 2rem + 3vw, 5rem);
     padding-top: 1.5rem;
-    border-top: var(--line);
+    border-top: 1px solid rgb(245 245 239 / 0.16);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
-    color: var(--text-2);
+    color: var(--on-dark-2);
     font-size: var(--fs-small);
   }
   .bottom ul {
     display: flex;
     gap: 1.5rem;
   }
+  .bottom a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 
-  @media (min-width: 820px) {
-    .top {
-      grid-template-columns: 1fr auto;
-      align-items: end;
-    }
-    nav ul {
+  @media (min-width: 720px) {
+    .pages ul {
       grid-template-columns: repeat(2, auto);
       column-gap: 3rem;
+      justify-content: start;
+    }
+  }
+  @media (min-width: 1000px) {
+    .contact {
+      grid-column: 1 / span 6;
+    }
+    .pages {
+      grid-column: 8 / span 3;
+    }
+    .social {
+      grid-column: 11 / -1;
     }
   }
 </style>

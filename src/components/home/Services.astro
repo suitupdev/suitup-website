@@ -1,0 +1,248 @@
+---
+/**
+ * Services directory: full-width rows. Each opens to the problem, the work, what you receive, the price
+ * and the next step. Native <details> (one open at a time via name=), so it works without JavaScript.
+ */
+import { ArrowRight } from '@lucide/astro';
+import BookingLink from '../BookingLink.astro';
+import ServiceArt from './ServiceArt.astro';
+import { services } from '../../data/services';
+---
+
+<section class="section services" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <div class="head grid-12">
+      <h2 id="services-title">Engineering for what comes next.</h2>
+      <p class="lead">
+        Most founders start with a Health Check. From there, we fix, build or stay on as your engineering team, only
+        where it’s worth it.
+      </p>
+    </div>
+
+    <div class="directory">
+      {
+        services.map((s, i) => (
+          <details name="services" open={i === 0}>
+            <summary>
+              <span class="name">{s.name}</span>
+              <span class="line">{s.line}</span>
+              <span class="toggle" aria-hidden="true" />
+            </summary>
+            <div class="body grid-12">
+              <div class="art">
+                <ServiceArt kind={s.art} />
+              </div>
+              <dl class="facts">
+                <div>
+                  <dt>The problem</dt>
+                  <dd>{s.problem}</dd>
+                </div>
+                <div>
+                  <dt>What we do</dt>
+                  <dd>{s.work}</dd>
+                </div>
+                <div>
+                  <dt>What you receive</dt>
+                  <dd>
+                    <ul class="ticks" role="list">
+                      {s.receive.map((r) => (
+                        <li>{r}</li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Price</dt>
+                  <dd>{s.price}</dd>
+                </div>
+              </dl>
+              <div class="next">
+                {s.offer === 'healthCheck' ? (
+                  <BookingLink offer="healthCheck" location={`services-${s.id}`}>
+                    {s.cta.label} <ArrowRight aria-hidden="true" />
+                  </BookingLink>
+                ) : s.offer ? (
+                  <BookingLink offer={s.offer} variant="ghost" location={`services-${s.id}`}>
+                    {s.cta.label} <ArrowRight aria-hidden="true" />
+                  </BookingLink>
+                ) : (
+                  <BookingLink variant="ghost" location={`services-${s.id}`}>
+                    {s.cta.label} <ArrowRight aria-hidden="true" />
+                  </BookingLink>
+                )}
+              </div>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+
+    <p class="foot">
+      Full prices and terms are on the <a href="/pricing/">pricing page</a>. Prices exclude taxes.
+    </p>
+  </div>
+</section>
+
+<style>
+  .head {
+    row-gap: 1.5rem;
+    margin-bottom: clamp(3rem, 2rem + 4vw, 6rem);
+  }
+  .head h2 {
+    max-width: 12ch;
+  }
+
+  .directory {
+    border-top: var(--line-strong);
+  }
+  details {
+    border-bottom: var(--line);
+  }
+  summary {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+    padding-block: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .name {
+    font-size: clamp(1.625rem, 1.1rem + 2.2vw, 3rem);
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 1.08;
+    transition: color 0.25s var(--ease);
+  }
+  .line {
+    grid-column: 1;
+    grid-row: 2;
+    color: var(--text-2);
+    max-width: 34rem;
+  }
+  .toggle {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    position: relative;
+    width: 24px;
+    height: 24px;
+  }
+  .toggle::before,
+  .toggle::after {
+    content: '';
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    top: 50%;
+    height: 1.5px;
+    background: var(--text);
+    transition: transform 0.3s var(--ease);
+  }
+  .toggle::after {
+    transform: rotate(90deg);
+  }
+  details[open] .toggle::after {
+    transform: rotate(0deg);
+  }
+  summary:hover .name,
+  details[open] .name {
+    color: var(--accent-deep);
+  }
+
+  .body {
+    row-gap: 2rem;
+    padding-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    details[open] .body {
+      animation: open 0.4s var(--ease) both;
+    }
+  }
+  @keyframes open {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+  .art {
+    max-width: 240px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+  }
+  .facts {
+    margin: 0;
+    display: grid;
+    gap: 1.5rem;
+  }
+  dt {
+    font-size: var(--fs-small);
+    color: var(--text-2);
+    margin-bottom: 0.375rem;
+  }
+  dd {
+    margin: 0;
+    line-height: 1.55;
+  }
+  .ticks {
+    gap: 0.375rem;
+  }
+  .next :global(.btn) {
+    width: 100%;
+  }
+
+  .foot {
+    margin-top: 2rem;
+    color: var(--text-2);
+    font-size: var(--fs-small);
+  }
+
+  @media (min-width: 640px) {
+    .next :global(.btn) {
+      width: auto;
+    }
+    .facts {
+      grid-template-columns: 1fr 1fr;
+      column-gap: var(--col-gap);
+    }
+  }
+  @media (min-width: 1000px) {
+    .head h2 {
+      grid-column: 1 / span 7;
+    }
+    .head .lead {
+      grid-column: 8 / -1;
+      align-self: end;
+    }
+    summary {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--col-gap);
+    }
+    .name {
+      grid-column: 1 / span 6;
+    }
+    .line {
+      grid-column: 7 / span 5;
+      grid-row: 1;
+    }
+    .toggle {
+      grid-column: 12;
+      grid-row: 1;
+      justify-self: end;
+    }
+    .art {
+      grid-column: 1 / span 3;
+      align-self: start;
+      max-width: none;
+    }
+    .facts {
+      grid-column: 7 / span 6;
+    }
+    .next {
+      grid-column: 7 / span 6;
+    }
+  }
+</style>

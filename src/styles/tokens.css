@@ -1,47 +1,49 @@
-/* Design tokens. Light, Swiss-style: warm paper, black ink, cyan only in the logo. */
+/*
+ * Design tokens. Mostly neutral surfaces, dark type for structure, emerald as a small, deliberate accent.
+ * Contrast (WCAG AA) against --bg: text 17.6:1, text-2 7.0:1, text-3 5.0:1, accent 6.6:1.
+ */
 :root {
   /* Colour */
-  --bg: #f5f5f1; /* warm paper */
-  --surface: #ecece6; /* panels */
-  --card: #ffffff; /* raised cards and mockups */
-  --border: #d9d9d1; /* hairlines */
-  --rule: #111111; /* strong rules */
-  --text: #111111;
-  --text-2: #55565b; /* 6.9:1 on --bg */
-  --text-3: #6b6c70; /* 5.0:1 on --bg, for de-emphasised headline words */
-  --accent: #111111; /* buttons and links are ink */
-  --accent-ink: #ffffff;
-  --good: #15803d; /* 5.0:1 */
-  --warn: #b45309; /* 4.9:1 */
-  --grid: rgb(17 17 17 / 0.055);
+  --bg: #fafaf7;
+  --surface: #f1f2ed;
+  --card: #ffffff;
+  --border: #daddd6;
+  --rule: #111311;
+  --text: #111311;
+  --text-2: #555b55;
+  --text-3: #6a706a;
+  --accent: #12684f;
+  --accent-deep: #073d30;
+  --dark: #071b15;
+  --on-dark: #f5f5ef;
+  --on-dark-2: #b9c4bd;
+  --warn: #b45309;
 
-  /* Type */
+  /* Type: one grotesk family. The serif lives only in the wordmark. */
   --font-display: 'Inter Tight Variable', 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
   --font-body: 'Inter Tight Variable', 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --fs-body: 1.0625rem; /* 17px */
-  --fs-lead: clamp(1.1875rem, 1.1rem + 0.45vw, 1.4375rem);
+  --fs-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); /* 17 to 19px */
+  --fs-lead: clamp(1.1875rem, 1.05rem + 0.55vw, 1.3125rem); /* 19 to 21px */
   --fs-small: 0.9375rem;
-  --fs-label: 0.75rem;
-  --fs-h1: clamp(2.25rem, 1.5rem + 2.9vw, 4rem);
-  --fs-h2: clamp(1.875rem, 1.55rem + 1.4vw, 2.75rem);
-  --fs-h3: clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem);
+  --fs-hero: clamp(2.125rem, 1rem + 7.4vw, 7.5rem); /* 34 to 120px */
+  --fs-h1: clamp(2.625rem, 1.4rem + 4.6vw, 5rem); /* inner pages */
+  --fs-h2: clamp(2.25rem, 1.2rem + 4vw, 5rem); /* 36 to 80px */
+  --fs-h2-sm: clamp(1.875rem, 1.3rem + 2.2vw, 3.25rem);
+  --fs-h3: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --track-display: -0.045em;
 
-  /* Layout */
-  --max: 1200px;
-  --gutter: clamp(1.25rem, 4vw, 2.5rem);
-  --section: 64px; /* mobile; desktop set below */
-  --radius: 0px;
+  /* Layout: 12 columns, up to 1440px of content. */
+  --max: 1440px;
+  --gutter: clamp(1.25rem, 4.5vw, 5rem);
+  --col-gap: clamp(1rem, 2vw, 2rem);
+  --section: clamp(5rem, 3rem + 8vw, 10rem);
+  --radius: 2px;
   --line: 1px solid var(--border);
   --line-strong: 1px solid var(--rule);
 
   /* Motion */
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-@media (min-width: 960px) {
-  :root {
-    --section: 120px;
-  }
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
