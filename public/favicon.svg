@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" rx="112" fill="#0B0F17"/>
-  <path d="M128 168 L196 132 L256 252 L316 132 L384 168 L384 270 C384 340 330 390 256 424 C182 390 128 340 128 270 Z" fill="#E6EDF3"/>
-  <path d="M146 158 L168 146 L250 262 Z" fill="#0B0F17"/>
-  <path d="M366 158 L344 146 L262 262 Z" fill="#0B0F17"/>
-  <circle cx="256" cy="326" r="30" fill="#38BDF8"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><title>Suitup</title><rect width="512" height="512" rx="112" fill="#0c0b0a"/><path fill="#ffffff" transform="translate(13.8 -71.25) scale(0.77)" d="M466 251 L430 334 C369 170 218 254 268 328 C301 378 471 390 471 495 C471 617 303 661 158 574 L204 481 C283 677 433 608 391 518 C360 455 185 448 185 337 C185 233 312 206 466 251Z"/></svg>

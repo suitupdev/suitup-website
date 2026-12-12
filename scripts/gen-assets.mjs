@@ -1,10 +1,10 @@
-// Generates favicons from public/brand/shield-icon.svg.
+// Generates favicons from public/brand/suitup-icon.svg (the S from the approved wordmark).
 // Run once with `npm run assets` and commit the output in public/.
 import { readFile, writeFile } from 'node:fs/promises';
 import sharp from 'sharp';
 
 const root = new URL('../public/', import.meta.url);
-const src = await readFile(new URL('brand/shield-icon.svg', root), 'utf8');
+const src = await readFile(new URL('brand/suitup-icon.svg', root), 'utf8');
 
 // Strip the embedded C2PA metadata block: it is ~7 KB and browsers don't need it.
 const clean = src
