@@ -126,8 +126,8 @@ a:hover {
 }
 
 ::selection {
-  background: var(--accent-deep);
-  color: var(--on-dark);
+  background: var(--brand);
+  color: var(--on-brand);
 }
 
 /* ---------- Layout ---------- */
@@ -324,11 +324,11 @@ a:hover {
 }
 
 .btn-primary {
-  background: var(--text);
-  color: var(--on-dark);
+  background: var(--brand);
+  color: var(--on-brand);
 }
 .btn-primary:hover {
-  background: var(--accent-deep);
+  background: var(--brand-hover);
 }
 
 .btn-ghost {

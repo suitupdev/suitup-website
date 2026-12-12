@@ -237,15 +237,15 @@ const problems: { kind: ProblemKind; title: string; sees: string; cost: string; 
     top: 1.15rem;
     bottom: 1.15rem;
     width: 2px;
-    background: var(--accent);
+    background: var(--brand-line);
     transform: scaleY(0);
     transition: transform 0.3s var(--ease);
   }
   [role='tab']:hover {
-    color: var(--text);
+    color: var(--interactive-hover);
   }
   [role='tab'][aria-selected='true'] {
-    color: var(--text);
+    color: var(--brand);
   }
   [role='tab'][aria-selected='true']::before {
     transform: scaleY(1);

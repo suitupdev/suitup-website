@@ -2,12 +2,13 @@
 /**
  * Suitup wordmark. Paths are copied unchanged from public/brand/suitup-wordmark.svg (approved artwork);
  * keep them in sync with that file. Drawn inline in currentColor so it needs no extra request:
- * tone="dark" (default) is the black variant for light backgrounds, tone="light" the white variant for dark ones.
+ * tone="dark" (default) is the black variant for light backgrounds, tone="light" the white variant for dark ones,
+ * tone="brand" the signature deep emerald (site header).
  */
 interface Props {
   /** Rendered height in px. Width follows the artwork's 1480:522 proportions. */
   height?: number;
-  tone?: 'dark' | 'light';
+  tone?: 'dark' | 'light' | 'brand';
 }
 const { height = 28, tone = 'dark' } = Astro.props;
 const width = Math.round((height * 1480) / 522);
@@ -41,5 +42,8 @@ const width = Math.round((height * 1480) / 522);
   }
   .light {
     color: #ffffff;
+  }
+  .brand {
+    color: var(--brand);
   }
 </style>

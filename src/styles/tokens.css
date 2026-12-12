@@ -1,6 +1,8 @@
 /*
- * Design tokens. Mostly neutral surfaces, dark type for structure, emerald as a small, deliberate accent.
- * Contrast (WCAG AA) against --bg: text 17.6:1, text-2 7.0:1, text-3 5.0:1, accent 6.6:1.
+ * Design tokens. Ivory surfaces and dark type for structure; deep emerald is Suitup's signature colour,
+ * used for the wordmark, primary actions, prices and the functional parts of the drawings, never as decoration.
+ * Contrast (WCAG AA) against --bg: text 17.6:1, text-2 7.0:1, text-3 5.0:1, accent 6.4:1, brand 11.7:1; text-2 on --surface-tint 6.2:1.
+ * On --brand: on-brand 11.2:1; on --brand-hover: on-brand 8.2:1.
  */
 :root {
   /* Colour */
@@ -18,6 +20,15 @@
   --on-dark: #f5f5ef;
   --on-dark-2: #b9c4bd;
   --warn: #b45309;
+
+  /* Brand roles. Reuse these rather than the raw colours above. */
+  --brand: var(--accent-deep); /* signature deep emerald: wordmark, primary buttons, prices, closing section */
+  --brand-hover: #0c5341; /* a step lighter, for hover on brand surfaces */
+  --on-brand: var(--on-dark); /* ivory text on brand surfaces */
+  --brand-line: var(--accent); /* fine emerald strokes in drawings and selected-state markers */
+  --interactive-hover: var(--brand); /* navigation and tab hover */
+  --price: var(--brand);
+  --surface-tint: #eff3ee; /* green-tinted ivory, for the selected work section only */
 
   /* Type: Inter Tight for the interface; Newsreader, used selectively, for editorial statements, the founder's note and the testimonial. */
   --font-display: 'Inter Tight Variable', 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;

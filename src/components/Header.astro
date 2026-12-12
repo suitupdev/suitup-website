@@ -17,7 +17,7 @@ const isCurrent = (href: string) => !href.includes('#') && (path === href || pat
 <header class="site-header">
   <div class="container bar">
     <a href="/" class="home" aria-label="Suitup home">
-      <Logo height={32} />
+      <Logo height={32} tone="brand" />
     </a>
 
     <nav aria-label="Main" class="nav-desktop">
@@ -127,7 +127,7 @@ const isCurrent = (href: string) => !href.includes('#') && (path === href || pat
   }
   .nav-desktop a:hover,
   .nav-desktop [aria-current='page'] {
-    color: var(--text);
+    color: var(--interactive-hover);
   }
 
   /* Mobile menu: native <details>; a few lines of script close it after a link or on Escape. */
@@ -212,7 +212,7 @@ const isCurrent = (href: string) => !href.includes('#') && (path === href || pat
   }
   .sheet a:not(.btn):hover,
   .sheet [aria-current='page'] {
-    color: var(--accent);
+    color: var(--interactive-hover);
   }
   .sheet :global(.btn) {
     width: 100%;

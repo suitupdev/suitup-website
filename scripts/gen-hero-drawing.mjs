@@ -15,7 +15,7 @@
 import { writeFile } from 'node:fs/promises';
 
 const INK = '#111311';
-const EM = '#12684f';
+const EM = '#12684f'; // --brand-line in src/styles/tokens.css
 const MUTED = '#555b55';
 const f = (n) => (Math.round(n * 10) / 10).toString();
 
@@ -176,7 +176,7 @@ function gauge(x, stem = 84, R = 50) {
     const [sx, sy] = p(b0), [ex, ey] = p(b1);
     return `M${f(sx)},${f(sy)} A${r},${r} 0 0 1 ${f(ex)},${f(ey)}`;
   };
-  out.push(path(arc(R - 11.5, 0, 45), `fill="none" stroke="${INK}" stroke-width="5"`));
+  out.push(path(arc(R - 11.5, 0, 45), `fill="none" stroke="${EM}" stroke-width="5"`)); // alert threshold
   const na = (-150 * Math.PI) / 180;
   out.push(path(`M${f(x - 4 * Math.cos(na))},${f(cy - 4 * Math.sin(na))} L${f(x + (R - 15) * Math.cos(na))},${f(cy + (R - 15) * Math.sin(na))}`, `stroke="${EM}" stroke-width="2.25" stroke-linecap="round"`));
   out.push(`<circle cx="${x}" cy="${f(cy)}" r="4.5" fill="${EM}"/>`);
@@ -216,7 +216,7 @@ const wideLabels = (() => {
   const T = (x, y, name, notes, anchor = 'start') =>
     `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="20" font-weight="500" fill="${INK}">${name}</text>` +
     notes.map((n, i) => `<text x="${x}" y="${y + 25 + i * 23}" text-anchor="${anchor}" font-size="18" fill="${MUTED}">${n}</text>`).join('');
-  const L = (pts) => path('M' + pts.map(([x, y]) => `${f(x)},${f(y)}`).join(' L'), `fill="none" ${stroke(0.8, INK, 0.7)}`) + `<circle cx="${f(pts[0][0])}" cy="${f(pts[0][1])}" r="2.2" fill="${INK}"/>`;
+  const L = (pts) => path('M' + pts.map(([x, y]) => `${f(x)},${f(y)}`).join(' L'), `fill="none" ${stroke(0.8, INK, 0.7)}`) + `<circle cx="${f(pts[0][0])}" cy="${f(pts[0][1])}" r="2.6" fill="${EM}"/>`;
   const y0 = WOY;
   const g = wide.gauge;
   return [
@@ -242,7 +242,7 @@ const tallLabels = (() => {
   const T = (x, y, lines, anchor = 'start') =>
     lines.map((l, i) => `<text x="${x}" y="${y + i * 24}" text-anchor="${anchor}" font-size="21" font-weight="500" fill="${INK}">${l}</text>`).join('');
   const M = (x, y, text, anchor) => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="19" fill="${MUTED}">${text}</text>`;
-  const L = (pts) => path('M' + pts.map(([x, y]) => `${f(x)},${f(y)}`).join(' L'), `fill="none" ${stroke(1, INK, 0.7)}`) + `<circle cx="${f(pts[0][0])}" cy="${f(pts[0][1])}" r="2.6" fill="${INK}"/>`;
+  const L = (pts) => path('M' + pts.map(([x, y]) => `${f(x)},${f(y)}`).join(' L'), `fill="none" ${stroke(1, INK, 0.7)}`) + `<circle cx="${f(pts[0][0])}" cy="${f(pts[0][1])}" r="3" fill="${EM}"/>`;
   const g = tall.gauge;
   const x = TOX;
   return [

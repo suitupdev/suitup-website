@@ -7,7 +7,7 @@ import HeroArt from './HeroArt.astro';
   <div class="container grid-12 layout">
     <h1 id="hero-title" class="title">
       <span class="line">Software,</span>
-      <span class="line">meticulously engineered.</span>
+      <span class="line">meticulously engineered<span class="stop">.</span></span>
     </h1>
 
     <div class="copy">
@@ -44,6 +44,9 @@ import HeroArt from './HeroArt.astro';
   }
   .line {
     display: block;
+  }
+  .stop {
+    color: var(--brand);
   }
   @media (prefers-reduced-motion: no-preference) {
     .line {
