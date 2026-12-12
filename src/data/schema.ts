@@ -23,7 +23,7 @@ export function organization(): Node {
     '@id': ids.org,
     name: site.name,
     url: `${site.url}/`,
-    logo: `${site.url}/icon-512.png`,
+    logo: `${site.url}/icon-v2-512.png`,
     email: site.email,
     description: site.description,
     slogan: site.tagline,
