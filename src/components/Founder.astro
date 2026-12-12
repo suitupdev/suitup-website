@@ -1,56 +1,40 @@
 ---
 /**
- * The founder's own first-person introduction, in his exact words, set in the editorial serif, with his photo.
- * Facts only: see founder and team in src/config.ts. The team row shows on the about page only.
+ * Homepage founder note: the founder's own introduction, in his words, beside his portrait.
+ * The portrait is a black-and-white treatment of the original photograph (scripts/gen-founder-photo.mjs);
+ * the original, public/brand/founder.jpg, is kept unchanged. The full team is on /about/.
  */
-import { ArrowUpRight } from '@lucide/astro';
-import { founder, team } from '../config';
+import { ArrowRight, ArrowUpRight } from '@lucide/astro';
+import { founder } from '../config';
 
 interface Props {
-  heading?: string;
   id?: string;
-  /** Load the photo immediately when it sits near the top of the page. */
-  eager?: boolean;
-  /** Show the rest of the team under the intro (about page only). */
-  showTeam?: boolean;
 }
-const {
-  heading = 'Who you’ll work with',
-  id = 'team',
-  eager = false,
-  showTeam = false,
-} = Astro.props;
+const { id = 'team' } = Astro.props;
 ---
 
 <section class="section founder" id={id} aria-labelledby={`${id}-title`}>
   <div class="container">
-    <div class="grid-12 main">
-      <h2 id={`${id}-title`} class="running-head team-title">{heading}</h2>
+    <h2 id={`${id}-title`} class="running-head">Who you’ll work with</h2>
 
-      <figure class="portrait">
-        <picture>
-          <source
-            type="image/webp"
-            srcset="/brand/founder-420.webp 420w, /brand/founder-640.webp 640w, /brand/founder-840.webp 840w"
-            sizes="(min-width: 1000px) 360px, 280px"
-          />
-          <img
-            src={founder.photo}
-            alt={founder.photoAlt}
-            width="840"
-            height="1050"
-            loading={eager ? 'eager' : 'lazy'}
-            fetchpriority={eager ? 'high' : 'auto'}
-            decoding="async"
-          />
-        </picture>
-        <figcaption>
-          <span class="name">{founder.fullName}</span>
-          <span class="role">Founder, Suitup</span>
-        </figcaption>
-      </figure>
+    <div class="grid-12 note">
+      <picture class="portrait">
+        <source
+          type="image/webp"
+          srcset="/brand/founder-portrait-420.webp 420w, /brand/founder-portrait-640.webp 640w, /brand/founder-portrait-840.webp 840w"
+          sizes="(min-width: 1000px) 30vw, (min-width: 600px) 300px, 62vw"
+        />
+        <img
+          src="/brand/founder-portrait.jpg"
+          alt={`${founder.fullName}, founder of Suitup`}
+          width="840"
+          height="1050"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
 
-      <div class="note">
+      <div class="words">
         <div class="letter">
           <p class="hello">I’m {founder.name}, the founder of Suitup.</p>
           <p>
@@ -59,78 +43,38 @@ const {
           </p>
           <p>When you work with Suitup, you work directly with me.</p>
         </div>
-        <ul class="links" role="list">
-          <li>
-            <a href={founder.github} class="text-link" rel="me noopener" target="_blank">
-              GitHub <ArrowUpRight aria-hidden="true" /><span class="visually-hidden"> (opens in a new tab)</span>
-            </a>
-          </li>
+
+        <p class="signoff">
+          <span class="name">{founder.fullName}</span>
+          <span class="role">Founder</span>
+        </p>
+
+        <div class="links">
+          <a href={founder.github} rel="me noopener" target="_blank"
+            >GitHub<span class="visually-hidden"> (opens in a new tab)</span></a
+          >
           {
             founder.linkedin && (
-              <li>
-                <a href={founder.linkedin} class="text-link" rel="me noopener" target="_blank">
-                  LinkedIn <ArrowUpRight aria-hidden="true" />
-                  <span class="visually-hidden"> (opens in a new tab)</span>
-                </a>
-              </li>
+              <a href={founder.linkedin} rel="me noopener" target="_blank">
+                LinkedIn<span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
             )
           }
-          {
-            !showTeam && (
-              <li>
-                <a href="/about/" class="text-link">
-                  Meet the team
-                </a>
-              </li>
-            )
-          }
-        </ul>
+          <a href="/about/#people" class="text-link team">Meet the team <ArrowRight aria-hidden="true" /></a>
+        </div>
       </div>
     </div>
-
-    {
-      showTeam && (
-        <ul class="team" role="list" aria-label="The rest of the team">
-          {team.map((m) => (
-            <li>
-              <p class="member">{m.name}</p>
-              <p class="member-role">{m.role}</p>
-              <p class="member-focus">{m.focus}</p>
-              {(m.github || m.linkedin) && (
-                <p class="member-links">
-                  {m.github && (
-                    <a href={m.github} class="text-link" rel="noopener" target="_blank">
-                      GitHub<span class="visually-hidden"> of {m.name} (opens in a new tab)</span>
-                    </a>
-                  )}
-                  {m.linkedin && (
-                    <a href={m.linkedin} class="text-link" rel="noopener" target="_blank">
-                      LinkedIn<span class="visually-hidden"> of {m.name} (opens in a new tab)</span>
-                    </a>
-                  )}
-                </p>
-              )}
-            </li>
-          ))}
-        </ul>
-      )
-    }
   </div>
 </section>
 
 <style>
-  .main {
-    row-gap: 2.5rem;
-  }
-  .team-title {
-    grid-column: 1 / -1;
-    margin-bottom: 0;
+  .note {
+    row-gap: 2rem;
+    align-items: start;
   }
   .portrait {
-    margin: 0;
-    max-width: 240px;
-    display: grid;
-    gap: 0.875rem;
+    display: block;
+    width: min(62vw, 300px);
   }
   .portrait img {
     width: 100%;
@@ -138,109 +82,83 @@ const {
     object-fit: cover;
     border-radius: var(--radius);
     background: var(--surface);
-    filter: saturate(0.85);
-  }
-  figcaption {
-    display: grid;
-    gap: 0.125rem;
-    font-size: var(--fs-small);
-  }
-  .name {
-    font-weight: 500;
-  }
-  .role {
-    color: var(--text-2);
   }
 
-  .note {
+  .words {
     display: grid;
-    gap: 2.5rem;
-    align-content: start;
+    justify-items: start;
   }
   .letter {
     display: grid;
-    gap: 1.25rem;
+    gap: 1.125rem;
     font-family: var(--font-serif);
     font-optical-sizing: auto;
     font-size: var(--fs-quote);
     font-weight: 380;
     line-height: 1.45;
-    max-width: 32em;
+    max-width: 30em;
   }
   .letter .hello {
     font-size: var(--fs-statement);
     line-height: 1.1;
     letter-spacing: -0.012em;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.375rem;
+    max-width: 14em;
+  }
+  .signoff {
+    display: grid;
+    gap: 0.125rem;
+    margin-top: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
+  }
+  .name {
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .role {
+    font-size: var(--fs-small);
+    color: var(--text-2);
   }
   .links {
-    list-style: none;
-    margin: 0;
-    padding: 1.25rem 0 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 0 2rem;
-    border-top: var(--line);
-    max-width: 40rem;
-  }
-
-  .team {
-    list-style: none;
-    margin: clamp(3rem, 2.4rem + 2.4vw, 5rem) 0 0;
-    padding: 0;
-    display: grid;
-    border-top: var(--line-strong);
-  }
-  .team li {
-    display: grid;
-    align-content: start;
-    gap: 0.375rem;
-    padding: 1.5rem 0;
-    border-bottom: var(--line);
-  }
-  .member {
-    font-size: 1.5rem;
-    font-weight: 400;
-    letter-spacing: -0.03em;
-    line-height: 1.2;
-  }
-  .member-role {
+    align-items: center;
+    gap: 0.25rem 1.5rem;
+    margin-top: 1.5rem;
     font-size: var(--fs-small);
-    font-weight: 500;
-    color: var(--accent);
   }
-  .member-focus {
-    margin-top: 0.25rem;
+  .links a:not(.team) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--text-2);
-    line-height: 1.55;
-    max-width: 30rem;
+    text-decoration-color: var(--border);
   }
-  .member-links {
-    display: flex;
-    gap: 1.5rem;
-    margin-top: 0.5rem;
+  .links a:not(.team):hover {
+    color: var(--text);
+    text-decoration-color: var(--accent);
+  }
+  .team {
+    font-size: 1rem;
   }
 
-  @media (min-width: 720px) {
-    .team {
-      grid-template-columns: repeat(3, 1fr);
-      column-gap: var(--col-gap);
+  @media (min-width: 600px) and (max-width: 999px) {
+    .portrait {
+      grid-column: 1 / span 5;
+      width: 100%;
     }
-    .team li {
-      border-bottom: 0;
-      padding-top: 2rem;
+    .words {
+      grid-column: 6 / -1;
     }
   }
   @media (min-width: 1000px) {
     .portrait {
-      grid-column: 1 / span 3;
-      grid-row: 2;
-      max-width: none;
-      align-self: start;
+      grid-column: 1 / span 4;
+      width: 100%;
     }
-    .note {
-      grid-column: 5 / -1;
-      grid-row: 2;
+    .words {
+      grid-column: 5 / span 7;
+      padding-left: var(--col-gap);
+      padding-top: 0.5rem;
     }
   }
 </style>

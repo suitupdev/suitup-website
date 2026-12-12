@@ -45,12 +45,15 @@ export const founder = {
 } as const;
 
 /**
- * The rest of the team, shown under the founder's intro. Names, roles and focus as given by the owner
- * (10 December 2026). Add a person's links only when they supply them.
+ * The rest of the team, listed with the founder on /about/. Names and responsibilities as given by the owner
+ * (10 and 12 December 2026); descriptions restate what each person does, nothing more.
+ * Add a person's links only when they supply them.
  */
 export interface TeamMember {
   name: string;
+  /** Area of responsibility, as given by the owner. */
   role: string;
+  /** What this person contributes to a client's project. */
   focus: string;
   github?: string;
   linkedin?: string;
@@ -59,18 +62,18 @@ export interface TeamMember {
 export const team: TeamMember[] = [
   {
     name: 'Wasif Ahmed',
-    role: 'Full-stack engineer, security audits',
-    focus: 'Works across the whole stack and deep in the internals of client apps, and runs our security audits.',
+    role: 'Full-stack Engineering & Security',
+    focus: 'Works across the whole stack and deep in the internals of client apps, and runs Suitup’s security audits.',
   },
   {
     name: 'Pavan',
-    role: 'Software developer, applied AI and backend',
-    focus: 'Designs reliable APIs and backend services, and builds AI into products in ways that are easy to verify.',
+    role: 'Applied AI & Backend Engineering',
+    focus: 'Designs the APIs and backend services a product relies on, and builds AI into it in ways that are easy to verify.',
   },
   {
     name: 'Vamshi',
-    role: 'Lead researcher, outreach support',
-    focus: 'Researches AI tools, agents and LLM-powered systems, and supports our outreach.',
+    role: 'Research & Outreach',
+    focus: 'Researches AI tools, agents and LLM-powered systems for the team, and supports Suitup’s outreach.',
   },
 ];
 

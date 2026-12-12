@@ -1,10 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
-import Founder from '../components/Founder.astro';
 import FinalCta from '../components/FinalCta.astro';
 import { webPage, person } from '../data/schema';
-import { site, links, overlapHours } from '../config';
+import { site, links, overlapHours, founder, team } from '../config';
+
+/** Everyone, founder first. Descriptions say what each person contributes to a client's project. */
+const people = [
+  {
+    name: founder.fullName,
+    role: 'Founder',
+    focus:
+      'Your named engineering contact from the first call to release. Scopes each engagement with you and answers for the work.',
+    github: founder.github,
+    linkedin: founder.linkedin,
+  },
+  ...team,
+];
 
 const title = 'About Suitup | Founder-Led Engineering Studio';
 const description =
@@ -18,7 +30,63 @@ const jsonLd = [webPage('/about/', title, description, 'AboutPage'), person()];
     lead={`A small engineering studio in ${site.base}, led by its founder. We build new software, take over existing codebases and fix what breaks as products grow.`}
   />
 
-  <Founder id="about-founder" eager showTeam />
+  <section class="section intro" aria-labelledby="founder-title">
+    <div class="container grid-12 intro-grid">
+      <div class="intro-text">
+        <h2 id="founder-title" class="statement">Founded and led by <span class="nowrap">{founder.fullName}.</span></h2>
+        <p>{founder.bio[0]}</p>
+        <p>{founder.bio[1]}</p>
+      </div>
+      <picture class="portrait">
+        <source
+          type="image/webp"
+          srcset="/brand/founder-portrait-420.webp 420w, /brand/founder-portrait-640.webp 640w, /brand/founder-portrait-840.webp 840w"
+          sizes="(min-width: 1000px) 28vw, (min-width: 600px) 280px, 62vw"
+        />
+        <img
+          src="/brand/founder-portrait.jpg"
+          alt={`${founder.fullName}, founder of Suitup`}
+          width="840"
+          height="1050"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </picture>
+    </div>
+  </section>
+
+  <section class="section people" id="people" aria-labelledby="people-title">
+    <div class="container">
+      <h2 id="people-title" class="running-head">The people behind Suitup</h2>
+      <p class="studio">Suitup is four people. You work directly with the ones engineering your product.</p>
+      <ul class="directory" role="list">
+        {
+          people.map((p) => (
+            <li class="person">
+              <h3 class="name">{p.name}</h3>
+              <p class="role">{p.role}</p>
+              <p class="focus">{p.focus}</p>
+              {(p.github || p.linkedin) && (
+                <p class="links">
+                  {p.github && (
+                    <a href={p.github} rel="noopener" target="_blank">
+                      GitHub<span class="visually-hidden"> of {p.name} (opens in a new tab)</span>
+                    </a>
+                  )}
+                  {p.linkedin && (
+                    <a href={p.linkedin} rel="noopener" target="_blank">
+                      LinkedIn<span class="visually-hidden"> of {p.name} (opens in a new tab)</span>
+                    </a>
+                  )}
+                </p>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
 
   <section class="section" aria-labelledby="who-title">
     <div class="container rows">
@@ -78,3 +146,120 @@ const jsonLd = [webPage('/about/', title, description, 'AboutPage'), person()];
 
   <FinalCta />
 </Base>
+
+<style>
+  /* Founder introduction: text first, portrait to the right, the reverse of the homepage note. */
+  .intro-grid {
+    row-gap: 2rem;
+    align-items: end;
+  }
+  .intro-text {
+    display: grid;
+    gap: 1.125rem;
+    max-width: 38rem;
+    color: var(--text-2);
+    line-height: 1.65;
+  }
+  .nowrap {
+    white-space: nowrap;
+  }
+  .intro-text .statement {
+    font-size: clamp(1.625rem, 1.2rem + 1.7vw, 2.625rem);
+    margin-bottom: 0.5rem;
+    max-width: 16em;
+  }
+  .portrait {
+    display: block;
+    width: min(62vw, 280px);
+  }
+  .portrait img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  /* The team: four entries of equal weight, set by type alone. */
+  .people {
+    padding-top: 0;
+  }
+  .studio {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    font-size: var(--fs-quote);
+    font-weight: 380;
+    line-height: 1.4;
+    max-width: 26em;
+    margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+  }
+  .directory {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(2.5rem, 2rem + 2vw, 3.5rem) var(--col-gap);
+  }
+  .person {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding-top: 1.25rem;
+    border-top: var(--line);
+  }
+  .name {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .role {
+    font-size: var(--fs-small);
+    font-weight: 500;
+    color: var(--brand);
+    margin-bottom: 0.375rem;
+  }
+  .focus {
+    color: var(--text-2);
+    line-height: 1.6;
+    max-width: 30rem;
+  }
+  .links {
+    display: flex;
+    gap: 1.5rem;
+    font-size: var(--fs-small);
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--text-2);
+    text-decoration-color: var(--border);
+  }
+  .links a:hover {
+    color: var(--text);
+    text-decoration-color: var(--accent);
+  }
+
+  @media (min-width: 760px) {
+    .directory {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 1000px) {
+    .intro-text {
+      grid-column: 1 / span 7;
+    }
+    .portrait {
+      grid-column: 9 / -1;
+      width: 100%;
+      max-width: 340px;
+      justify-self: end;
+    }
+    .directory {
+      column-gap: calc(var(--col-gap) * 3);
+    }
+  }
+</style>
