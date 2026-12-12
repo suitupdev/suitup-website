@@ -212,17 +212,22 @@ const WIDE = { start: 0, inlet: 70, screen: 200, j1: 318, lock: 462, j2: 640, j3
 const wide = assembly(WIDE);
 const WOY = 300; // centreline height in the wide viewBox
 const wideLabels = (() => {
-  const T = (x, y, name, note, anchor = 'start') =>
+  // A name, then one or two short lines saying what the safeguard is for.
+  const T = (x, y, name, notes, anchor = 'start') =>
     `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="20" font-weight="500" fill="${INK}">${name}</text>` +
-    `<text x="${x}" y="${y + 25}" text-anchor="${anchor}" font-size="18" fill="${MUTED}">${note}</text>`;
+    notes.map((n, i) => `<text x="${x}" y="${y + 25 + i * 23}" text-anchor="${anchor}" font-size="18" fill="${MUTED}">${n}</text>`).join('');
   const L = (pts) => path('M' + pts.map(([x, y]) => `${f(x)},${f(y)}`).join(' L'), `fill="none" ${stroke(0.8, INK, 0.7)}`) + `<circle cx="${f(pts[0][0])}" cy="${f(pts[0][1])}" r="2.2" fill="${INK}"/>`;
   const y0 = WOY;
   const g = wide.gauge;
   return [
-    L([[WIDE.screen + 4, y0 + 16], [WIDE.screen + 60, y0 + 130]]) + T(WIDE.screen + 60, y0 + 152, 'Validation', 'Malformed input stops at the edge.'),
-    L([[WIDE.lock + 52, y0 - RO - 40], [WIDE.lock + 52, y0 - 228]]) + T(WIDE.lock + 52, y0 - 256, 'Authorisation', 'Only the right account gets through.', 'middle'),
-    L([[WIDE.j2 + 28 + 70, y0 + 40], [WIDE.j2 + 28 + 70, y0 + 130]]) + T(WIDE.j2 + 28 + 70, y0 + 152, 'One-way valve', 'A retried payment can’t charge twice.'),
-    L([[WIDE.gauge - g.R, y0 + g.cy], [WIDE.gauge - g.R - 70, y0 + g.cy]]) + T(WIDE.gauge - g.R - 80, y0 + g.cy - 4, 'Monitoring', 'Problems show up early.', 'end'),
+    L([[WIDE.screen + 4, y0 + 16], [WIDE.screen + 60, y0 + 130]]) +
+      T(WIDE.screen + 60, y0 + 152, 'Input validation', ['Malformed input is rejected', 'at the boundary.']),
+    L([[WIDE.lock + 52, y0 - RO - 40], [WIDE.lock + 52, y0 - 228]]) +
+      T(WIDE.lock + 52, y0 - 256, 'Access control', ['Each request is checked against its permissions.'], 'middle'),
+    L([[WIDE.j2 + 28 + 70, y0 + 40], [WIDE.j2 + 28 + 70, y0 + 130]]) +
+      T(WIDE.j2 + 28 + 70, y0 + 152, 'Payment protection', ['Idempotency keys help prevent', 'a retry from charging twice.']),
+    L([[WIDE.gauge - g.R, y0 + g.cy], [WIDE.gauge - g.R - 70, y0 + g.cy]]) +
+      T(WIDE.gauge - g.R - 80, y0 + g.cy - 4, 'System monitoring', ['Errors and slow responses', 'are flagged early.'], 'end'),
     `<text x="${WIDE.start}" y="${y0 - 14}" font-size="16" fill="${MUTED}">Request</text>`,
     `<text x="${WIDE.end}" y="${y0 - 14}" text-anchor="end" font-size="16" fill="${MUTED}">Response</text>`,
   ].join('');
@@ -233,15 +238,20 @@ const TALL = { start: 0, inlet: 52, screen: 128, j1: 196, lock: 290, j2: 438, j3
 const tall = assembly(TALL);
 const TOX = 290; // centreline x in the tall viewBox
 const tallLabels = (() => {
-  const T = (x, y, name, anchor = 'start') => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="21" font-weight="500" fill="${INK}">${name}</text>`;
+  // Names only, set on two lines so they stay large on a phone.
+  const T = (x, y, lines, anchor = 'start') =>
+    lines.map((l, i) => `<text x="${x}" y="${y + i * 24}" text-anchor="${anchor}" font-size="21" font-weight="500" fill="${INK}">${l}</text>`).join('');
+  const M = (x, y, text, anchor) => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="19" fill="${MUTED}">${text}</text>`;
   const L = (pts) => path('M' + pts.map(([x, y]) => `${f(x)},${f(y)}`).join(' L'), `fill="none" ${stroke(1, INK, 0.7)}`) + `<circle cx="${f(pts[0][0])}" cy="${f(pts[0][1])}" r="2.6" fill="${INK}"/>`;
   const g = tall.gauge;
   const x = TOX;
   return [
-    L([[x + 16, TALL.screen + 4], [x + 112, TALL.screen + 4]]) + T(x + 120, TALL.screen + 11, 'Validation'),
-    L([[x + 8, TALL.lock + 52], [x + 112, TALL.lock + 52]]) + T(x + 120, TALL.lock + 59, 'Authorisation'),
-    L([[x + 60, TALL.j2 + 28 + 120], [x + 112, TALL.j2 + 28 + 120]]) + T(x + 120, TALL.j2 + 28 + 127, 'One-way valve'),
-    L([[x + g.cy, TALL.gauge + g.R], [x + g.cy, TALL.gauge + g.R + 34]]) + T(x + g.cy, TALL.gauge + g.R + 62, 'Monitoring', 'middle'),
+    L([[x + 16, TALL.screen + 4], [x + 112, TALL.screen + 4]]) + T(x + 120, TALL.screen + 0, ['Input', 'validation']),
+    L([[x + 8, TALL.lock + 52], [x + 112, TALL.lock + 52]]) + T(x + 120, TALL.lock + 48, ['Access', 'control']),
+    L([[x + 60, TALL.j2 + 28 + 120], [x + 112, TALL.j2 + 28 + 120]]) + T(x + 120, TALL.j2 + 28 + 116, ['Payment', 'protection']),
+    L([[x + g.cy, TALL.gauge + g.R], [x + g.cy, TALL.gauge + g.R + 34]]) + T(x + g.cy, TALL.gauge + g.R + 62, ['System', 'monitoring'], 'middle'),
+    M(x - 16, TALL.start + 22, 'Request', 'end'),
+    M(x - 16, TALL.end - 6, 'Response', 'end'),
   ].join('');
 })();
 
@@ -250,13 +260,17 @@ const defs = `<defs>
     <marker id="hd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1.5 L9 5 L0 8.5" fill="none" stroke="${INK}" stroke-width="1.3"/></marker>
   </defs>`;
 
-const title = 'Engineering drawing of one request passing through four safeguards';
+const title = 'Engineering drawing of a request passing through four software safeguards';
 const desc =
-  'A sectional drawing of a pipe assembly. From left to right: a perforated screen that stops malformed input; a pin-tumbler lock that only the right key can open; a ball check valve that lets a request pass one way so a retry cannot run twice; and a pressure gauge that shows problems early.';
+  'Drawn as a sectional pipe assembly, a request enters at one end and leaves at the other as a response. ' +
+  'Input validation, shown as a perforated screen, rejects malformed input at the boundary. ' +
+  'Access control, shown as a pin-tumbler lock, checks each request against its permissions. ' +
+  'Payment protection, shown as a one-way check valve, uses idempotency keys to help prevent a retried payment from being charged twice. ' +
+  'System monitoring, shown as a pressure gauge, flags errors and slow responses early.';
 
-const wideSvg = `<svg class="drawing wide" viewBox="-6 0 1220 500" role="img" aria-labelledby="hd-title hd-desc">
-  <title id="hd-title">${title}</title>
-  <desc id="hd-desc">${desc}</desc>
+// Both drawings are decorative to assistive technology: the figure carries the one accessible name and
+// description, so it is announced once whichever drawing is on screen.
+const wideSvg = `<svg class="drawing wide" viewBox="-6 0 1220 516" aria-hidden="true" focusable="false">
   ${defs}
   <g font-family="inherit"><g transform="translate(0 ${WOY})">${wide.svg}</g>${wideLabels}</g>
 </svg>`;
@@ -268,13 +282,16 @@ const tallSvg = `<svg class="drawing tall" viewBox="-6 -10 580 1010" aria-hidden
 const astro = `---
 /**
  * The hero's engineering drawing. GENERATED by scripts/gen-hero-drawing.mjs: edit the script, not this file.
- * Wide on larger screens; a transposed, shorter version on phones. The wide one carries the accessible name.
+ * Wide on larger screens; a transposed, shorter version on phones. Both SVGs are hidden from assistive
+ * technology; the figure itself is the image, with one name and one description that never change. The
+ * description is a hidden element, so it is read only as the description and never as separate text.
  */
 ---
 
-<figure class="hero-drawing">
+<figure class="hero-drawing" role="img" aria-label="${title}" aria-describedby="hd-desc">
   ${wideSvg}
   ${tallSvg}
+  <p id="hd-desc" hidden>${desc}</p>
 </figure>
 
 <style>
