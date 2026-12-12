@@ -1,10 +1,10 @@
 ---
 /**
- * Homepage founder note: the founder's own introduction, in his words, beside his portrait.
- * The portrait is a black-and-white treatment of the original photograph (scripts/gen-founder-photo.mjs);
- * the original, public/brand/founder.jpg, is kept unchanged. The full team is on /about/.
+ * Homepage founder note: the founder's own introduction, in his words, beside his original photograph,
+ * shown in full colour with no filters. This is the only place on the site the photograph appears.
+ * The whole team is on /about/.
  */
-import { ArrowRight, ArrowUpRight } from '@lucide/astro';
+import { ArrowRight } from '@lucide/astro';
 import { founder } from '../config';
 
 interface Props {
@@ -21,12 +21,12 @@ const { id = 'team' } = Astro.props;
       <picture class="portrait">
         <source
           type="image/webp"
-          srcset="/brand/founder-portrait-420.webp 420w, /brand/founder-portrait-640.webp 640w, /brand/founder-portrait-840.webp 840w"
+          srcset="/brand/founder-420.webp 420w, /brand/founder-640.webp 640w, /brand/founder-840.webp 840w"
           sizes="(min-width: 1000px) 30vw, (min-width: 600px) 300px, 62vw"
         />
         <img
-          src="/brand/founder-portrait.jpg"
-          alt={`${founder.fullName}, founder of Suitup`}
+          src={founder.photo}
+          alt={founder.photoAlt}
           width="840"
           height="1050"
           loading="lazy"
@@ -43,11 +43,6 @@ const { id = 'team' } = Astro.props;
           </p>
           <p>When you work with Suitup, you work directly with me.</p>
         </div>
-
-        <p class="signoff">
-          <span class="name">{founder.fullName}</span>
-          <span class="role">Founder</span>
-        </p>
 
         <div class="links">
           <a href={founder.github} rel="me noopener" target="_blank"
@@ -105,25 +100,12 @@ const { id = 'team' } = Astro.props;
     margin-bottom: 0.375rem;
     max-width: 14em;
   }
-  .signoff {
-    display: grid;
-    gap: 0.125rem;
-    margin-top: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
-  }
-  .name {
-    font-weight: 500;
-    letter-spacing: -0.01em;
-  }
-  .role {
-    font-size: var(--fs-small);
-    color: var(--text-2);
-  }
   .links {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.25rem 1.5rem;
-    margin-top: 1.5rem;
+    margin-top: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
     font-size: var(--fs-small);
   }
   .links a:not(.team) {

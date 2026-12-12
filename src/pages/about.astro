@@ -5,61 +5,34 @@ import FinalCta from '../components/FinalCta.astro';
 import { webPage, person } from '../data/schema';
 import { site, links, overlapHours, founder, team } from '../config';
 
-/** Everyone, founder first. Descriptions say what each person contributes to a client's project. */
+/** Everyone, founder first, with equal weight. Roles and descriptions are the owner's own words. */
 const people = [
   {
     name: founder.fullName,
     role: 'Founder',
     focus:
-      'Your named engineering contact from the first call to release. Scopes each engagement with you and answers for the work.',
+      'Works closely with founders to understand their problems, shape the product and lead its development. He also explores practical ways to bring AI into the products we build.',
     github: founder.github,
     linkedin: founder.linkedin,
   },
   ...team,
 ];
 
-const title = 'About Suitup | Founder-Led Engineering Studio';
+const title = 'About Suitup | The People Behind the Studio';
 const description =
-  'Suitup is an independent engineering studio led by Hariharan in Hyderabad, India. We design, build and secure software for founders and businesses.';
+  'Meet the people behind Suitup, an independent engineering studio working directly with founders on new products and the software their customers rely on.';
 const jsonLd = [webPage('/about/', title, description, 'AboutPage'), person()];
 ---
 
 <Base {title} {description} {jsonLd}>
   <PageHeader
     title="About Suitup"
-    lead={`A small engineering studio in ${site.base}, led by its founder. We build new software, take over existing codebases and fix what breaks as products grow.`}
+    lead="Suitup is an independent engineering studio. We work directly with founders to build new products and improve the software their customers already rely on."
   />
-
-  <section class="section intro" aria-labelledby="founder-title">
-    <div class="container grid-12 intro-grid">
-      <div class="intro-text">
-        <h2 id="founder-title" class="statement">Founded and led by <span class="nowrap">{founder.fullName}.</span></h2>
-        <p>{founder.bio[0]}</p>
-        <p>{founder.bio[1]}</p>
-      </div>
-      <picture class="portrait">
-        <source
-          type="image/webp"
-          srcset="/brand/founder-portrait-420.webp 420w, /brand/founder-portrait-640.webp 640w, /brand/founder-portrait-840.webp 840w"
-          sizes="(min-width: 1000px) 28vw, (min-width: 600px) 280px, 62vw"
-        />
-        <img
-          src="/brand/founder-portrait.jpg"
-          alt={`${founder.fullName}, founder of Suitup`}
-          width="840"
-          height="1050"
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-        />
-      </picture>
-    </div>
-  </section>
 
   <section class="section people" id="people" aria-labelledby="people-title">
     <div class="container">
       <h2 id="people-title" class="running-head">The people behind Suitup</h2>
-      <p class="studio">Suitup is four people. You work directly with the ones engineering your product.</p>
       <ul class="directory" role="list">
         {
           people.map((p) => (
@@ -148,51 +121,7 @@ const jsonLd = [webPage('/about/', title, description, 'AboutPage'), person()];
 </Base>
 
 <style>
-  /* Founder introduction: text first, portrait to the right, the reverse of the homepage note. */
-  .intro-grid {
-    row-gap: 2rem;
-    align-items: end;
-  }
-  .intro-text {
-    display: grid;
-    gap: 1.125rem;
-    max-width: 38rem;
-    color: var(--text-2);
-    line-height: 1.65;
-  }
-  .nowrap {
-    white-space: nowrap;
-  }
-  .intro-text .statement {
-    font-size: clamp(1.625rem, 1.2rem + 1.7vw, 2.625rem);
-    margin-bottom: 0.5rem;
-    max-width: 16em;
-  }
-  .portrait {
-    display: block;
-    width: min(62vw, 280px);
-  }
-  .portrait img {
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    border-radius: var(--radius);
-    background: var(--surface);
-  }
-
   /* The team: four entries of equal weight, set by type alone. */
-  .people {
-    padding-top: 0;
-  }
-  .studio {
-    font-family: var(--font-serif);
-    font-optical-sizing: auto;
-    font-size: var(--fs-quote);
-    font-weight: 380;
-    line-height: 1.4;
-    max-width: 26em;
-    margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
-  }
   .directory {
     list-style: none;
     margin: 0;
@@ -249,15 +178,6 @@ const jsonLd = [webPage('/about/', title, description, 'AboutPage'), person()];
     }
   }
   @media (min-width: 1000px) {
-    .intro-text {
-      grid-column: 1 / span 7;
-    }
-    .portrait {
-      grid-column: 9 / -1;
-      width: 100%;
-      max-width: 340px;
-      justify-self: end;
-    }
     .directory {
       column-gap: calc(var(--col-gap) * 3);
     }

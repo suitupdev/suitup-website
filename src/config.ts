@@ -35,18 +35,18 @@ export const founder = {
   // 840x1050 (4:5). If you replace it, keep the size and update the width/height in Founder.astro.
   photo: '/brand/founder.jpg',
   photoAlt: 'Hariharan, founder of Suitup',
+  // Owner's own description (12 December 2026). He is not described as a full-stack engineer anywhere.
   bio: [
-    'Hariharan (Sri Hari Haran Sharma) is a full-stack engineer based in Hyderabad, India. He currently does security audits, fixes and feature work for an AI video startup, has worked on AI agent evaluation, and contributes to the open-source Twenty CRM.',
-    'At Suitup, he is your named engineering contact.',
+    'Hariharan is the founder of Suitup. He works closely with founders to understand their problems, shape the product and lead its development, and explores practical ways to bring AI into the products Suitup builds.',
   ],
-  knowsAbout: ['Full-stack engineering', 'Application security audits', 'AI agent evaluation'],
+  knowsAbout: ['Product development', 'Applied AI'],
   github: links.github,
   linkedin: links.linkedin,
 } as const;
 
 /**
- * The rest of the team, listed with the founder on /about/. Names and responsibilities as given by the owner
- * (10 and 12 December 2026); descriptions restate what each person does, nothing more.
+ * The rest of the team, listed with the founder on /about/. Names, responsibilities and descriptions are the
+ * owner's own words (12 December 2026).
  * Add a person's links only when they supply them.
  */
 export interface TeamMember {
@@ -63,17 +63,17 @@ export const team: TeamMember[] = [
   {
     name: 'Wasif Ahmed',
     role: 'Full-stack Engineering & Security',
-    focus: 'Works across the whole stack and deep in the internals of client apps, and runs Suitup’s security audits.',
+    focus: 'Works across the application, reviews its security and investigates the underlying causes of technical issues.',
   },
   {
     name: 'Pavan',
     role: 'Applied AI & Backend Engineering',
-    focus: 'Designs the APIs and backend services a product relies on, and builds AI into it in ways that are easy to verify.',
+    focus: 'Builds backend services and APIs, and integrates AI into products where it solves a practical problem.',
   },
   {
     name: 'Vamshi',
     role: 'Research & Outreach',
-    focus: 'Researches AI tools, agents and LLM-powered systems for the team, and supports Suitup’s outreach.',
+    focus: 'Researches emerging AI tools and technologies and supports the studio’s outreach.',
   },
 ];
 
