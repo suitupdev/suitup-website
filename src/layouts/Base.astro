@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site, analytics } from '../config';
 import { organization } from '../data/schema';
+import Entrance from '../components/home/Entrance.astro';
 // Preload the one text font used above the fold (latin subset only).
 import textFont from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
 
@@ -17,9 +18,11 @@ interface Props {
   /** JSON-LD objects for this page. */
   jsonLd?: Record<string, unknown>[];
   noindex?: boolean;
+  /** Homepage only: allow the first-visit entrance (components/home/Entrance.astro). */
+  intro?: boolean;
 }
 
-const { title, description, image = '/og.png', jsonLd = [], noindex = false } = Astro.props;
+const { title, description, image = '/og.png', jsonLd = [], noindex = false, intro = false } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, site.url).href;
 // Organization is on every page; pages add their own nodes.
@@ -32,6 +35,18 @@ const imageUrl = new URL(image, site.url).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Marks the browser session as started on every page; on the homepage the first page of a session may play
+        the entrance. Decides only: it loads nothing and never waits. */}
+    <script is:inline define:vars={{ intro }}>
+      try {
+        var s = sessionStorage, first = !s.getItem('suitup-session');
+        s.setItem('suitup-session', '1');
+        var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+        if (intro && first && !location.hash && document.visibilityState !== 'hidden' &&
+            !matchMedia('(prefers-reduced-motion: reduce)').matches && !(nav && nav.type === 'back_forward'))
+          document.documentElement.classList.add('intro');
+      } catch (e) {}
+    </script>
     <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -70,6 +85,7 @@ const imageUrl = new URL(image, site.url).href;
     }
   </head>
   <body>
+    {intro && <Entrance />}
     <a class="skip-link" href="#main">Skip to content</a>
     <Header />
     <main id="main">
