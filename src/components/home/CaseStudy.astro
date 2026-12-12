@@ -1,66 +1,62 @@
 ---
 /**
- * Case study: Shoowai. Hari's own work (not the team's), described by problem type only: no code or data.
+ * Selected work: Shoowai, set like an article in an engineering journal.
+ * Hari's own work (not the team's), described by problem type only: no code, data or screenshots.
  * Client name, link and quote approved in writing by Marianna Obino, Founder & Director of Shoowai.
- * Keep the quote word for word. No product screenshots: not authorised.
+ * The quote is complete and word for word; one of its sentences is emphasised by type only.
  */
 import { ArrowUpRight } from '@lucide/astro';
 ---
 
 <section class="section case" id="work" aria-labelledby="case-title">
   <div class="container">
-    <div class="grid-12 top">
-      <div class="intro">
+    <h2 id="case-title" class="running-head">Selected work</h2>
+
+    <article class="article grid-12" aria-labelledby="case-headline">
+      <aside class="colophon" aria-label="About this engagement">
         <span class="tile"><img src="/brand/clients/shoowai.webp" alt="Shoowai logo" width="240" height="72" loading="lazy" decoding="async" /></span>
-        <h2 id="case-title">Securing a live platform while it kept shipping.</h2>
-        <dl class="meta">
+        <dl>
           <div><dt>Client</dt><dd><a href="https://shoowai.com/" rel="noopener" target="_blank">Shoowai<span class="visually-hidden"> (opens in a new tab)</span></a></dd></div>
           <div><dt>Engineer</dt><dd>Hari, Suitup’s founder</dd></div>
-          <div><dt>Since</dt><dd>October 2026, ongoing</dd></div>
+          <div><dt>Period</dt><dd>October 2026 to now</dd></div>
+          <div><dt>Scope</dt><dd>Security audit and fixes, then major features and smaller improvements</dd></div>
         </dl>
-      </div>
+      </aside>
 
-      <div class="story">
-        <div class="part">
-          <h3>The product</h3>
-          <p>Shoowai is a platform where AI creators show their video work and get hired.</p>
-        </div>
-        <div class="part">
-          <h3>The challenge</h3>
+      <div class="body">
+        <h3 id="case-headline" class="headline">Securing Shoowai while it kept shipping</h3>
+        <div class="columns">
           <p>
-            The app was already live, with real users. Its security gaps had to be closed while new features kept
+            Shoowai is a platform where AI creators show their video work and get hired. When Hari started in October
+            2026 the app was already live, with real users. Its security gaps had to be closed while new features kept
             shipping, without a rebuild.
           </p>
-        </div>
-        <div class="part">
-          <h3>The work</h3>
           <p>
-            Hari audited and secured the app. Every security fix was covered by automated tests and checked on staging
-            before release. He then built major features and smaller improvements, working directly with Shoowai’s
-            founder.
+            The first job was security. Hari audited and secured the app, and every fix was covered by automated tests
+            and checked on staging before release.
           </p>
-        </div>
-        <div class="part result">
-          <h3>The result</h3>
-          <p class="figure">13</p>
-          <p>deliverables shipped since October 2026: security fixes, major features and enhancements, all live.</p>
+          <p>
+            With the foundations secure, the work moved to the product itself: major features and smaller improvements,
+            built directly with Shoowai’s founder. Thirteen pieces of work have shipped since October 2026, and every one
+            of them is live.
+          </p>
         </div>
         <a class="text-link" href="https://shoowai.com/" rel="noopener" target="_blank"
           >Visit shoowai.com <ArrowUpRight aria-hidden="true" /><span class="visually-hidden"> (opens in a new tab)</span></a
         >
       </div>
-    </div>
+    </article>
 
     <figure class="quote grid-12">
       <blockquote>
         <p>
           “Working with Hari has been an absolute pleasure. He’s an exceptionally talented and skilled developer, with an
-          impressive ability to understand complex problems and find smart, effective solutions. What I appreciate most is
-          his professionalism, reliability and attention to detail. He consistently delivers high-quality work, always
-          respects deadlines and estimated timelines, and communicates clearly throughout every project. He’s proactive,
-          patient, trustworthy and genuinely cares about the success of what we’re building. It’s rare to find someone who
-          combines such strong technical skills with this level of dedication and professionalism. I couldn’t ask for a
-          better developer!”
+          impressive ability to understand complex problems and find smart, effective solutions. <em
+            >What I appreciate most is his professionalism, reliability and attention to detail.</em
+          > He consistently delivers high-quality work, always respects deadlines and estimated timelines, and communicates
+          clearly throughout every project. He’s proactive, patient, trustworthy and genuinely cares about the success of
+          what we’re building. It’s rare to find someone who combines such strong technical skills with this level of
+          dedication and professionalism. I couldn’t ask for a better developer!”
         </p>
       </blockquote>
       <figcaption>
@@ -75,129 +71,130 @@ import { ArrowUpRight } from '@lucide/astro';
   .case {
     background: var(--surface);
   }
-  .top {
-    row-gap: 3rem;
+
+  .article {
+    row-gap: 2.5rem;
   }
-  .intro {
+  .colophon {
     display: grid;
+    gap: 1.5rem;
     align-content: start;
-    justify-items: start;
-    gap: 2rem;
   }
   .tile {
     display: grid;
     place-items: center;
-    width: 128px;
-    height: 64px;
+    width: 112px;
+    height: 56px;
     background: var(--dark);
     border-radius: var(--radius);
   }
   .tile img {
-    width: 100px;
+    width: 88px;
     height: auto;
   }
-  .intro h2 {
-    font-size: var(--fs-h2-sm);
-    max-width: 16ch;
-  }
-  .meta {
+  .colophon dl {
     margin: 0;
     display: grid;
-    gap: 0;
-    width: 100%;
-    max-width: 26rem;
     border-top: var(--line);
   }
-  .meta div {
+  .colophon dl > div {
     display: grid;
-    grid-template-columns: 7rem 1fr;
+    grid-template-columns: 6rem 1fr;
     gap: 1rem;
-    padding-block: 0.75rem;
+    padding-block: 0.625rem;
     border-bottom: var(--line);
     font-size: var(--fs-small);
   }
-  .meta dt {
+  .colophon dt {
     color: var(--text-2);
   }
-  .meta dd {
+  .colophon dd {
     margin: 0;
   }
 
-  .story {
+  .body {
     display: grid;
-    gap: 1.75rem;
-    align-content: start;
+    gap: 2rem;
     justify-items: start;
   }
-  .part {
-    display: grid;
-    gap: 0.5rem;
-    max-width: 38rem;
+  .headline {
+    font-family: var(--font-serif);
+    font-size: var(--fs-statement);
+    font-weight: 380;
+    font-optical-sizing: auto;
+    line-height: 1.08;
+    letter-spacing: -0.012em;
+    max-width: 16em;
   }
-  .part h3 {
-    font-size: var(--fs-small);
-    font-weight: 500;
-    color: var(--accent);
-    letter-spacing: 0;
+  .columns {
+    font-size: 1.0625rem;
+    line-height: 1.6;
   }
-  .part p {
-    font-size: var(--fs-lead);
-    line-height: 1.5;
+  .columns p + p {
+    margin-top: 1rem;
   }
-  .result {
-    padding-top: 2rem;
-    border-top: var(--line);
-    width: 100%;
-  }
-  .result .figure {
-    font-size: clamp(4rem, 2.5rem + 6vw, 8rem);
-    font-weight: 400;
-    letter-spacing: -0.06em;
-    line-height: 0.9;
+  @media (min-width: 760px) {
+    .columns {
+      columns: 2;
+      column-gap: var(--col-gap);
+      column-rule: var(--line);
+      column-gap: 2.5rem;
+    }
+    .columns p {
+      break-inside: avoid;
+    }
   }
 
+  /* The testimonial: complete, in the editorial serif. One sentence carries the emphasis. */
   .quote {
     margin: clamp(3rem, 2rem + 4vw, 5.5rem) 0 0;
     padding-top: clamp(2rem, 1.5rem + 2vw, 3rem);
-    border-top: var(--line-strong);
-    row-gap: 2rem;
+    border-top: var(--line);
+    row-gap: 1.5rem;
   }
   blockquote {
     margin: 0;
   }
   blockquote p {
-    font-size: clamp(1.1875rem, 0.95rem + 1.05vw, 1.875rem);
+    font-family: var(--font-serif);
+    font-size: var(--fs-quote);
+    font-weight: 360;
+    font-optical-sizing: auto;
     line-height: 1.42;
-    letter-spacing: -0.02em;
-    text-indent: -0.4em;
+    letter-spacing: -0.005em;
+    color: var(--text-2);
+    text-wrap: pretty;
+    hanging-punctuation: first;
+  }
+  blockquote em {
+    font-style: italic;
+    color: var(--accent-deep);
   }
   figcaption {
     display: grid;
     gap: 0.125rem;
     align-content: start;
-  }
-  figcaption strong {
-    font-weight: 500;
+    font-size: var(--fs-small);
   }
   figcaption span {
     color: var(--text-2);
-    font-size: var(--fs-small);
   }
 
   @media (min-width: 1000px) {
-    .intro {
-      grid-column: 1 / span 5;
+    .colophon {
+      grid-column: 1 / span 3;
     }
-    .story {
-      grid-column: 7 / -1;
+    .body {
+      grid-column: 5 / -1;
     }
-    blockquote {
-      grid-column: 3 / -1;
-    }
-    figcaption {
-      grid-column: 1 / span 2;
+    .quote figcaption {
+      grid-column: 1 / span 3;
       grid-row: 1;
       padding-top: 0.5rem;
+    }
+    .quote blockquote {
+      grid-column: 5 / -1;
+      grid-row: 1;
     }
   }
 </style>

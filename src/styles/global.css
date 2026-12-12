@@ -50,18 +50,38 @@ h4 {
   text-wrap: balance;
 }
 
-/* Display type: large, medium weight, tightly set. Size does the work, not boldness. */
-h1,
-h2 {
+/* Page titles are large and tightly set. Section headings are plain and moderate: a label for what follows,
+   not a slogan. Size contrast comes from the few places that are allowed to be big. */
+h1 {
+  font-size: var(--fs-h1);
   font-weight: 500;
   line-height: 1.02;
   letter-spacing: var(--track-display);
 }
-h1 {
-  font-size: var(--fs-h1);
-}
 h2 {
-  font-size: var(--fs-h2);
+  font-size: var(--fs-section);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* Editorial serif, used selectively: statements, the founder's note, the testimonial. */
+/* A plain section title on a fine rule, like a running head in a printed manual. */
+.running-head {
+  padding-top: 1.25rem;
+  border-top: var(--line-strong);
+  margin-bottom: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+}
+
+.statement {
+  font-family: var(--font-serif);
+  font-size: var(--fs-statement);
+  font-weight: 380;
+  font-optical-sizing: auto;
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+  color: var(--text);
+  text-wrap: balance;
 }
 h1 .soft,
 h2 .soft {

@@ -1,205 +1,201 @@
 ---
 /**
- * Services directory: full-width rows. Each opens to the problem, the work, what you receive, the price
- * and the next step. Native <details> (one open at a time via name=), so it works without JavaScript.
+ * What we do: an editorial directory. The two services most clients come for get the most room,
+ * the security review a full entry, and the rest compact rows. Every price and term comes from
+ * src/data/services.ts, which matches /pricing.
  */
 import { ArrowRight } from '@lucide/astro';
 import BookingLink from '../BookingLink.astro';
-import ServiceArt from './ServiceArt.astro';
-import { services } from '../../data/services';
+import { services, type Service } from '../../data/services';
+
+const lead = services.filter((s) => s.tier === 1);
+const full = services.filter((s) => s.tier === 2);
+const compact = services.filter((s) => s.tier === 3);
+const isBooking = (s: Service) => 'offer' in s.cta;
+const href = (s: Service) => ('href' in s.cta ? s.cta.href : '/contact/');
 ---
 
 <section class="section services" id="services" aria-labelledby="services-title">
   <div class="container">
-    <div class="head grid-12">
-      <h2 id="services-title">Engineering for what comes next.</h2>
-      <p class="lead">
-        From a first version to a product that has outgrown its prototype. Every engagement starts with a written
-        scope, and nothing reaches production without your approval.
-      </p>
+    <div class="running-head top">
+      <h2 id="services-title">What we do</h2>
+      <a href="/pricing/" class="text-link all">Prices and terms <ArrowRight aria-hidden="true" /></a>
     </div>
 
-    <div class="directory">
+    <div class="lead-pair">
       {
-        services.map((s) => (
-          <details name="services">
-            <summary>
-              <span class="name">{s.name}</span>
-              <span class="line">{s.line}</span>
-              <span class="toggle" aria-hidden="true" />
-            </summary>
-            <div class="body grid-12">
-              <div class="art">
-                <ServiceArt kind={s.art} />
-              </div>
-              <dl class="facts">
-                <div>
-                  <dt>The problem</dt>
-                  <dd>{s.problem}</dd>
-                </div>
-                <div>
-                  <dt>What we do</dt>
-                  <dd>{s.work}</dd>
-                </div>
-                <div>
-                  <dt>What you receive</dt>
-                  <dd>
-                    <ul class="ticks" role="list">
-                      {s.receive.map((r) => (
-                        <li>{r}</li>
-                      ))}
-                    </ul>
-                  </dd>
-                </div>
-                <div>
-                  <dt>Price</dt>
-                  <dd>{s.price}</dd>
-                </div>
-              </dl>
+        lead.map((s) => (
+          <article class="entry major" id={s.id} aria-labelledby={`${s.id}-name`}>
+            <h3 id={`${s.id}-name`}>{s.name}</h3>
+            <p class="text">{s.text}</p>
+            <p class="price">{s.price}</p>
+            {isBooking(s) ? (
               <div class="next">
-                {'offer' in s.cta ? (
-                  <>
-                    <BookingLink offer="healthCheck" location={`services-${s.id}`}>
-                      {s.cta.label} <ArrowRight aria-hidden="true" />
-                    </BookingLink>
-                    <p class="dest">Opens Cal.com to book the paid review. Questions first? <a href="/contact/#rescue">Contact us</a>.</p>
-                  </>
-                ) : (
-                  <a href={s.cta.href} class="btn btn-ghost">
-                    {s.cta.label} <ArrowRight aria-hidden="true" />
-                  </a>
-                )}
+                <BookingLink offer="healthCheck" variant="text" location={`services-${s.id}`}>
+                  {s.cta.label} <ArrowRight aria-hidden="true" />
+                </BookingLink>
+                <p class="dest">
+                  Opens Cal.com to book the paid review. Questions first? <a href="/contact/#rescue">Contact us</a>.
+                </p>
               </div>
-            </div>
-          </details>
+            ) : (
+              <a href={href(s)} class="text-link">
+                {s.cta.label} <ArrowRight aria-hidden="true" />
+              </a>
+            )}
+          </article>
         ))
       }
     </div>
 
+    {
+      full.map((s) => (
+        <article class="entry wide grid-12" id={s.id} aria-labelledby={`${s.id}-name`}>
+          <h3 id={`${s.id}-name`}>{s.name}</h3>
+          <div class="wide-body">
+            <p class="text">{s.text}</p>
+            <p class="price">{s.price}</p>
+            <a href={href(s)} class="text-link">
+              {s.cta.label} <ArrowRight aria-hidden="true" />
+            </a>
+          </div>
+        </article>
+      ))
+    }
+
+    <ul class="compact" role="list">
+      {
+        compact.map((s) => (
+          <li class="svc grid-12" id={s.id}>
+            <h3>{s.name}</h3>
+            <p class="text">{s.text}</p>
+            <div class="row-end">
+              <p class="price">{s.price}</p>
+              <a href={href(s)} class="text-link small">
+                {s.cta.label} <ArrowRight aria-hidden="true" />
+              </a>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
     <p class="foot">
-      Full prices and terms are on the <a href="/pricing/">pricing page</a>. Prices exclude taxes.
+      Every engagement starts with a written scope. Prices exclude taxes; the <a href="/pricing/">pricing page</a> has the full terms.
     </p>
   </div>
 </section>
 
 <style>
-  .head {
-    row-gap: 1.5rem;
-    margin-bottom: clamp(2.5rem, 1.75rem + 3vw, 4.5rem);
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
   }
-  .head h2 {
-    max-width: 12ch;
-  }
-
-  .directory {
-    border-top: var(--line-strong);
-  }
-  details {
-    border-bottom: var(--line);
-  }
-  summary {
-    list-style: none;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 0.5rem 1.5rem;
-    padding-block: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
-    cursor: pointer;
-  }
-  summary::-webkit-details-marker {
-    display: none;
-  }
-  .name {
-    font-size: clamp(1.625rem, 1.1rem + 2.2vw, 3rem);
-    font-weight: 400;
-    letter-spacing: -0.04em;
-    line-height: 1.08;
-    transition: color 0.25s var(--ease);
-  }
-  .line {
-    grid-column: 1;
-    grid-row: 2;
-    color: var(--text-2);
-    max-width: 34rem;
-  }
-  .toggle {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    position: relative;
-    width: 24px;
-    height: 24px;
-  }
-  .toggle::before,
-  .toggle::after {
-    content: '';
-    position: absolute;
-    left: 3px;
-    right: 3px;
-    top: 50%;
-    height: 1.5px;
-    background: var(--text);
-    transition: transform 0.3s var(--ease);
-  }
-  .toggle::after {
-    transform: rotate(90deg);
-  }
-  details[open] .toggle::after {
-    transform: rotate(0deg);
-  }
-  summary:hover .name,
-  details[open] .name {
-    color: var(--accent-deep);
+  .all {
+    min-height: 0;
+    font-size: var(--fs-small);
   }
 
-  .body {
-    row-gap: 2rem;
-    padding-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  h3 {
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
   }
-  @media (prefers-reduced-motion: no-preference) {
-    details[open] .body {
-      animation: open 0.4s var(--ease) both;
-    }
+  .text {
+    line-height: 1.6;
   }
-  @keyframes open {
-    from {
-      opacity: 0;
-      transform: translateY(-4px);
-    }
-  }
-  .art {
-    max-width: 240px;
-    background: var(--surface);
-    border-radius: var(--radius);
-    padding: 1rem 1.25rem;
-  }
-  .facts {
-    margin: 0;
-    display: grid;
-    gap: 1.5rem;
-  }
-  dt {
+  .price {
     font-size: var(--fs-small);
     color: var(--text-2);
-    margin-bottom: 0.375rem;
+    line-height: 1.5;
   }
-  dd {
-    margin: 0;
+  .entry {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+    align-content: start;
+  }
+
+  /* Lead services: the most room. */
+  .lead-pair {
+    display: grid;
+    gap: clamp(3rem, 2rem + 3vw, 4.5rem) var(--col-gap);
+    padding-bottom: clamp(3rem, 2rem + 3vw, 4.5rem);
+  }
+  .major h3 {
+    font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+    font-weight: 450;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    margin-bottom: 0.25rem;
+  }
+  .major .text {
+    font-size: var(--fs-lead);
+    max-width: 34rem;
     line-height: 1.55;
   }
-  .ticks {
-    gap: 0.375rem;
+  .major .price {
+    max-width: 34rem;
+    width: 100%;
+    padding-top: 0.875rem;
+    border-top: var(--line);
   }
   .next {
     display: grid;
-    gap: 0.75rem;
-    align-content: start;
-  }
-  .next :global(.btn) {
-    width: 100%;
+    gap: 0.25rem;
   }
   .dest {
     font-size: var(--fs-small);
     color: var(--text-2);
+  }
+
+  /* Security: a full entry across the page. */
+  .wide {
+    padding-block: clamp(2rem, 1.5rem + 2vw, 3rem);
+    border-top: var(--line-strong);
+    row-gap: 1rem;
+  }
+  .wide h3 {
+    font-size: var(--fs-section);
+    max-width: 14em;
+  }
+  .wide-body {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+    max-width: 44rem;
+  }
+
+  /* The rest: compact rows. */
+  .compact {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: var(--line-strong);
+  }
+  .svc {
+    padding-block: 1.5rem;
+    border-bottom: var(--line);
+    row-gap: 0.5rem;
+  }
+  .svc h3 {
+    font-size: var(--fs-h3);
+  }
+  .svc .text {
+    color: var(--text-2);
+    max-width: 40rem;
+  }
+  .row-end {
+    display: grid;
+    gap: 0.125rem;
+    justify-items: start;
+    align-content: start;
+  }
+  .small {
+    font-size: var(--fs-small);
   }
 
   .foot {
@@ -208,49 +204,33 @@ import { services } from '../../data/services';
     font-size: var(--fs-small);
   }
 
-  @media (min-width: 640px) {
-    .next :global(.btn) {
-      width: auto;
-    }
-    .facts {
+  @media (min-width: 900px) {
+    .lead-pair {
       grid-template-columns: 1fr 1fr;
-      column-gap: var(--col-gap);
+    }
+    .major + .major {
+      padding-left: var(--col-gap);
+      border-left: var(--line);
+    }
+    .wide h3 {
+      grid-column: 1 / span 5;
+    }
+    .wide-body {
+      grid-column: 6 / -1;
+    }
+    .svc h3 {
+      grid-column: 1 / span 3;
+    }
+    .svc .text {
+      grid-column: 4 / span 5;
+    }
+    .row-end {
+      grid-column: 9 / -1;
     }
   }
-  @media (min-width: 1000px) {
-    .head h2 {
-      grid-column: 1 / span 7;
-    }
-    .head .lead {
-      grid-column: 8 / -1;
-      align-self: end;
-    }
-    summary {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      column-gap: var(--col-gap);
-    }
-    .name {
-      grid-column: 1 / span 6;
-    }
-    .line {
-      grid-column: 7 / span 5;
-      grid-row: 1;
-    }
-    .toggle {
-      grid-column: 12;
-      grid-row: 1;
-      justify-self: end;
-    }
-    .art {
-      grid-column: 1 / span 3;
-      align-self: start;
-      max-width: none;
-    }
-    .facts {
-      grid-column: 7 / span 6;
-    }
-    .next {
-      grid-column: 7 / span 6;
+  @media (min-width: 1200px) {
+    .major + .major {
+      padding-left: calc(var(--col-gap) * 2);
     }
   }
 </style>

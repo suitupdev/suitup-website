@@ -6,7 +6,7 @@ interface Props {
   title?: string;
   id?: string;
 }
-const { items, title = 'Questions founders ask', id = 'faq' } = Astro.props;
+const { items, title = 'Questions', id = 'faq' } = Astro.props;
 ---
 
 <section class="section" id={id} aria-labelledby={`${id}-title`}>
@@ -41,7 +41,6 @@ const { items, title = 'Questions founders ask', id = 'faq' } = Astro.props;
     row-gap: 3rem;
   }
   h2 {
-    font-size: var(--fs-h2-sm);
     max-width: 12ch;
   }
   .list {

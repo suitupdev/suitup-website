@@ -4,14 +4,8 @@ import PageHeader from '../components/PageHeader.astro';
 import Founder from '../components/Founder.astro';
 import FinalCta from '../components/FinalCta.astro';
 import { webPage, person } from '../data/schema';
-import { site, links } from '../config';
+import { site, links, overlapHours } from '../config';
 
-const why = [
-  { title: 'Tested pull requests', body: 'Every change arrives with a proof pack: what changed and how we verified it.' },
-  { title: 'Approval-first releases', body: 'Nothing reaches production until you approve it.' },
-  { title: 'Client-owned code', body: 'We work in your repositories and accounts. You own what we deliver.' },
-  { title: 'Overnight progress', body: 'Scoped tasks move forward during your night, with a daily overlap window for questions.' },
-];
 const title = 'About Suitup | Founder-Led Engineering Studio';
 const description =
   'Suitup is an independent engineering studio led by Hariharan in Hyderabad, India. We design, build and secure software for founders and businesses.';
@@ -21,7 +15,7 @@ const jsonLd = [webPage('/about/', title, description, 'AboutPage'), person()];
 <Base {title} {description} {jsonLd}>
   <PageHeader
     title="About Suitup"
-    lead="Suitup is a small, founder-led engineering studio. We design, build and secure software, test every change, and nothing reaches production without your approval."
+    lead={`A small engineering studio in ${site.base}, led by its founder. We build new software, take over existing codebases and fix what breaks as products grow.`}
   />
 
   <Founder id="about-founder" eager showTeam />
@@ -47,25 +41,17 @@ const jsonLd = [webPage('/about/', title, description, 'AboutPage'), person()];
 
       <div class="row">
         <h2>How we work</h2>
-        <ul class="row-body why" role="list">
-          {
-            why.map((w) => (
-              <li>
-                <strong>{w.title}.</strong> {w.body}
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-
-      <div class="row">
-        <h2>Founder-led</h2>
         <div class="row-body">
           <p>
-            {site.name} is a small team led by its founder, Hariharan, from {site.base}. Every change is reviewed
-            before it reaches you, with automated tests and staging checks.
+            We work in your repositories and accounts, and you own what we deliver. Changes arrive as small pull
+            requests, each with a note of what changed and how we checked it: automated tests first, then a staging
+            copy of your app.
           </p>
-                  </div>
+          <p>
+            Nothing reaches production until you approve it. There is a daily window for questions,
+            {overlapHours}, and the <a href="/security/">security page</a> sets out how we handle access and data.
+          </p>
+        </div>
       </div>
 
       <div class="row">
@@ -92,11 +78,3 @@ const jsonLd = [webPage('/about/', title, description, 'AboutPage'), person()];
 
   <FinalCta />
 </Base>
-
-<style>
-  .why {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-</style>

@@ -1,12 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/home/Hero.astro';
-import TechBand from '../components/home/TechBand.astro';
 import Problem from '../components/home/Problem.astro';
 import Services from '../components/home/Services.astro';
 import CaseStudy from '../components/home/CaseStudy.astro';
 import Process from '../components/home/Process.astro';
-import Pricing from '../components/home/Pricing.astro';
 import Founder from '../components/Founder.astro';
 import Faq from '../components/Faq.astro';
 import FinalCta from '../components/FinalCta.astro';
@@ -15,7 +13,7 @@ import { website, professionalService, person, faqPage, webPage } from '../data/
 
 const title = 'Suitup | Independent Software Engineering Studio';
 const description =
-  'Suitup is an independent engineering studio. We design, build and secure software for ambitious founders and businesses, from prototype to production.';
+  'Suitup is an independent software engineering studio. We build new software, take over existing codebases and fix what breaks as products grow.';
 const jsonLd = [website(), webPage('/', title, description), professionalService(), person(), faqPage(homeFaq, '/')];
 ---
 
@@ -25,13 +23,11 @@ const jsonLd = [website(), webPage('/', title, description), professionalService
   {jsonLd}
 >
   <Hero />
-  <TechBand />
   <Problem />
   <CaseStudy />
   <Services />
   <Process />
   <Founder />
-  <Pricing />
   <Faq items={homeFaq} />
   <FinalCta />
 </Base>

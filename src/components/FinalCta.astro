@@ -8,8 +8,8 @@ import { prices, formatPrice } from '../config';
 <section class="final" aria-labelledby="final-title">
   <div class="container grid-12 inner">
     <div class="copy">
-      <h2 id="final-title">Let’s build it properly.</h2>
-      <p class="sub">Tell us what you’re working on, and we’ll come back with questions, a scope or a time to talk.</p>
+      <h2 id="final-title">Tell us what you’re building.</h2>
+      <p class="sub">Send a few lines about the product and where it’s stuck. We reply with questions, a scope or a time to talk.</p>
       <a href="/contact/" class="btn btn-light">Discuss your project <ArrowRight aria-hidden="true" /></a>
       <p class="small">
         Have an app built with AI tools?
@@ -41,11 +41,11 @@ import { prices, formatPrice } from '../config';
     align-content: start;
   }
   h2 {
-    font-size: var(--fs-hero);
+    font-size: clamp(2.5rem, 1.2rem + 5vw, 5.75rem);
     font-weight: 450;
     letter-spacing: -0.035em;
     line-height: 1.04;
-    max-width: 10ch;
+    max-width: 11ch;
     color: var(--on-dark);
   }
   .sub {

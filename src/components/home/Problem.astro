@@ -47,13 +47,9 @@ const problems: { kind: ProblemKind; title: string; sees: string; cost: string; 
 
 <section class="section problem" id="problem" aria-labelledby="problem-title">
   <div class="container">
-    <div class="section-head">
-      <h2 id="problem-title">Software is judged<br />after launch.</h2>
-      <p class="lead">
-        Shipping a first version has never been faster, especially with AI tools. Real customers then find what the demo
-        never showed you. Pick a problem to see what it costs, and what we check.
-      </p>
-    </div>
+    <h2 id="problem-title" class="statement head">
+      Most software problems appear after launch, when real customers do what the demo never did.
+    </h2>
 
     <div class="explorer" data-explorer>
       <div class="tabs" role="tablist" aria-label="Problems after launch" hidden data-tabs>
@@ -139,8 +135,9 @@ const problems: { kind: ProblemKind; title: string; sees: string; cost: string; 
 </script>
 
 <style>
-  .section-head h2 {
-    max-width: 15ch;
+  .head {
+    max-width: 21em;
+    margin-bottom: clamp(2.5rem, 1.75rem + 3vw, 4.5rem);
   }
 
   /* Stacked (no JavaScript): every case in turn. */

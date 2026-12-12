@@ -8,7 +8,7 @@ export const site = {
   url: 'https://suitup.dev',
   tagline: 'Software, meticulously engineered.',
   description:
-    'Suitup is an independent engineering studio. We design, build and secure software for ambitious founders and businesses, from prototype to production.',
+    'Suitup is an independent software engineering studio. We build new software, take over existing codebases and fix what breaks as products grow.',
   email: 'hari@suitup.dev',
   // TODO: add the registered business address before launch. Do not invent one.
   address: '',
