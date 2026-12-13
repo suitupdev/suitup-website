@@ -1,6 +1,8 @@
 ---
 import { ArrowRight } from '@lucide/astro';
 import HeroArt from './HeroArt.astro';
+import BookingLink from '../BookingLink.astro';
+import { formatPrice, prices } from '../../config';
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -11,16 +13,24 @@ import HeroArt from './HeroArt.astro';
     </h1>
 
     <div class="copy">
-      <p class="sub">
-        We build new software, take over existing codebases and solve the engineering problems that surface as
-        products grow.
-      </p>
-      <div class="actions">
-        <a href="/contact/" class="btn btn-primary">Discuss your project <ArrowRight aria-hidden="true" /></a>
-        <a href="#work" class="text-link">Explore our work</a>
+      <div class="pitch">
+        <p class="ask">Started your product with Lovable, Bolt or Cursor and hit a wall as it grew?</p>
+        <p class="sub">
+          You’re in the right place. We take over codebases, fix what breaks and engineer software that holds up for
+          real customers. We also build new products from scratch.
+        </p>
+      </div>
+      <div class="cta">
+        <div class="actions">
+          <BookingLink offer="healthCheck" location="hero">Start with a Health Check <ArrowRight aria-hidden="true" /></BookingLink>
+          <a href="/contact/" class="btn btn-ghost">Discuss your project</a>
+        </div>
+        <p class="meta">
+          <span>A fixed-price review of your app, {formatPrice(prices.healthCheck)}.</span>
+          <a href="#work" class="text-link">Explore our work</a>
+        </p>
       </div>
     </div>
-
     <div class="art">
       <HeroArt />
     </div>
@@ -69,18 +79,43 @@ import HeroArt from './HeroArt.astro';
     align-content: start;
     gap: 1.75rem;
   }
-  .sub {
-    font-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.3125rem);
-    line-height: 1.5;
-    letter-spacing: -0.01em;
+  .pitch {
+    display: grid;
+    gap: 0.875rem;
+    max-width: 30rem;
+  }
+  .ask {
+    font-size: var(--fs-lead);
+    font-weight: 500;
+    line-height: 1.38;
+    letter-spacing: -0.015em;
     color: var(--text);
-    max-width: 27rem;
+  }
+  .sub {
+    font-size: var(--fs-body);
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+  .cta {
+    display: grid;
+    gap: 1rem;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1.25rem;
+    font-size: var(--fs-small);
+    color: var(--text-2);
+  }
+  .meta .text-link {
+    white-space: nowrap;
   }
   .actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem 1.75rem;
+    gap: 0.75rem;
   }
 
   .art {
@@ -88,7 +123,7 @@ import HeroArt from './HeroArt.astro';
   }
 
   @media (max-width: 599px) {
-    .actions .btn {
+    .actions :global(.btn) {
       flex: 1 1 100%;
     }
   }
@@ -100,11 +135,15 @@ import HeroArt from './HeroArt.astro';
       grid-column: 1 / span 10;
     }
     .copy {
-      grid-column: 1 / span 4;
+      grid-column: 1 / span 5;
       grid-row: 2;
     }
+    /* Keeps both buttons on one line from 1200px up. */
+    .actions :global(.btn) {
+      padding-inline: 1.25rem;
+    }
     .art {
-      grid-column: 5 / -1;
+      grid-column: 6 / -1;
       grid-row: 2;
       margin: clamp(1rem, 0.5rem + 1vw, 2rem) -1.5% 0 0;
     }

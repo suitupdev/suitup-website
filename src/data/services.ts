@@ -36,7 +36,7 @@ export const services: Service[] = [
     tier: 1,
     text: 'For products built with Lovable, Bolt or Cursor that now have to hold up for real customers. We start with an App Health Check: one app, its biggest risks ranked in plain English, a short written report and a 20-minute walkthrough. If fixes are worth making, a Rescue Sprint makes them as tested pull requests, checked on staging, with handover notes and a 30-day regression warranty. No rebuild.',
     price: `App Health Check ${formatPrice(prices.healthCheck)}, credited toward an Audit or Rescue Sprint booked within 30 days. App Rescue Sprint ${from(formatPrice(prices.rescue))}.`,
-    cta: { label: 'Book the App Health Check', offer: 'healthCheck' },
+    cta: { label: 'Start with a Health Check', offer: 'healthCheck' },
   },
   {
     id: 'security',
