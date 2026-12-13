@@ -20,7 +20,7 @@ export const offers: Offer[] = [
   {
     id: 'healthCheck',
     name: 'App Health Check',
-    line: "A short review of your app's biggest risks, ranked, with next steps. Fee credited toward a fix.",
+    line: "A short review of your app’s biggest risks, ranked, with next steps. Fee credited toward a fix.",
     price: formatPrice(prices.healthCheck),
     href: '/pricing/#health-check',
     anchor: 'health-check',
@@ -76,7 +76,7 @@ export const offers: Offer[] = [
       'Named engineering contact',
       'Daily progress update',
     ],
-    terms: ["Unused hours don't roll over.", "Cancel with 30 days' notice."],
+    terms: ["Unused hours don’t roll over.", "Cancel with 30 days’ notice."],
   },
 ];
 

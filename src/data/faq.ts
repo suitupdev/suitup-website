@@ -57,6 +57,6 @@ export const pricingFaq: FaqItem[] = [
   },
   {
     q: 'Can I cancel the monthly plan?',
-    a: "Yes, with 30 days' notice. Unused hours don't roll over.",
+    a: "Yes, with 30 days’ notice. Unused hours don’t roll over.",
   },
 ];

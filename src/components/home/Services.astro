@@ -4,7 +4,7 @@
  * the security review a full entry, and the rest compact rows. Every price and term comes from
  * src/data/services.ts, which matches /pricing.
  */
-import { ArrowRight } from '@lucide/astro';
+import { ArrowRight, ArrowUpRight } from '@lucide/astro';
 import BookingLink from '../BookingLink.astro';
 import { services, type Service } from '../../data/services';
 
@@ -32,7 +32,7 @@ const href = (s: Service) => ('href' in s.cta ? s.cta.href : '/contact/');
             {isBooking(s) ? (
               <div class="next">
                 <BookingLink offer="healthCheck" variant="text" location={`services-${s.id}`}>
-                  {s.cta.label} <ArrowRight aria-hidden="true" />
+                  {s.cta.label} <ArrowUpRight aria-hidden="true" />
                 </BookingLink>
                 <p class="dest">
                   Opens Cal.com to book the paid review. Questions first? <a href="/contact/#rescue">Contact us</a>.
