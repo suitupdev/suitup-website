@@ -17,20 +17,21 @@ import { formatPrice, prices } from '../../config';
         <p class="ask">Started your product with Lovable, Bolt or Cursor and hit a wall as it grew?</p>
         <p class="sub">
           You’re in the right place. We take over codebases, fix what breaks and engineer software that holds up for
-          real customers. We also build new products from scratch.
+          real customers.
         </p>
       </div>
       <div class="cta">
         <div class="actions">
           <BookingLink offer="healthCheck" location="hero">Start with a Health Check <ArrowRight aria-hidden="true" /></BookingLink>
-          <a href="/contact/" class="btn btn-ghost">Discuss your project</a>
+          <p class="price">A fixed-price review of your app, {formatPrice(prices.healthCheck)}.</p>
         </div>
-        <p class="meta">
-          <span>A fixed-price review of your app, {formatPrice(prices.healthCheck)}.</span>
+        <p class="more">
+          <span>Building something new? <a href="/contact/#project" class="text-link">Discuss your project</a></span>
           <a href="#work" class="text-link">Explore our work</a>
         </p>
       </div>
     </div>
+
     <div class="art">
       <HeroArt />
     </div>
@@ -98,24 +99,26 @@ import { formatPrice, prices } from '../../config';
   }
   .cta {
     display: grid;
-    gap: 1rem;
+    gap: 1.25rem;
   }
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.5rem 1.25rem;
+  .actions {
+    display: grid;
+    justify-items: start;
+    gap: 0.625rem;
+  }
+  .price {
     font-size: var(--fs-small);
     color: var(--text-2);
   }
-  .meta .text-link {
-    white-space: nowrap;
-  }
-  .actions {
+  .more {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem;
+    align-items: baseline;
+    gap: 0.5rem 1.75rem;
+    color: var(--text-2);
+  }
+  .more .text-link {
+    white-space: nowrap;
   }
 
   .art {
@@ -124,7 +127,7 @@ import { formatPrice, prices } from '../../config';
 
   @media (max-width: 599px) {
     .actions :global(.btn) {
-      flex: 1 1 100%;
+      justify-self: stretch;
     }
   }
 
@@ -137,10 +140,6 @@ import { formatPrice, prices } from '../../config';
     .copy {
       grid-column: 1 / span 5;
       grid-row: 2;
-    }
-    /* Keeps both buttons on one line from 1200px up. */
-    .actions :global(.btn) {
-      padding-inline: 1.25rem;
     }
     .art {
       grid-column: 6 / -1;
