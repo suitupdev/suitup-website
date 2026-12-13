@@ -34,6 +34,10 @@ const jsonLd = [webPage('/about/', title, description, 'AboutPage'), person()];
   <section class="section people" id="people" aria-labelledby="people-title">
     <div class="container">
       <h2 id="people-title" class="running-head">The people behind Suitup</h2>
+      <p class="team-note">
+        You work directly with Hari, who leads every engagement and is your single point of contact. A small team works
+        behind him on engineering, security and design.
+      </p>
       <ul class="directory" role="list">
         {
           people.map((p) => (
@@ -102,6 +106,16 @@ const jsonLd = [webPage('/about/', title, description, 'AboutPage'), person()];
 </Base>
 
 <style>
+  .people .running-head {
+    margin-bottom: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
+  }
+  .team-note {
+    max-width: 38rem;
+    margin-bottom: clamp(2rem, 1.5rem + 1.5vw, 3rem);
+    font-size: var(--fs-lead);
+    line-height: 1.5;
+    color: var(--text-2);
+  }
   /* The team, set by type alone: the two leads share the first row with larger names and roles. */
   .directory {
     list-style: none;
