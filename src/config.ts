@@ -55,11 +55,20 @@ export interface TeamMember {
   role: string;
   /** What this person contributes to a client's project. */
   focus: string;
+  /** Leads the studio with the founder: listed beside him and set larger on /about/. */
+  lead?: boolean;
   github?: string;
   linkedin?: string;
 }
 
 export const team: TeamMember[] = [
+  {
+    // Role set by the owner, 13 December 2026: creative and technical lead, second to the founder.
+    name: 'Vamshi Thirumal Reddy',
+    role: 'Creative & Technical Director',
+    focus: 'Researches emerging AI tools and technologies and supports the studio’s outreach.',
+    lead: true,
+  },
   {
     name: 'Wasif Ahmed',
     role: 'Full-stack Engineering & Security',
@@ -69,11 +78,6 @@ export const team: TeamMember[] = [
     name: 'Pavan',
     role: 'Applied AI & Backend Engineering',
     focus: 'Builds backend services and APIs, and integrates AI into products where it solves a practical problem.',
-  },
-  {
-    name: 'Vamshi',
-    role: 'Research & Outreach',
-    focus: 'Researches emerging AI tools and technologies and supports the studio’s outreach.',
   },
 ];
 
