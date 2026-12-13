@@ -1,0 +1,302 @@
+---
+/**
+ * The Suitup Audit Standard, presented but not published. The full document is proprietary and is shared with
+ * clients only (as a PDF, outside this repository, which is public). This page says what it covers, in the
+ * Standard's own words, and offers the ways to become a client.
+ */
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import StandardRequest from '../components/StandardRequest.astro';
+import BookingLink from '../components/BookingLink.astro';
+import { ArrowRight } from '@lucide/astro';
+import { webPage } from '../data/schema';
+import { prices, formatPrice } from '../config';
+
+const title = 'The Suitup Audit Standard | Suitup';
+const description =
+  'The Suitup Audit Standard: the proprietary method behind every Suitup audit, from system map to re-test. Shared in full with clients when work begins.';
+const jsonLd = [webPage('/audit-standard/', title, description, 'WebPage')];
+
+/** The ten inspection domains and the question each answers, as written in the Standard. */
+const domains = [
+  { name: 'Identity and access', q: 'Can anyone act as someone else, or do more than their role allows?' },
+  { name: 'Input and output handling', q: 'Can data sent to the platform make it do something it should not?' },
+  { name: 'Data protection', q: 'Is data stored, moved and kept only as it should be?' },
+  { name: 'Money and state integrity', q: 'Can a payment, balance, order or other critical record end up wrong?' },
+  { name: 'Reliability and recovery', q: 'What happens when something the platform depends on fails?' },
+  { name: 'Performance and capacity', q: 'Will the platform hold up as usage grows?' },
+  { name: 'Observability', q: 'Would the team know something is wrong before a customer tells them?' },
+  { name: 'Change and delivery', q: 'Can a change reach production safely, and be undone?' },
+  { name: 'Dependencies and third parties', q: 'Is the platform exposed through what it is built on or connected to?' },
+  { name: 'Infrastructure and configuration', q: 'Is anything exposed that should not be?' },
+];
+
+/** The six phases, in order. */
+const phases = [
+  { name: 'Intake', text: 'What the platform does, who uses it and what worries you. Scope and authorisation are agreed in writing.' },
+  { name: 'Map', text: 'Every way in, every role, every data store, every outside service and the path code takes to production.' },
+  { name: 'Inspect', text: 'All ten domains, worked through against the map, with every action logged.' },
+  { name: 'Verify', text: 'Each finding reproduced from a clean state and rated on one severity scale.' },
+  { name: 'Report', text: 'Seven parts in a fixed order, walked through with you, most severe first.' },
+  { name: 'Re-test', text: 'Each fix checked again, and every finding given its final status.' },
+];
+---
+
+<Base {title} {description} {jsonLd}>
+  <PageHeader
+    title="The Suitup Audit Standard"
+    lead="The written method behind every Suitup audit. It sets out how we inspect a platform, rate what we find and prove each fix, whatever the stack."
+  >
+    <StandardRequest />
+  </PageHeader>
+
+  <section class="section opening" aria-label="About the Standard">
+    <div class="container grid-12 opening-grid">
+      <picture class="cover">
+        <source
+          type="image/webp"
+          srcset="/standard/cover-v1-400.webp 400w, /standard/cover-v1-640.webp 640w, /standard/cover-v1-960.webp 960w"
+          sizes="(min-width: 1000px) 30vw, (min-width: 600px) 40vw, 80vw"
+        />
+        <img
+          src="/standard/cover-v1.jpg"
+          alt="Cover of The Suitup Audit Standard, Edition 1, marked proprietary and confidential"
+          width="640"
+          height="905"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+      <div class="words">
+        <p class="statement">Ten domains. One severity scale. Evidence for every finding.</p>
+        <p>
+          The Standard is written by Suitup’s engineers and applied on every audit we carry out. It exists so that two
+          engineers auditing the same platform reach the same findings, rate them the same way and write them up in
+          the same form.
+        </p>
+        <p>
+          It works on any stack because it audits behaviour, not tools. Every platform accepts input, decides who may do
+          what, stores data, changes state, depends on other services and is changed by people. That is what it checks.
+        </p>
+        <p class="meta">Edition 1, December 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="covers-title">
+    <div class="container">
+      <h2 id="covers-title" class="running-head">What it covers</h2>
+      <ul class="domains" role="list">
+        {
+          domains.map((d) => (
+            <li>
+              <h3>{d.name}</h3>
+              <p>{d.q}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="phases-title">
+    <div class="container">
+      <h2 id="phases-title" class="running-head">How an audit runs</h2>
+      <ol class="phases" role="list">
+        {
+          phases.map((p) => (
+            <li>
+              <h3>{p.name}</h3>
+              <p>{p.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section request" id="request" aria-labelledby="request-title">
+    <div class="container">
+      <h2 id="request-title" class="running-head">Shared with clients</h2>
+      <div class="grid-12 request-grid">
+        <p class="statement">
+          The Standard is proprietary. Clients receive the full document when an engagement begins, and every report we
+          deliver follows it.
+        </p>
+        <ul class="routes" role="list">
+          <li>
+            <h3>App Health Check</h3>
+            <p>One app, its biggest risks ranked in plain English, a written report and a walkthrough.</p>
+            <p class="price">{formatPrice(prices.healthCheck)}</p>
+            <BookingLink offer="healthCheck" variant="text" location="standard-page">Book the App Health Check</BookingLink>
+          </li>
+          <li>
+            <h3>Production Readiness Audit</h3>
+            <p>The full Standard, applied before customers trust you with accounts, data or money.</p>
+            <p class="price">{formatPrice(prices.audit)}</p>
+            <a href="/contact/#security" class="text-link">Discuss an audit <ArrowRight aria-hidden="true" /></a>
+          </li>
+          <li>
+            <h3>Any other engagement</h3>
+            <p>New builds and ongoing engineering. Clients on any engagement can request the Standard.</p>
+            <a href="/contact/" class="text-link">Discuss your project <ArrowRight aria-hidden="true" /></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .opening {
+    padding-bottom: 0;
+  }
+  .opening-grid {
+    row-gap: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+    align-items: start;
+  }
+  .cover {
+    max-width: 22rem;
+  }
+  .cover img {
+    width: 100%;
+    box-shadow: 0 0 0 1px var(--border);
+  }
+  .words {
+    display: grid;
+    gap: 1.25rem;
+    color: var(--text-2);
+    max-width: 40rem;
+  }
+  .words .statement {
+    margin-bottom: 0.75rem;
+  }
+  .meta {
+    font-size: var(--fs-small);
+    color: var(--text-3);
+  }
+
+  /* Domains: set by type alone, two columns on wide screens. */
+  .domains {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0 var(--col-gap);
+  }
+  .domains li {
+    display: grid;
+    align-content: start;
+    gap: 0.375rem;
+    padding-block: 1.25rem;
+    border-top: var(--line);
+  }
+  .domains h3,
+  .routes h3 {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+  .domains p {
+    color: var(--text-2);
+    max-width: 32rem;
+  }
+
+  .phases {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2rem var(--col-gap);
+  }
+  .phases li {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+    padding-top: 1rem;
+    border-top: 2px solid var(--brand);
+  }
+  .phases h3 {
+    font-size: var(--fs-h3);
+  }
+  .phases p {
+    color: var(--text-2);
+  }
+
+  .request {
+    background: var(--surface-tint);
+  }
+  .request-grid {
+    row-gap: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  }
+  .request .statement {
+    color: var(--brand);
+    font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+    line-height: 1.2;
+    max-width: 24ch;
+  }
+  .routes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+  }
+  .routes li {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 0.5rem;
+    padding-block: 1.5rem;
+    border-top: var(--line);
+  }
+  .routes li:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .routes p {
+    color: var(--text-2);
+    max-width: 30rem;
+  }
+  .routes .price {
+    color: var(--price);
+    font-weight: 500;
+  }
+
+  @media (min-width: 600px) {
+    .cover {
+      grid-column: 1 / 6;
+    }
+    .words {
+      grid-column: 6 / -1;
+    }
+    .phases {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 760px) {
+    .domains {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 1000px) {
+    .cover {
+      grid-column: 2 / 5;
+    }
+    .words {
+      grid-column: 6 / 12;
+      padding-top: 1rem;
+    }
+    .phases {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .request .statement {
+      grid-column: 1 / 6;
+    }
+    .routes {
+      grid-column: 7 / -1;
+    }
+  }
+</style>

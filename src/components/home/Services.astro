@@ -58,6 +58,11 @@ const href = (s: Service) => ('href' in s.cta ? s.cta.href : '/contact/');
             <a href={href(s)} class="text-link">
               {s.cta.label} <ArrowRight aria-hidden="true" />
             </a>
+            {s.more && (
+              <a href={s.more.href} class="more">
+                {s.more.label}
+              </a>
+            )}
           </div>
         </article>
       ))
@@ -172,6 +177,15 @@ const href = (s: Service) => ('href' in s.cta ? s.cta.href : '/contact/');
     gap: 1rem;
     justify-items: start;
     max-width: 44rem;
+  }
+  .more {
+    font-size: var(--fs-small);
+    color: var(--text-2);
+    text-decoration-color: var(--border);
+  }
+  .more:hover {
+    color: var(--text);
+    text-decoration-color: var(--accent);
   }
 
   /* The rest: compact rows. */

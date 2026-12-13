@@ -1,0 +1,145 @@
+---
+/**
+ * "Request the Standard": the Suitup Audit Standard is proprietary and never published on this site.
+ * The button opens a short dialog that says so and offers the three ways to become a client.
+ * Without JavaScript (or without <dialog> support) the button is a plain link to the same choices
+ * on the page (#request). No form: every route is an ordinary link, and Cal.com stays a plain link.
+ */
+import { ArrowRight, X } from '@lucide/astro';
+import BookingLink from './BookingLink.astro';
+import { prices, formatPrice } from '../config';
+---
+
+<div class="standard-request">
+  <a href="#request" class="btn btn-primary plausible-event-name=Standard+Request" data-standard-open aria-haspopup="dialog">
+    Request the Standard <ArrowRight aria-hidden="true" />
+  </a>
+  <p class="note">Shared with clients only.</p>
+</div>
+
+<dialog id="standard-dialog" class="standard-dialog" aria-labelledby="standard-dialog-title">
+  <button type="button" class="close" data-standard-close>
+    <X aria-hidden="true" /><span class="visually-hidden">Close</span>
+  </button>
+  <h2 id="standard-dialog-title">Shared with clients only</h2>
+  <p>
+    The Suitup Audit Standard is our proprietary method. We share the full document with clients when an engagement
+    begins, and every report we deliver follows it.
+  </p>
+  <p class="ask">To receive it, start with one of these.</p>
+  <ul class="routes" role="list">
+    <li>
+      <BookingLink offer="healthCheck" location="standard-dialog">Book the App Health Check</BookingLink>
+      <span>{formatPrice(prices.healthCheck)}. One app, its biggest risks ranked, a written report.</span>
+    </li>
+    <li>
+      <a href="/contact/#security" class="btn btn-ghost">Discuss an audit</a>
+      <span>Production Readiness Audit, {formatPrice(prices.audit)}. The full Standard, applied.</span>
+    </li>
+    <li>
+      <a href="/contact/" class="text-link">Discuss another project <ArrowRight aria-hidden="true" /></a>
+    </li>
+  </ul>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('standard-dialog') as HTMLDialogElement | null;
+  if (dialog && typeof dialog.showModal === 'function') {
+    document.querySelectorAll<HTMLAnchorElement>('[data-standard-open]').forEach((link) =>
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        dialog.showModal();
+      }),
+    );
+    dialog.querySelector('[data-standard-close]')?.addEventListener('click', () => dialog.close());
+    // A click on the dimmed backdrop (the dialog element itself, outside its content) closes it.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+</script>
+
+<style>
+  .standard-request {
+    display: grid;
+    justify-items: start;
+    gap: 0.75rem;
+  }
+  .note {
+    font-size: var(--fs-small);
+    color: var(--text-3);
+  }
+
+  .standard-dialog {
+    width: min(34rem, calc(100% - 2rem));
+    max-height: calc(100% - 2rem);
+    margin: auto;
+    padding: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--text);
+    box-shadow: 0 0 0 1px var(--border);
+  }
+  .standard-dialog::backdrop {
+    background: rgb(7 27 21 / 0.55);
+  }
+  .standard-dialog[open] {
+    display: grid;
+    gap: 1rem;
+  }
+  .close {
+    justify-self: end;
+    margin: -0.75rem -0.75rem 0 0;
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--text-2);
+    cursor: pointer;
+  }
+  .close:hover {
+    color: var(--text);
+    background: var(--surface);
+  }
+  .close svg {
+    width: 20px;
+    height: 20px;
+  }
+  h2 {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    margin-top: -0.5rem;
+  }
+  .standard-dialog p {
+    color: var(--text-2);
+  }
+  .standard-dialog .ask {
+    color: var(--text);
+    font-weight: 500;
+    margin-top: 0.5rem;
+  }
+  .routes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .routes li {
+    display: grid;
+    justify-items: start;
+    gap: 0.5rem;
+  }
+  .routes span {
+    font-size: var(--fs-small);
+    color: var(--text-3);
+  }
+</style>

@@ -14,6 +14,8 @@ export interface Service {
    * everything else opens the matching enquiry on /contact/.
    */
   cta: { label: string; offer: 'healthCheck' } | { label: string; href: string };
+  /** An optional second, quieter link under the button. */
+  more?: { label: string; href: string };
 }
 
 const from = (s: string) => s.replace('From', 'from');
@@ -43,6 +45,7 @@ export const services: Service[] = [
     text: 'A deeper review before customers trust you with accounts, data or money: authentication and access rules, database policies such as Supabase row-level security, secrets and API keys, and dependencies. You get evidence-backed findings and a fix plan in priority order.',
     price: `Production Readiness Audit, ${formatPrice(prices.audit)}.`,
     cta: { label: 'Discuss a security review', href: '/contact/#security' },
+    more: { label: 'How we audit: the Suitup Audit Standard', href: '/audit-standard/' },
   },
   {
     id: 'ai-integrations',
