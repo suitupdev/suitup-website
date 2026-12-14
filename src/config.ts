@@ -79,6 +79,12 @@ export const team: TeamMember[] = [
     role: 'Applied AI & Backend Engineering',
     focus: 'Builds backend services and APIs, and integrates AI into products where it solves a practical problem.',
   },
+  {
+    // Added by the owner, 14 December 2026.
+    name: 'Pradeep S',
+    role: 'Product Design & Quality Assurance',
+    focus: 'Designs user flows and interfaces, then tests the finished product to make sure it works as intended across devices.',
+  },
 ];
 
 /** Daily overlap window for questions (owner, 10 December 2026). UK and US Eastern are 5 hours apart except for a few weeks around the March and October/November clock changes, when the US side is an hour later. */
