@@ -10,8 +10,8 @@ export interface Service {
   /** Price and commercial terms, exactly as on /pricing. */
   price: string;
   /**
-   * Where the button goes. Only the App Health Check books on Cal.com (a paid review, labelled as such);
-   * everything else opens the matching enquiry on /contact/.
+   * Where the button goes. The App Health Check books the paid review on Cal.com (labelled as such);
+   * everything else opens the matching enquiry on /contact/, which offers a free intro call or an email.
    */
   cta: { label: string; offer: 'healthCheck' } | { label: string; href: string };
   /** An optional second, quieter link under the button. */

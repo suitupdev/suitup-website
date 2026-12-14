@@ -6,10 +6,12 @@
  * Keep Cal.com as a plain link, never an embedded widget: the privacy policy says this
  * site sets no cookies, and an embed would make that untrue.
  */
-import { analytics, bookingUrl, type OfferId } from '../config';
+import { analytics, bookingUrl, links, type OfferId } from '../config';
 
 interface Props {
   offer?: OfferId;
+  /** The free intro call instead of a paid booking. */
+  intro?: boolean;
   variant?: 'primary' | 'ghost' | 'light' | 'text';
   size?: 'md' | 'sm';
   class?: string;
@@ -17,12 +19,12 @@ interface Props {
   location?: string;
 }
 
-const { offer, variant = 'primary', size = 'md', class: extra = '', location = 'page' } = Astro.props;
+const { offer, intro = false, variant = 'primary', size = 'md', class: extra = '', location = 'page' } = Astro.props;
 const eventName = analytics.bookingEvent.replace(/ /g, '+');
 const classes = [
   ...(variant === 'text' ? ['text-link'] : ['btn', `btn-${variant}`, size === 'sm' ? 'btn-sm' : '']),
   `plausible-event-name=${eventName}`,
-  `plausible-event-offer=${offer ?? 'general'}`,
+  `plausible-event-offer=${intro ? 'intro' : (offer ?? 'general')}`,
   `plausible-event-location=${location}`,
   extra,
 ]
@@ -30,5 +32,5 @@ const classes = [
   .join(' ');
 ---
 
-<a href={bookingUrl(offer)} class={classes} rel="noopener" target="_blank">
+<a href={intro ? links.intro : bookingUrl(offer)} class={classes} rel="noopener" target="_blank">
   <slot /><span class="visually-hidden"> (opens in a new tab)</span></a>

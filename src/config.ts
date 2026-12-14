@@ -17,6 +17,8 @@ export const site = {
 
 export const links = {
   booking: 'https://cal.com/suitupdev/app-health-check',
+  /** A free 20-minute call to talk a project through before any scope or quote. */
+  intro: 'https://cal.com/suitupdev/intro',
   github: 'https://github.com/channi23',
   linkedin: 'https://www.linkedin.com/in/sri-hariharan-sharma-aa1478286/',
 } as const;
