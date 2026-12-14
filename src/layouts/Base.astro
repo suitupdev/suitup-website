@@ -47,6 +47,15 @@ const imageUrl = new URL(image, site.url).href;
           document.documentElement.classList.add('intro');
       } catch (e) {}
     </script>
+    {/* Page transitions (see global.css): marks back and forward navigation so the slide runs the other way. */}
+    <script is:inline>
+      addEventListener('pagereveal', function (e) {
+        try {
+          var t = window.navigation && navigation.activation && navigation.activation.navigationType;
+          if (e.viewTransition && t === 'traverse') e.viewTransition.types.add('back');
+        } catch (err) {}
+      });
+    </script>
     <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />

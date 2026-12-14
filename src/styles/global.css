@@ -388,6 +388,83 @@ main li a:not(.btn):not(.text-link) {
   }
 }
 
+/* Page transitions: browsers that support cross-document view transitions slide the old page out to the
+   left and the new one in from the right; going back reverses the direction (the type is set in Base.astro).
+   The header keeps its own name, so it stays still. Other browsers simply load the page. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+.site-header {
+  view-transition-name: site-header;
+}
+::view-transition-group(site-header) {
+  animation: none;
+}
+::view-transition-old(root) {
+  animation: page-out 0.26s cubic-bezier(0.4, 0, 1, 1) both;
+}
+::view-transition-new(root) {
+  animation: page-in 0.44s var(--ease-out) 0.06s both;
+}
+html:active-view-transition-type(back)::view-transition-old(root) {
+  animation-name: page-out-back;
+}
+html:active-view-transition-type(back)::view-transition-new(root) {
+  animation-name: page-in-back;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+}
+@keyframes page-out-back {
+  to {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+@keyframes page-in-back {
+  from {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+}
+
+/* Scroll reveal: each block, and each item of a list, rises into place as it enters the screen, driven by
+   scroll position alone (no script). Anything already on screen when the page loads is shown as it is.
+   Browsers without scroll-driven animations, print, and reduced motion all show the page unchanged. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    main .section > .container > :not(.directory, .compact, .stages, .domains, .phases, .list, .running-head),
+    main .section .directory > li,
+    main .section .compact > li,
+    main .section .stages > li,
+    main .section .domains > li,
+    main .section .phases > li,
+    main .section .list > *,
+    main .final .copy {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 220px;
+    }
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+  }
+}
+
 /* On the narrowest screens a long label may wrap rather than push past its container. */
 @media (max-width: 359px) {
   .btn {
