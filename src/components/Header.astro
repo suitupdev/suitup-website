@@ -27,6 +27,7 @@ const isCurrent = (href: string) => !href.includes('#') && (path === href || pat
             <li>
               <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
                 {item.label}
+                {isCurrent(item.href) && <span class="marker" aria-hidden="true" />}
               </a>
             </li>
           ))
@@ -128,6 +129,19 @@ const isCurrent = (href: string) => !href.includes('#') && (path === href || pat
   .nav-desktop a:hover,
   .nav-desktop [aria-current='page'] {
     color: var(--interactive-hover);
+  }
+  /* A fine emerald line under the current page. Between pages it slides from the old item to the new one. */
+  .nav-desktop a {
+    position: relative;
+  }
+  .marker {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    height: 1.5px;
+    background: var(--brand-line);
+    view-transition-name: nav-marker;
   }
 
   /* Mobile menu: native <details>; a few lines of script close it after a link or on Escape. */

@@ -98,6 +98,28 @@ const { items, title = 'Questions', id = 'faq' } = Astro.props;
     padding-bottom: 1.75rem;
     max-width: 40rem;
   }
+  /* Answers open and close smoothly where the browser can animate to the content's own height; elsewhere,
+     and with reduced motion, they open at once. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (interpolate-size: allow-keywords) and selector(::details-content) {
+      details {
+        interpolate-size: allow-keywords;
+      }
+      details::details-content {
+        block-size: 0;
+        overflow-y: clip;
+        opacity: 0;
+        transition:
+          block-size 0.38s var(--ease-out),
+          opacity 0.3s var(--ease),
+          content-visibility 0.38s allow-discrete;
+      }
+      details[open]::details-content {
+        block-size: auto;
+        opacity: 1;
+      }
+    }
+  }
   @media (min-width: 1000px) {
     h2 {
       grid-column: 1 / span 4;

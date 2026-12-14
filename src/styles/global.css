@@ -399,6 +399,11 @@ main li a:not(.btn):not(.text-link) {
 .site-header {
   view-transition-name: site-header;
 }
+/* The current-page marker under the menu glides from the old item to the new one, in time with the page. */
+::view-transition-group(nav-marker) {
+  animation-duration: 0.5s;
+  animation-timing-function: var(--ease-out);
+}
 ::view-transition-group(site-header) {
   animation: none;
 }
@@ -458,6 +463,35 @@ html:active-view-transition-type(back)::view-transition-new(root) {
     }
   }
 }
+/* Section rules draw from left to right as their section scrolls in, like a line ruled across a page.
+   The border stays in place everywhere else; here a drawn line stands in for it. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    main .running-head {
+      position: relative;
+      border-top-color: transparent;
+      view-timeline-name: --rule;
+    }
+    main .running-head::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -1px;
+      border-top: var(--line-strong);
+      transform-origin: left center;
+      animation: rule-draw linear both;
+      animation-timeline: --rule;
+      animation-range: entry 0% entry 340px;
+    }
+  }
+}
+@keyframes rule-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
 @keyframes reveal {
   from {
     opacity: 0;
