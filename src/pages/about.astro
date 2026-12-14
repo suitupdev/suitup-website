@@ -116,13 +116,14 @@ const jsonLd = [webPage('/about/', title, description, 'AboutPage'), person()];
     line-height: 1.5;
     color: var(--text-2);
   }
-  /* The team, set by type alone: the two leads share the first row with larger names and roles. */
+  /* Two tiers on one six-column grid: the two leads share the first row at a larger size,
+     the rest of the team sits three across beneath them, so no one is left alone on a row. */
   .directory {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    gap: clamp(2.5rem, 2rem + 2vw, 3.5rem) var(--col-gap);
+    gap: clamp(2.5rem, 2rem + 2.5vw, 4rem) var(--col-gap);
   }
   .person {
     display: grid;
@@ -134,7 +135,7 @@ const jsonLd = [webPage('/about/', title, description, 'AboutPage'), person()];
   .name {
     font-family: var(--font-serif);
     font-optical-sizing: auto;
-    font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+    font-size: clamp(1.625rem, 1.4rem + 0.9vw, 2.125rem);
     font-weight: 400;
     line-height: 1.1;
     letter-spacing: -0.01em;
@@ -175,12 +176,19 @@ const jsonLd = [webPage('/about/', title, description, 'AboutPage'), person()];
 
   @media (min-width: 760px) {
     .directory {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      column-gap: var(--col-gap);
+    }
+    .person {
+      grid-column: span 2;
+    }
+    .principal {
+      grid-column: span 3;
     }
   }
   @media (min-width: 1000px) {
     .directory {
-      column-gap: calc(var(--col-gap) * 3);
+      column-gap: calc(var(--col-gap) * 2);
     }
   }
 </style>
