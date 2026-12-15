@@ -5,7 +5,7 @@
  * Covers UK GDPR / EU GDPR and India's DPDP Act 2023. If you add tools (forms, chat, newsletter, analytics, cookies), update this page first.
  */
 import Legal from '../layouts/Legal.astro';
-import { site, analytics } from '../config';
+import { site, analytics, founder } from '../config';
 ---
 
 <Legal
@@ -27,7 +27,7 @@ import { site, analytics } from '../config';
 
   <h2>Who we are</h2>
   <p>
-    {site.name} is a trading name of Sri Hari Haran Sharma, a sole proprietor based in {site.base}. We decide how and
+    {site.name} is a trading name of {founder.legalName}, a sole proprietor based in {site.base}. We decide how and
     why your personal data is used, which makes us its controller (a “data fiduciary” under Indian law).
     {site.address ? <>Our business address is {site.address}.</> : <>Our postal address is available on request.</>}
   </p>

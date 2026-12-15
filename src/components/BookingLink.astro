@@ -20,6 +20,9 @@ interface Props {
 }
 
 const { offer, intro = false, variant = 'primary', size = 'md', class: extra = '', location = 'page' } = Astro.props;
+/** UTM tags so Cal.com records which button sent each booking. */
+const withUtm = (url: string, place: string) =>
+  `${url}?utm_source=suitup.dev&utm_medium=website&utm_content=${encodeURIComponent(place)}`;
 const eventName = analytics.bookingEvent.replace(/ /g, '+');
 const classes = [
   ...(variant === 'text' ? ['text-link'] : ['btn', `btn-${variant}`, size === 'sm' ? 'btn-sm' : '']),
@@ -32,5 +35,5 @@ const classes = [
   .join(' ');
 ---
 
-<a href={intro ? links.intro : bookingUrl(offer)} class={classes} rel="noopener" target="_blank">
+<a href={withUtm(intro ? links.intro : bookingUrl(offer), location)} class={classes} rel="noopener" target="_blank">
   <slot /><span class="visually-hidden"> (opens in a new tab)</span></a>

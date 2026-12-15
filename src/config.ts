@@ -33,6 +33,8 @@ export const bookingOverrides: Partial<Record<OfferId, string>> = {
 export const founder = {
   name: 'Hariharan',
   fullName: 'Sri Hari Haran Sharma',
+  /** Name on the owner's ID, used where the law needs it: the trading-name line in Terms and Privacy. */
+  legalName: 'Sri Hari Haran Gurumanchi',
   role: 'Founder and engineering contact',
   // 840x1050 (4:5). If you replace it, keep the size and update the width/height in Founder.astro.
   photo: '/brand/founder.jpg',
@@ -145,6 +147,6 @@ export function bookingUrl(offer?: OfferId): string {
  */
 export const legal = {
   draft: false,
-  lastUpdated: '10 December 2026',
+  lastUpdated: '15 December 2026',
   draftPaths: ['/terms/', '/privacy/'],
 } as const;

@@ -91,7 +91,7 @@ const jsonLd = [webPage('/contact/', title, description, 'ContactPage')];
           </div>
           <p class="where">
             The button opens Cal.com, where you book the paid Health Check. To ask a question first, or to discuss a
-            Rescue Sprint, <a href={links.intro} class={`plausible-event-name=${analytics.bookingEvent.replace(/ /g, '+')} plausible-event-offer=intro plausible-event-location=contact-rescue`} rel="noopener" target="_blank">book a free 20-minute call<span class="visually-hidden"> (opens in a new tab)</span></a>
+            Rescue Sprint, <a href={`${links.intro}?utm_source=suitup.dev&utm_medium=website&utm_content=contact-rescue`} class={`plausible-event-name=${analytics.bookingEvent.replace(/ /g, '+')} plausible-event-offer=intro plausible-event-location=contact-rescue`} rel="noopener" target="_blank">book a free 20-minute call<span class="visually-hidden"> (opens in a new tab)</span></a>
             or <a href={mail('AI application rescue', 'The product and what it was built with:\n\nWhat worries us:\n')}>email us</a>.
           </p>
         </div>

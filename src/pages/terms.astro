@@ -4,7 +4,7 @@
  * Prices come from src/config.ts. Update legal.lastUpdated there when this page changes.
  */
 import Legal from '../layouts/Legal.astro';
-import { site, prices, customBuild, formatPrice } from '../config';
+import { site, founder, prices, customBuild, formatPrice } from '../config';
 ---
 
 <Legal
@@ -28,8 +28,8 @@ import { site, prices, customBuild, formatPrice } from '../config';
 
   <h2>1. About these terms</h2>
   <p>
-    These terms are an agreement between you, the client, and {site.name}. {site.name} is a trading name of Sri Hari
-    Haran Sharma, a sole proprietor based in {site.base}.
+    These terms are an agreement between you, the client, and {site.name}. {site.name} is a trading name of
+    {founder.legalName}, a sole proprietor based in {site.base}.
     {site.address ? <>Our business address is {site.address}.</> : <>Our postal address is available on request.</>}
     You can reach us at <a href={`mailto:${site.email}`}>{site.email}</a>.
   </p>
