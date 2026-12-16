@@ -4,12 +4,12 @@
  * Prices come from src/config.ts. Update legal.lastUpdated there when this page changes.
  */
 import Legal from '../layouts/Legal.astro';
-import { site, founder, prices, customBuild, formatPrice } from '../config';
+import { site, founder, prices, customBuild, standbyExtraHour, standbyPrices, formatPrice } from '../config';
 ---
 
 <Legal
   title="Terms of Service | Suitup"
-  description="Terms of service for Suitup: the App Health Check, Production Readiness Audit, App Rescue Sprint and monthly Engineering Partner plan, in plain English."
+  description="Terms of service for Suitup: the App Health Check, Production Readiness Audit, Rescue Sprint, Standby and Engineering Partner plans, in plain English."
   heading="Terms of service"
   lead="These terms cover the engineering services Suitup provides to businesses. Each engagement also has its own written scope."
 >
@@ -49,6 +49,7 @@ import { site, founder, prices, customBuild, formatPrice } from '../config';
     <li><strong>Production Readiness Audit</strong> ({formatPrice(prices.audit)}): authentication and access rules, database policies, secrets and API keys, and dependencies, with evidence-backed findings and a fix plan.</li>
     <li><strong>App Rescue Sprint</strong> ({formatPrice(prices.rescue).replace('From', 'from')}): an agreed scope, fixes delivered as tested pull requests, staging verification and handover notes. Larger custom builds {formatPrice(customBuild).replace('From', 'from')}.</li>
     <li><strong>Engineering Partner</strong> ({formatPrice(prices.partner).replace('From', 'from')}): 40 engineering hours a month, one active workstream, a named engineering contact and a daily progress update.</li>
+    <li><strong>Standby</strong> (Watch {formatPrice(standbyPrices.watch, { short: true })}, Backup {formatPrice(standbyPrices.backup, { short: true })}, On-call {formatPrice(standbyPrices.onCall, { short: true })}): monitoring, updates, response times and monthly fix hours for a product you already run. See section 8.</li>
   </ul>
   <p>We may also build or integrate CRMs and AI tools, under a scope agreed for that work.</p>
 
@@ -70,7 +71,7 @@ import { site, founder, prices, customBuild, formatPrice } from '../config';
   <ul>
     <li>App Health Check and Production Readiness Audit: paid in full before work starts.</li>
     <li>App Rescue Sprint: 50% before work starts and 50% on delivery.</li>
-    <li>Engineering Partner: paid monthly in advance.</li>
+    <li>Engineering Partner and Standby plans: paid monthly in advance.</li>
   </ul>
   <p>
     Invoices are due within 7 days. Prices exclude taxes, and you pay any taxes, bank charges and transfer fees on
@@ -96,7 +97,35 @@ import { site, founder, prices, customBuild, formatPrice } from '../config';
     month in which notice expires.
   </p>
 
-  <h2>8. Ownership and licences</h2>
+  <h2 id="standby">8. Standby plans</h2>
+  <p>
+    Standby plans (Watch, Backup and On-call) run month to month and are paid monthly in advance. Either of us can
+    cancel with 30 days’ written notice, and the plan ends at the close of the month in which notice expires. Watch
+    starts after an App Health Check; Backup and On-call start after a Production Readiness Audit or an App Rescue
+    Sprint.
+  </p>
+  <ul>
+    <li>
+      Each plan includes monitoring, monthly security and package updates, a System Map of your product kept
+      current, a monthly report, and the fix hours stated for that plan: 1 (Watch), 5 (Backup) or 12 (On-call).
+      Unused hours don’t roll over.
+    </li>
+    <li>
+      We promise response times, not resolution times. A critical problem means your product is down, people can’t
+      sign in or pay, or customer data may be exposed. We respond to one by the next business day (Watch), within 4
+      business hours (Backup), or within 1 hour between 8 am and 8 pm UK time on weekdays (On-call).
+    </li>
+    <li>Business hours are 9 am to 6 pm UK time, Monday to Friday, except UK bank holidays.</li>
+    <li>
+      Extra hours are charged at {formatPrice(standbyExtraHour)} an hour, and we agree them with you before we start.
+      New features are quoted and billed separately.
+    </li>
+    <li>
+      If a change made outside the plan, by you or anyone else, breaks something, fixing it uses your monthly hours.
+    </li>
+  </ul>
+
+  <h2>9. Ownership and licences</h2>
   <ul>
     <li>
       Once you’ve paid for it, you own the code and other work we create for you, and we transfer to you any rights
@@ -112,14 +141,14 @@ import { site, founder, prices, customBuild, formatPrice } from '../config';
     </li>
   </ul>
 
-  <h2>9. Access, environments and releases</h2>
+  <h2>10. Access, environments and releases</h2>
   <ul>
     <li>We use least-privilege access, MFA on every account and separate access for each engineer.</li>
     <li>Changes are built and tested on staging. Nothing reaches production without your approval.</li>
     <li>We remove all of our access at the end of the engagement.</li>
   </ul>
 
-  <h2>10. Security testing</h2>
+  <h2>11. Security testing</h2>
   <ul>
     <li>
       We only security-test systems you own or control and have authorised in writing, within the scope you
@@ -133,14 +162,14 @@ import { site, founder, prices, customBuild, formatPrice } from '../config';
     <li>We keep findings confidential and share them only with you.</li>
   </ul>
 
-  <h2>11. AI tools</h2>
+  <h2>12. AI tools</h2>
   <p>
     We use AI tools to help us work faster, and we review everything we deliver. We don’t put your code or
     confidential data into external AI tools without your written permission. We never put secrets, credentials or
     customer data into them.
   </p>
 
-  <h2>12. Confidentiality</h2>
+  <h2>13. Confidentiality</h2>
   <p>
     We each keep the other’s confidential information private and use it only for the engagement. That includes your
     code, data, credentials, business plans and our findings. This lasts during the engagement and for five years
@@ -150,7 +179,7 @@ import { site, founder, prices, customBuild, formatPrice } from '../config';
     return your data on request.
   </p>
 
-  <h2>13. Data protection</h2>
+  <h2>14. Data protection</h2>
   <p>
     When we handle personal data in your systems, we do so only on your instructions and for the agreed work. Where
     the work involves personal data, we sign a data-processing agreement with you. For UK and EU clients, it includes
@@ -158,7 +187,7 @@ import { site, founder, prices, customBuild, formatPrice } from '../config';
     personal data of our own.
   </p>
 
-  <h2>14. Our warranty</h2>
+  <h2>15. Our warranty</h2>
   <ul>
     <li>We do the work with reasonable skill and care, in line with good industry practice.</li>
     <li>
@@ -173,7 +202,7 @@ import { site, founder, prices, customBuild, formatPrice } from '../config';
     </li>
   </ul>
 
-  <h2>15. Liability</h2>
+  <h2>16. Liability</h2>
   <ul>
     <li>
       Our total liability for an engagement is limited to the fees you paid us for that engagement. For the
@@ -193,44 +222,44 @@ import { site, founder, prices, customBuild, formatPrice } from '../config';
     from materials you gave us without the right to use them.
   </p>
 
-  <h2>16. Incidents</h2>
+  <h2>17. Incidents</h2>
   <p>If something goes wrong in our work, we tell you the same day: what happened, and what we’re doing about it.</p>
 
-  <h2>17. Ending an engagement</h2>
+  <h2>18. Ending an engagement</h2>
   <p>
     Either of us can end an engagement by written notice if the other seriously breaks these terms and doesn’t fix it
     within 14 days of being told. Payment terms for work done, and the sections on ownership, confidentiality, data
     protection and liability, continue after an engagement ends.
   </p>
 
-  <h2>18. Handover</h2>
+  <h2>19. Handover</h2>
   <p>
     When work ends, we provide documentation, return or help you rotate credentials, remove our access, and give you a
     summary of open issues.
   </p>
 
-  <h2>19. Our team</h2>
+  <h2>20. Our team</h2>
   <p>
     Work may be carried out by members of the Suitup team, who are bound by the same confidentiality and security
     rules. We stay responsible for their work. Hariharan, Suitup’s founder, is your named engineering contact.
   </p>
 
-  <h2>20. Publicity</h2>
+  <h2>21. Publicity</h2>
   <p>We don’t name you as a client or describe your project publicly without your written permission.</p>
 
-  <h2>21. Events outside our control</h2>
+  <h2>22. Events outside our control</h2>
   <p>
     Neither of us is responsible for delays caused by events outside reasonable control, such as major outages, natural
     disasters or government action. We’ll tell each other promptly and work around the problem where we can.
   </p>
 
-  <h2>22. Changes to these terms</h2>
+  <h2>23. Changes to these terms</h2>
   <p>
     We may update these terms. Changes apply to new engagements and scopes from the date shown at the top of this page,
     not to work already agreed, unless you agree otherwise.
   </p>
 
-  <h2>23. General</h2>
+  <h2>24. General</h2>
   <ul>
     <li>We work as independent contractors. Nothing here creates a partnership or employment.</li>
     <li>Notices can be given by email to the addresses we use for the engagement.</li>
@@ -239,7 +268,7 @@ import { site, founder, prices, customBuild, formatPrice } from '../config';
     <li>Not enforcing a right straight away doesn’t mean giving it up.</li>
   </ul>
 
-  <h2>24. Governing law and disputes</h2>
+  <h2>25. Governing law and disputes</h2>
   <p>
     If a dispute comes up, we’ll first try to settle it by talking in good faith for at least 30 days. These terms are
     governed by the laws of India, and the courts at Hyderabad, Telangana, have exclusive jurisdiction.

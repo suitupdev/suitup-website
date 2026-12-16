@@ -111,6 +111,17 @@ export const prices: Record<OfferId, Price> = {
   partner: { gbp: 2400, usd: 3200, from: true, per: 'month' },
 };
 
+/** Standby: monthly plans that keep an app running (owner, 16 December 2026). Month to month, 30 days' notice. */
+export type StandbyTier = 'watch' | 'backup' | 'onCall';
+export const standbyPrices: Record<StandbyTier, Price> = {
+  watch: { gbp: 195, usd: 250, per: 'month' },
+  backup: { gbp: 695, usd: 895, per: 'month' },
+  onCall: { gbp: 1750, usd: 2300, per: 'month' },
+};
+
+/** Hours beyond a Standby plan's monthly fix hours. */
+export const standbyExtraHour: Price = { gbp: 75, usd: 95 };
+
 /** Larger custom builds within a Rescue Sprint. USD set by the owner (not in the brief). */
 export const customBuild: Price = { gbp: 2950, usd: 3900, from: true };
 
@@ -147,6 +158,6 @@ export function bookingUrl(offer?: OfferId): string {
  */
 export const legal = {
   draft: false,
-  lastUpdated: '15 December 2026',
+  lastUpdated: '16 December 2026',
   draftPaths: ['/terms/', '/privacy/'],
 } as const;

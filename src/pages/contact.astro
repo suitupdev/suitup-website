@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import BookingLink from '../components/BookingLink.astro';
 import { webPage } from '../data/schema';
-import { site, links, analytics, prices, customBuild, formatPrice, overlapHours } from '../config';
+import { site, links, analytics, prices, customBuild, standbyPrices, formatPrice, overlapHours } from '../config';
 
 /**
  * The general enquiry route. Every option offers a free 20-minute intro call on Cal.com or a plain email
@@ -35,6 +35,14 @@ const enquiries = [
     text: 'Models and automation inside your product, or a CRM built around how your team sells. Scoped and quoted in writing after a call.',
     href: mail('AI integration or CRM', 'What we want to build or connect:\n\nTools we use today:\n'),
     action: 'Email us about an integration',
+  },
+  {
+    id: 'standby',
+    title: 'Keeping your product running',
+    text: `Standby: we watch your product, keep it updated and fix it when it breaks, with set response times. Plans from ${formatPrice(standbyPrices.watch, { short: true })}, month to month.`,
+    more: { href: '/standby/', label: 'See the Standby plans' },
+    href: mail('Standby', 'The product and what it was built with:\n\nWho uses it today:\n\nWhat breaks or worries us:\n'),
+    action: 'Email us about Standby',
   },
   {
     id: 'ongoing',
@@ -71,6 +79,11 @@ const jsonLd = [webPage('/contact/', title, description, 'ContactPage')];
                 <a class="text-link" href={e.href}>
                   {e.action} <ArrowRight aria-hidden="true" />
                 </a>
+                {e.more && (
+                  <a class="text-link" href={e.more.href}>
+                    {e.more.label} <ArrowRight aria-hidden="true" />
+                  </a>
+                )}
               </p>
             </div>
           </div>
@@ -109,6 +122,11 @@ const jsonLd = [webPage('/contact/', title, description, 'ContactPage')];
                 <a class="text-link" href={e.href}>
                   {e.action} <ArrowRight aria-hidden="true" />
                 </a>
+                {e.more && (
+                  <a class="text-link" href={e.more.href}>
+                    {e.more.label} <ArrowRight aria-hidden="true" />
+                  </a>
+                )}
               </p>
             </div>
           </div>

@@ -1,0 +1,176 @@
+---
+import { ArrowRight, ArrowUpRight } from '@lucide/astro';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import BookingLink from '../components/BookingLink.astro';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { standbyPlans, standbyTerms, standbyFaq } from '../data/standby';
+import { standbyPrices, formatGbp } from '../config';
+import { faqPage, webPage } from '../data/schema';
+
+const title = 'Standby: Monthly Care for Your App | Suitup';
+const description = `Standby keeps your Lovable, Bolt or Cursor app running: monitoring, updates, set response times and fix hours each month. ${formatGbp(standbyPrices.watch).replace('/month', ' a month')} upwards.`;
+const jsonLd = [webPage('/standby/', title, description), faqPage(standbyFaq, '/standby/')];
+
+const steps = [
+  {
+    name: 'A review first',
+    text: 'Every plan starts with a paid review of your app, so we know it before we promise anything about it.',
+  },
+  {
+    name: 'Your System Map',
+    text: 'We write down how your product works inside, in plain English. You keep a copy.',
+  },
+  {
+    name: 'We watch it',
+    text: 'The same monitoring on every app tells us when something breaks, often before your customers notice.',
+  },
+  {
+    name: 'We fix it',
+    text: 'Fixes come out of your monthly hours, tested before release, and are reported in plain English.',
+  },
+];
+---
+
+<Base {title} {description} {jsonLd}>
+  <PageHeader
+    title="Standby"
+    lead="Ship fast. We’ll handle what breaks. A monthly plan that keeps your product running: we learn how it works, watch it, and fix it when it breaks."
+  >
+    <div class="actions">
+      <BookingLink offer="healthCheck" size="sm" location="standby-header">
+        Start with a Health Check <ArrowUpRight aria-hidden="true" />
+      </BookingLink>
+      <a href="/contact/#standby" class="text-link">Discuss Standby <ArrowRight aria-hidden="true" /></a>
+    </div>
+  </PageHeader>
+
+  <section class="section" aria-label="Why Standby">
+    <div class="container rows">
+      <div class="row">
+        <h2>Built overnight, broken overnight</h2>
+        <div class="row-body">
+          <p>
+            Products now ship in days with Lovable, Bolt, Cursor or a freelancer. What nobody ships with them is someone
+            who understands how they work inside. When something breaks, there is no one to call.
+          </p>
+          <p>Standby gives you that someone, for a fixed monthly fee, so you can spend your time on the business.</p>
+        </div>
+      </div>
+      <div class="row">
+        <h2>How it works</h2>
+        <div class="row-body">
+          <ul class="ticks">
+            {steps.map((s) => <li><strong>{s.name}.</strong> {s.text}</li>)}
+          </ul>
+        </div>
+      </div>
+      <div class="row">
+        <h2>The knowledge stays with you</h2>
+        <div class="row-body">
+          <p>
+            Most rescue work ends when the fix ships. Standby keeps going, and every client gets a plain-English map of
+            their own system. The knowledge lives with you and with us, not in one person’s head.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section plans-section" aria-labelledby="plans-title">
+    <div class="container">
+      <div class="running-head">
+        <h2 id="plans-title">Plans</h2>
+      </div>
+      <div class="plans">
+        {
+          standbyPlans.map((p) => (
+            <article class="plan card" id={p.id === 'onCall' ? 'on-call' : p.id} aria-labelledby={`${p.id}-title`}>
+              <h3 id={`${p.id}-title`}>{p.name}</h3>
+              <p class="for">{p.forWhom}</p>
+              <p class="price">{p.price}</p>
+              <ul class="ticks">
+                {p.includes.map((item) => <li>{item}</li>)}
+              </ul>
+              <p class="entry">{p.entry}</p>
+            </article>
+          ))
+        }
+      </div>
+      <div class="terms">
+        <h3>Terms for every plan</h3>
+        <ul class="ticks">
+          {standbyTerms.map((t) => <li>{t}</li>)}
+        </ul>
+        <p class="muted">
+          We promise response times, not that every problem can be fixed within your hours. Full terms are in our
+          <a href="/terms/#standby">terms of service</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={standbyFaq} title="Standby questions" id="standby-faq" />
+  <FinalCta />
+</Base>
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .actions :global(svg) {
+    width: 1em;
+    height: 1em;
+  }
+  .plans {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .plan {
+    padding: 1.75rem;
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+  }
+  .for {
+    color: var(--text-2);
+  }
+  .price {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.5rem, 1.35rem + 0.6vw, 1.875rem);
+    letter-spacing: -0.04em;
+    color: var(--price);
+    margin-block: 0.25rem 0.75rem;
+  }
+  .plan .ticks {
+    color: var(--text);
+  }
+  .entry {
+    margin-top: 0.75rem;
+    padding-top: 1rem;
+    border-top: var(--line);
+    font-size: var(--fs-small);
+    color: var(--text-2);
+  }
+  .terms {
+    display: grid;
+    gap: 1rem;
+    max-width: 42rem;
+    margin-top: 3rem;
+  }
+  .terms .muted {
+    font-size: var(--fs-small);
+  }
+  @media (min-width: 900px) {
+    .plans {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

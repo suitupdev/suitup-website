@@ -1,4 +1,4 @@
-import { prices, customBuild, formatPrice, type OfferId } from '../config';
+import { prices, customBuild, standbyPrices, formatPrice, type OfferId } from '../config';
 
 export interface Service {
   id: string;
@@ -46,6 +46,14 @@ export const services: Service[] = [
     price: `Production Readiness Audit, ${formatPrice(prices.audit)}.`,
     cta: { label: 'Discuss a security review', href: '/contact/#security' },
     more: { label: 'How we audit: the Suitup Audit Standard', href: '/audit-standard/' },
+  },
+  {
+    id: 'standby',
+    name: 'Standby',
+    tier: 2,
+    text: 'Ship fast. We’ll handle what breaks. A monthly plan that keeps your product running after launch: we map how it works inside, watch it, keep it updated and fix it when it breaks, with set response times and fix hours each month. You keep a plain-English map of your own system.',
+    price: `Watch ${formatPrice(standbyPrices.watch, { short: true })}, Backup ${formatPrice(standbyPrices.backup, { short: true })}, On-call ${formatPrice(standbyPrices.onCall, { short: true })}. Month to month.`,
+    cta: { label: 'See the Standby plans', href: '/standby/' },
   },
   {
     id: 'ai-integrations',

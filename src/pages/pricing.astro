@@ -7,11 +7,12 @@ import FinalCta from '../components/FinalCta.astro';
 import { offers } from '../data/offers';
 import { enquiryFor } from '../data/services';
 import { pricingFaq } from '../data/faq';
+import { standbyPlans, standbyTerms } from '../data/standby';
 import { prices, customBuild, formatPrice } from '../config';
 import { professionalService, faqPage, webPage } from '../data/schema';
 
 const title = 'Pricing: Engineering, Security and App Rescue | Suitup';
-const description = `Suitup pricing: App Health Check ${formatPrice(prices.healthCheck)}, Production Readiness Audit, App Rescue Sprint and a monthly engineering plan. Written scope first.`;
+const description = `Suitup pricing: App Health Check ${formatPrice(prices.healthCheck)}, Production Readiness Audit, App Rescue Sprint, Standby plans and a monthly engineering plan. Scope first.`;
 const jsonLd = [webPage('/pricing/', title, description), professionalService(), faqPage(pricingFaq, '/pricing/')];
 
 const rules = [
@@ -58,6 +59,36 @@ const rules = [
           </article>
         ))
       }
+    </div>
+  </section>
+
+  <section class="section" id="standby" aria-labelledby="standby-title">
+    <div class="container">
+      <div class="running-head">
+        <h2 id="standby-title">Standby plans</h2>
+        <a href="/standby/" class="text-link">How Standby works</a>
+      </div>
+      <p class="standby-lead">
+        Monthly plans that keep a product you already have running: monitoring, updates, set response times and fix
+        hours. Engineering Partner is for new work on your backlog; Standby keeps what you have working.
+      </p>
+      <div class="plans">
+        {
+          standbyPlans.map((p) => (
+            <article class="plan card" aria-labelledby={`plan-${p.id}`}>
+              <h3 id={`plan-${p.id}`}>{p.name}</h3>
+              <p class="for">{p.forWhom}</p>
+              <p class="price">{p.price}</p>
+              <ul class="ticks">
+                {p.includes.map((item) => <li>{item}</li>)}
+              </ul>
+              <p class="entry">{p.entry}</p>
+            </article>
+          ))
+        }
+      </div>
+      <p class="term standby-terms">{standbyTerms.join(' ')}</p>
+      <a href="/contact/#standby" class="btn btn-ghost btn-sm">Discuss Standby</a>
     </div>
   </section>
 
@@ -111,6 +142,46 @@ const rules = [
   }
   .term {
     font-size: var(--fs-small);
+  }
+  .standby-lead {
+    max-width: 44rem;
+    margin-top: 1.5rem;
+    color: var(--text-2);
+  }
+  .plans {
+    display: grid;
+    gap: 1.5rem;
+    margin-block: 2.5rem 1.5rem;
+  }
+  .plan {
+    padding: 1.75rem;
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+  }
+  .plan .price {
+    font-size: clamp(1.5rem, 1.35rem + 0.6vw, 1.875rem);
+    margin-bottom: 0.5rem;
+  }
+  .for,
+  .entry {
+    color: var(--text-2);
+  }
+  .entry {
+    margin-top: 0.75rem;
+    padding-top: 1rem;
+    border-top: var(--line);
+    font-size: var(--fs-small);
+  }
+  .standby-terms {
+    max-width: 44rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-2);
+  }
+  @media (min-width: 900px) {
+    .plans {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
   .rules {
     display: grid;

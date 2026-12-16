@@ -30,7 +30,10 @@ export const offers: Offer[] = [
       'Short written report',
       '20-minute walkthrough',
     ],
-    terms: ['Fee credited toward an Audit or Rescue Sprint booked within 30 days.'],
+    terms: [
+      'Fee credited toward an Audit or Rescue Sprint booked within 30 days.',
+      'Also the way into the Standby Watch plan.',
+    ],
   },
   {
     id: 'audit',
