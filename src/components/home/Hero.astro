@@ -2,7 +2,7 @@
 import { ArrowUpRight } from '@lucide/astro';
 import HeroArt from './HeroArt.astro';
 import BookingLink from '../BookingLink.astro';
-import { formatPrice, prices } from '../../config';
+import { formatPrice, formatGbp, prices, standbyPrices } from '../../config';
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -16,8 +16,8 @@ import { formatPrice, prices } from '../../config';
       <div class="pitch">
         <p class="ask">Started your product with Lovable, Bolt or Cursor and hit a wall as it grew?</p>
         <p class="sub">
-          You’re in the right place. We take over codebases, fix what breaks and engineer software that holds up for
-          real customers.
+          You’re in the right place. We fix what breaks, make it hold up for real customers, then stay on as your
+          engineering backup, so you can focus on growing the business.
         </p>
       </div>
       <div class="cta">
@@ -27,6 +27,7 @@ import { formatPrice, prices } from '../../config';
         </div>
         <p class="more">
           <span>Building something new? <a href="/contact/#project" class="text-link">Discuss your project</a></span>
+          <span>Already live? <a href="/standby/" class="text-link">We’ll keep it running</a>, from {formatGbp(standbyPrices.watch).replace('/month', ' a month')}</span>
           <a href="#work" class="text-link">Explore our work</a>
         </p>
       </div>

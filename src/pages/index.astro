@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/home/Hero.astro';
 import Problem from '../components/home/Problem.astro';
+import Standby from '../components/home/Standby.astro';
 import Services from '../components/home/Services.astro';
 import CaseStudy from '../components/home/CaseStudy.astro';
 import Process from '../components/home/Process.astro';
@@ -9,11 +10,11 @@ import Founder from '../components/Founder.astro';
 import Faq from '../components/Faq.astro';
 import FinalCta from '../components/FinalCta.astro';
 import { homeFaq } from '../data/faq';
-import { formatPrice, prices } from '../config';
+import { formatGbp, prices } from '../config';
 import { website, professionalService, person, faqPage, webPage } from '../data/schema';
 
-const title = 'Fix and secure Lovable, Bolt and Cursor apps | Suitup';
-const description = `We fix, secure and extend apps built with Lovable, Bolt, Cursor and Supabase, and build new products. Fixed-price App Health Check, ${formatPrice(prices.healthCheck)}.`;
+const title = 'Fix, secure and run Lovable, Bolt and Cursor apps | Suitup';
+const description = `We fix and secure apps built with Lovable, Bolt, Cursor and Supabase, then keep them running with Standby. Start with a fixed-price App Health Check, ${formatGbp(prices.healthCheck)}.`;
 const jsonLd = [website(), webPage('/', title, description), professionalService(), person(), faqPage(homeFaq, '/')];
 ---
 
@@ -25,6 +26,7 @@ const jsonLd = [website(), webPage('/', title, description), professionalService
 >
   <Hero />
   <Problem />
+  <Standby />
   <CaseStudy />
   <Services />
   <Process />

@@ -51,7 +51,7 @@ export const services: Service[] = [
     id: 'standby',
     name: 'Standby',
     tier: 2,
-    text: 'Ship fast. We’ll handle what breaks. A monthly plan that keeps your product running after launch: we map how it works inside, watch it, keep it updated and fix it when it breaks, with set response times and fix hours each month. You keep a plain-English map of your own system.',
+    text: 'A monthly plan that keeps your product running after launch: monitoring, updates, set response times and fix hours each month, and a plain-English map of your system that you keep.',
     price: `Watch ${formatPrice(standbyPrices.watch, { short: true })}, Backup ${formatPrice(standbyPrices.backup, { short: true })}, On-call ${formatPrice(standbyPrices.onCall, { short: true })}. Month to month.`,
     cta: { label: 'See the Standby plans', href: '/standby/' },
   },

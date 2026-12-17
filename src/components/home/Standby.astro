@@ -1,0 +1,150 @@
+---
+/**
+ * Standby on the homepage: the answer to the Problem section above it. Problems appear after launch;
+ * Standby is how we stay to handle them. Prices come from src/data/standby.ts, which matches /pricing.
+ * We promise response times, never that nothing breaks, so the copy says "handle", not "prevent".
+ */
+import { ArrowRight } from '@lucide/astro';
+import { standbyPlans } from '../../data/standby';
+import { standbyPrices } from '../../config';
+
+const fmt = (n: number) => n.toLocaleString('en-GB');
+
+const promises = [
+  { name: 'We learn it.', text: 'A plain-English map of how your product works inside, yours to keep.' },
+  { name: 'We watch it.', text: 'Alerts reach us when something breaks, often before your customers notice.' },
+  { name: 'We fix it.', text: 'Set response times and fix hours every month, every fix tested before release.' },
+];
+---
+
+<section class="section standby" id="ship-fast" aria-labelledby="standby-title">
+  <div class="container grid-12 layout">
+    <h2 id="standby-title" class="statement title">Ship fast. We’ll handle what breaks.</h2>
+
+    <div class="body">
+      <p class="lead">
+        You built it fast, and nobody on your side has to know how it works inside. That part is our job. We become
+        your engineering backup, so you can spend your time growing the business.
+      </p>
+
+      <ul class="promises" role="list">
+        {
+          promises.map((p) => (
+            <li>
+              <strong>{p.name}</strong> {p.text}
+            </li>
+          ))
+        }
+      </ul>
+
+      <ul class="plans" role="list" aria-label="Standby plans">
+        {
+          standbyPlans.map((p) => (
+            <li>
+              <span class="name">{p.name}</span>
+              <span class="price">£{fmt(standbyPrices[p.id].gbp)}<span class="per">/month</span></span>
+              <span class="usd">${fmt(standbyPrices[p.id].usd)}/month</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <a href="/standby/" class="text-link more">See the Standby plans <ArrowRight aria-hidden="true" /></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .standby {
+    border-top: var(--line);
+  }
+  .layout {
+    row-gap: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  }
+  .title {
+    grid-column: 1 / -1;
+    max-width: 11em;
+  }
+  .body {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 2rem;
+    justify-items: start;
+    max-width: 40rem;
+  }
+  .lead {
+    font-size: var(--fs-lead);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .promises {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    color: var(--text-2);
+  }
+  .promises li {
+    padding-top: 1rem;
+    border-top: var(--line);
+  }
+  .promises strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+  .plans {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    display: grid;
+    gap: 1rem;
+  }
+  .plans li {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .name {
+    font-size: var(--fs-small);
+    color: var(--text-2);
+  }
+  .price {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+    letter-spacing: -0.03em;
+    color: var(--price);
+  }
+  .price {
+    white-space: nowrap;
+  }
+  .per {
+    font-size: 0.6em;
+    letter-spacing: 0;
+    color: var(--text-2);
+    margin-left: 0.15em;
+  }
+  .usd {
+    font-size: var(--fs-small);
+    color: var(--text-2);
+  }
+  .more :global(svg) {
+    width: 1em;
+    height: 1em;
+  }
+  @media (min-width: 640px) {
+    .plans {
+      grid-template-columns: repeat(3, auto);
+      justify-content: start;
+      column-gap: 2.5rem;
+    }
+  }
+  @media (min-width: 900px) {
+    .title {
+      grid-column: 1 / span 5;
+    }
+    .body {
+      grid-column: 7 / -1;
+    }
+  }
+</style>
