@@ -2,7 +2,7 @@
 import { ArrowUpRight } from '@lucide/astro';
 import HeroArt from './HeroArt.astro';
 import BookingLink from '../BookingLink.astro';
-import { formatPrice, formatGbp, prices, standbyPrices } from '../../config';
+import { formatPrice, prices } from '../../config';
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -15,10 +15,6 @@ import { formatPrice, formatGbp, prices, standbyPrices } from '../../config';
     <div class="copy">
       <div class="pitch">
         <p class="ask">Built your product with Lovable, Bolt or Cursor? Hand the cognitive debt of your codebase to us. We’ll take care of it while you focus on growing your business.</p>
-        <p class="sub">
-          Nobody on your side needs to know how it works inside. We learn it, fix what breaks, make it hold up for real
-          customers, and stay on as your engineering backup.
-        </p>
       </div>
       <div class="cta">
         <div class="actions">
@@ -27,8 +23,6 @@ import { formatPrice, formatGbp, prices, standbyPrices } from '../../config';
         </div>
         <p class="more">
           <span>Building something new? <a href="/contact/#project" class="text-link">Discuss your project</a></span>
-          <span>Already live? <a href="/standby/" class="text-link">We’ll keep it running</a>, from {formatGbp(standbyPrices.watch).replace('/month', ' a month')}</span>
-          <a href="#work" class="text-link">Explore our work</a>
         </p>
       </div>
     </div>
@@ -92,11 +86,6 @@ import { formatPrice, formatGbp, prices, standbyPrices } from '../../config';
     line-height: 1.38;
     letter-spacing: -0.015em;
     color: var(--text);
-  }
-  .sub {
-    font-size: var(--fs-body);
-    line-height: 1.6;
-    color: var(--text-2);
   }
   .cta {
     display: grid;
