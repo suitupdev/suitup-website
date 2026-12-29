@@ -3,7 +3,7 @@ import { prices, customBuild, standbyPrices, formatPrice, type OfferId } from '.
 export interface Service {
   id: string;
   name: string;
-  /** 1: lead services, given the most room. 2: a full entry. 3: a compact row. */
+  /** 1: lead services, given the most room. 2: a full entry. 3: named in the homepage's one-line "We also do". */
   tier: 1 | 2 | 3;
   /** What it is and what you get, in plain prose. Technologies named only where relevant. */
   text: string;
@@ -14,6 +14,8 @@ export interface Service {
    * everything else opens the matching enquiry on /contact/, which offers a free intro call or an email.
    */
   cta: { label: string; offer: 'healthCheck' } | { label: string; href: string };
+  /** Tier 3 only: how the service reads inside the homepage's "We also do" line. */
+  also?: string;
   /** An optional second, quieter link under the button. */
   more?: { label: string; href: string };
 }
@@ -23,20 +25,20 @@ const from = (s: string) => s.replace('From', 'from');
 /** Prices and terms come from src/config.ts and match /pricing exactly. */
 export const services: Service[] = [
   {
-    id: 'product-engineering',
-    name: 'Product Engineering',
-    tier: 1,
-    text: 'New products and new features, designed and built by the people you talk to. We scope the work in writing first, then build in your own repositories, usually with React and Next.js, Supabase and Stripe. Every change is reviewed, tested and checked on a staging copy before release, and you get handover notes and documentation at the end.',
-    price: `Custom builds ${from(formatPrice(customBuild))}, quoted in writing before work starts.`,
-    cta: { label: 'Discuss a project', href: '/contact/#project' },
-  },
-  {
     id: 'rescue',
     name: 'AI Application Rescue',
     tier: 1,
     text: 'For products built with Lovable, Bolt or Cursor that now have to hold up for real customers. We start with an App Health Check: one app, its biggest risks ranked in plain English, a short written report and a 20-minute walkthrough. If fixes are worth making, a Rescue Sprint makes them as tested pull requests, checked on staging, with handover notes and a 30-day regression warranty. No rebuild.',
     price: `App Health Check ${formatPrice(prices.healthCheck)}, credited toward an Audit or Rescue Sprint booked within 30 days. App Rescue Sprint ${from(formatPrice(prices.rescue))}.`,
     cta: { label: 'Start with a Health Check', offer: 'healthCheck' },
+  },
+  {
+    id: 'standby',
+    name: 'Standby',
+    tier: 1,
+    text: 'A monthly plan that keeps your product running after launch: monitoring, updates, set response times and fix hours each month, and a plain-English map of your system that you keep.',
+    price: `Watch ${formatPrice(standbyPrices.watch, { short: true })}, Backup ${formatPrice(standbyPrices.backup, { short: true })}, On-call ${formatPrice(standbyPrices.onCall, { short: true })}. Month to month.`,
+    cta: { label: 'See the Standby plans', href: '/standby/' },
   },
   {
     id: 'security',
@@ -48,15 +50,17 @@ export const services: Service[] = [
     more: { label: 'How we audit: the Suitup Audit Standard', href: '/audit-standard/' },
   },
   {
-    id: 'standby',
-    name: 'Standby',
-    tier: 2,
-    text: 'A monthly plan that keeps your product running after launch: monitoring, updates, set response times and fix hours each month, and a plain-English map of your system that you keep.',
-    price: `Watch ${formatPrice(standbyPrices.watch, { short: true })}, Backup ${formatPrice(standbyPrices.backup, { short: true })}, On-call ${formatPrice(standbyPrices.onCall, { short: true })}. Month to month.`,
-    cta: { label: 'See the Standby plans', href: '/standby/' },
+    id: 'product-engineering',
+    also: `new products and features (custom builds ${from(formatPrice(customBuild))})`,
+    name: 'Product Engineering',
+    tier: 3,
+    text: 'New products and new features, designed and built by the people you talk to. We scope the work in writing first, then build in your own repositories, usually with React and Next.js, Supabase and Stripe. Every change is reviewed, tested and checked on a staging copy before release, and you get handover notes and documentation at the end.',
+    price: `Custom builds ${from(formatPrice(customBuild))}, quoted in writing before work starts.`,
+    cta: { label: 'Discuss a project', href: '/contact/#project' },
   },
   {
     id: 'ai-integrations',
+    also: 'AI integrations',
     name: 'AI Integrations',
     tier: 3,
     text: 'Models connected to your product to automate a workflow or power a feature, often with LangChain or LangGraph, and outputs checked against a JSON Schema so they are easy to verify. Delivered in your codebase with tests and documentation.',
@@ -65,6 +69,7 @@ export const services: Service[] = [
   },
   {
     id: 'crm',
+    also: 'custom CRMs',
     name: 'Custom CRM Development',
     tier: 3,
     text: 'A CRM built around how your team sells, or the one you already use, connected to your other tools and extended. You own it.',
@@ -73,6 +78,7 @@ export const services: Service[] = [
   },
   {
     id: 'ongoing',
+    also: `ongoing engineering on your backlog (${from(formatPrice(prices.partner, { short: true }))})`,
     name: 'Ongoing Engineering',
     tier: 3,
     text: '40 engineering hours a month on your backlog, one workstream at a time, with a named engineering contact and a daily progress update.',
