@@ -57,9 +57,9 @@ function kit(prefix: string, t: number) {
   /** Wraps part of a drawing in a named step, so the motion layer can bring it in at its moment. */
   const step = (name: string, body: string) => `<g class="pd-step pd-${name}">${body}</g>`;
   /** The two captions the motion layer swaps: what goes wrong, then what changes once we fix it. Hidden when still. */
-  const captions = (x: number, y: number, wrong: string, fixed: string) =>
-    step('cap-wrong', text(x, y, [wrong], { color: INK, weight: 500 })) +
-    step('cap-fixed', text(x, y, [fixed], { color: EM, weight: 500 }));
+  const captions = (x: number, y: number, wrong: string, fixed: string, anchor = 'start') =>
+    step('cap-wrong', text(x, y, [wrong], { anchor, color: INK, weight: 500 })) +
+    step('cap-fixed', text(x, y, [fixed], { anchor, color: EM, weight: 500 }));
   return { node, line, cross, text, check, charge, step, captions };
 }
 
@@ -81,45 +81,48 @@ function wide(k: ReturnType<typeof kit>): string {
       );
     case 'access':
       return (
-        node(40, 40, 150, 50, 'Account A', 'the owner') +
-        node(370, 40, 150, 50, 'Account B', 'a stranger') +
-        node(190, 220, 180, 56, 'Storage', 'invoice-0142.pdf') +
-        line(115, 90, 240, 216) +
-        line(445, 90, 322, 216, { dash: true }) +
-        check(392, 150, 'Access rule', 'right') +
-        cross(372, 175)
+        step('a1', node(190, 220, 180, 56, 'Storage', 'invoice-0142.pdf')) +
+        step('a2', node(40, 40, 150, 50, 'Account A', 'the owner') + line(115, 90, 240, 216)) +
+        step('a3', node(370, 40, 150, 50, 'Account B', 'a stranger')) +
+        step('a4 pd-undone', line(445, 90, 322, 216, { dash: true })) +
+        step('fix', check(392, 150, 'Access rule', 'right')) +
+        step('stop', cross(372, 175, EM)) +
+        captions(280, 306, 'What goes wrong: a stranger can open it', 'After we fix it: only the owner can', 'middle')
       );
     case 'email':
       return (
-        node(20, 135, 120, 50, 'Customer', 'forgot password') +
-        line(140, 160, 186, 160) +
-        node(190, 135, 120, 50, 'Your app', 'sends reset') +
-        line(310, 160, 356, 160) +
-        node(360, 135, 120, 50, 'Email service', 'unverified domain') +
-        line(480, 160, 520, 160, { dash: true, head: false }) +
-        cross(536, 160) +
-        check(420, 214, 'Domain and delivery checked')
+        captions(20, 40, 'What goes wrong: the email never arrives', 'After we fix it: it reaches the inbox') +
+        step('a1', node(20, 135, 120, 50, 'Customer', 'forgot password')) +
+        step('a2', line(140, 160, 186, 160) + node(190, 135, 120, 50, 'Your app', 'sends reset')) +
+        step('a3', line(310, 160, 356, 160) + node(360, 135, 120, 50, 'Email service', 'unverified domain')) +
+        step('a4 pd-gone', line(480, 160, 520, 160, { dash: true, head: false }) + cross(536, 160)) +
+        step('fix', check(420, 214, 'Domain and delivery checked')) +
+        step('good', line(480, 160, 540, 160, { color: EM }) + text(512, 140, ['Delivered'], { anchor: 'middle', color: EM, weight: 500 }))
       );
     case 'integration':
       return (
-        node(30, 135, 140, 50, 'Your app', 'saves an order') +
-        line(170, 150, 256, 150, { dash: true, head: false }) +
-        cross(272, 150) +
-        line(288, 150, 382, 150, { dash: true }) +
-        line(384, 172, 172, 172, { color: EM }) +
-        node(386, 135, 150, 50, 'Connected tool', 'CRM or calendar') +
-        text(279, 128, ['API changed, no alert'], { anchor: 'middle' }) +
-        text(279, 200, ['Retry, then alert you'], { anchor: 'middle', color: EM, weight: 500 })
+        captions(20, 40, 'What goes wrong: it fails silently', 'After we fix it: retried, and you hear about it') +
+        step('a1', node(30, 135, 140, 50, 'Your app', 'saves an order')) +
+        step('a2', node(386, 135, 150, 50, 'Connected tool', 'CRM or calendar')) +
+        step(
+          'a3',
+          line(170, 150, 256, 150, { dash: true, head: false }) +
+            cross(272, 150) +
+            line(288, 150, 382, 150, { dash: true }) +
+            text(279, 128, ['API changed, no alert'], { anchor: 'middle' }),
+        ) +
+        step('fix', line(384, 172, 172, 172, { color: EM }) + text(279, 200, ['Retry, then alert you'], { anchor: 'middle', color: EM, weight: 500 }))
       );
     case 'performance': {
       const ys = [40, 80, 120, 160, 200, 240, 280];
       return (
-        ys.map((y) => line(30, y, 250, 160 + (y - 160) * 0.12, { head: false })).join('') +
-        text(30, 26, ['Launch day traffic']) +
-        node(254, 132, 130, 56, 'Database', 'slow query') +
-        line(384, 160, 446, 160) +
-        node(450, 132, 90, 56, 'Page', '8.2s') +
-        check(318, 222, 'Indexed and measured')
+        step('a1', ys.map((y) => line(30, y, 250, 160 + (y - 160) * 0.12, { head: false })).join('') + text(30, 26, ['Launch day traffic'])) +
+        step('a2', node(254, 132, 130, 56, 'Database', 'slow query')) +
+        step('a3', line(384, 160, 446, 160)) +
+        step('a4 pd-gone', node(450, 132, 90, 56, 'Page', '8.2s')) +
+        step('fix', check(318, 222, 'Indexed and measured')) +
+        step('good', node(450, 132, 90, 56, 'Page', 'loads fast')) +
+        captions(280, 306, 'What goes wrong: pages slow to a crawl', 'After we fix it: pages load fast', 'middle')
       );
     }
   }
@@ -140,54 +143,57 @@ function tall(k: ReturnType<typeof kit>): [string, number] {
           step('a6 pd-undone', line(190, 162, 228, 200) + node(160, 204, 146, 54, 'Payments', 'request 2, retried')) +
           step('a7 pd-undone', charge(168, 274)) +
           step('stop', cross(209, 181, EM)) +
-          captions(155, 340, 'What goes wrong: two charges', 'After we fix it: one charge').replaceAll('text-anchor="start"', 'text-anchor="middle"'),
+          captions(155, 340, 'What goes wrong: two charges', 'After we fix it: one charge', 'middle'),
         352,
       ];
     case 'access':
       return [
-        node(4, 4, 136, 54, 'Account A', 'the owner') +
-          node(170, 4, 136, 54, 'Account B', 'a stranger') +
-          node(60, 236, 190, 58, 'Storage', 'invoice-0142.pdf') +
-          line(72, 58, 120, 232) +
-          line(238, 58, 192, 232, { dash: true }) +
-          check(222, 116, ['Access', 'rule'], 'right') +
-          cross(205, 178),
-        298,
+        step('a1', node(60, 236, 190, 58, 'Storage', 'invoice-0142.pdf')) +
+          step('a2', node(4, 4, 136, 54, 'Account A', 'the owner') + line(72, 58, 120, 232)) +
+          step('a3', node(170, 4, 136, 54, 'Account B', 'a stranger')) +
+          step('a4 pd-undone', line(238, 58, 192, 232, { dash: true })) +
+          step('fix', check(222, 116, ['Access', 'rule'], 'right')) +
+          step('stop', cross(205, 178, EM)) +
+          captions(155, 324, 'What goes wrong: a stranger can open it', 'After we fix it: only the owner can', 'middle'),
+        336,
       ];
     case 'email':
       return [
-        node(40, 4, 200, 54, 'Customer', 'forgot password') +
-          line(140, 58, 140, 92) +
-          node(40, 96, 200, 54, 'Your app', 'sends reset') +
-          line(140, 150, 140, 184) +
-          check(140, 167, ['Domain and', 'delivery checked'], 'right') +
-          node(40, 188, 200, 54, 'Email service', 'unverified domain') +
-          line(140, 242, 140, 270, { dash: true, head: false }) +
-          cross(140, 284),
-        296,
+        step('a1', node(40, 4, 200, 54, 'Customer', 'forgot password')) +
+          step('a2', line(140, 58, 140, 92) + node(40, 96, 200, 54, 'Your app', 'sends reset')) +
+          step('fix', check(140, 167, ['Domain and', 'delivery checked'], 'right')) +
+          step('a3', line(140, 150, 140, 184) + node(40, 188, 200, 54, 'Email service', 'unverified domain')) +
+          step('a4 pd-gone', line(140, 242, 140, 270, { dash: true, head: false }) + cross(140, 284)) +
+          step('good', line(140, 242, 140, 290, { color: EM }) + text(152, 280, ['Delivered'], { color: EM, weight: 500 })) +
+          captions(155, 322, 'What goes wrong: the email never arrives', 'After we fix it: it reaches the inbox', 'middle'),
+        334,
       ];
     case 'integration':
       return [
-        node(40, 4, 230, 54, 'Your app', 'saves an order') +
-          line(120, 58, 120, 110, { dash: true, head: false }) +
-          cross(120, 124) +
-          line(120, 138, 120, 196, { dash: true }) +
-          line(196, 198, 196, 62, { color: EM }) +
-          node(40, 200, 230, 54, 'Connected tool', 'CRM or calendar') +
-          text(108, 120, ['API changed,', 'no alert'], { anchor: 'end' }) +
-          text(208, 120, ['Retry, then', 'alert you'], { color: EM, weight: 500 }),
-        258,
+        step('a1', node(40, 4, 230, 54, 'Your app', 'saves an order')) +
+          step('a2', node(40, 200, 230, 54, 'Connected tool', 'CRM or calendar')) +
+          step(
+            'a3',
+            line(120, 58, 120, 110, { dash: true, head: false }) +
+              cross(120, 124) +
+              line(120, 138, 120, 196, { dash: true }) +
+              text(108, 120, ['API changed,', 'no alert'], { anchor: 'end' }),
+          ) +
+          step('fix', line(196, 198, 196, 62, { color: EM }) + text(208, 120, ['Retry, then', 'alert you'], { color: EM, weight: 500 })) +
+          captions(155, 282, 'What goes wrong: it fails silently', 'After we fix it: retried, and you hear about it', 'middle'),
+        294,
       ];
     case 'performance': {
       const xs = [20, 65, 110, 155, 200, 245, 290];
       return [
-        text(20, 16, ['Launch day traffic']) +
-          xs.map((x) => line(x, 30, 155 + (x - 155) * 0.12, 112, { head: false })).join('') +
-          node(85, 116, 140, 56, 'Database', 'slow query') +
-          line(155, 172, 155, 214) +
-          check(155, 193, ['Indexed and', 'measured'], 'right') +
-          node(110, 218, 90, 56, 'Page', '8.2s'),
-        278,
+        step('a1', text(20, 16, ['Launch day traffic']) + xs.map((x) => line(x, 30, 155 + (x - 155) * 0.12, 112, { head: false })).join('')) +
+          step('a2', node(85, 116, 140, 56, 'Database', 'slow query')) +
+          step('a3', line(155, 172, 155, 214)) +
+          step('fix', check(155, 193, ['Indexed and', 'measured'], 'right')) +
+          step('a4 pd-gone', node(110, 218, 90, 56, 'Page', '8.2s')) +
+          step('good', node(110, 218, 90, 56, 'Page', 'loads fast')) +
+          captions(155, 302, 'What goes wrong: pages slow to a crawl', 'After we fix it: pages load fast', 'middle'),
+        314,
       ];
     }
   }
@@ -224,7 +230,8 @@ const markers = (prefix: string) =>
    */
   .figure-wrap .pd-cap-wrong,
   .figure-wrap .pd-cap-fixed,
-  .figure-wrap .pd-stop {
+  .figure-wrap .pd-stop,
+  .figure-wrap .pd-good {
     opacity: 0;
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -248,8 +255,15 @@ const markers = (prefix: string) =>
         pd-in 0.45s var(--ease-out, ease-out) both,
         pd-dim 0.6s var(--ease-out, ease-out) 4.5s forwards;
     }
-    .figure-wrap.play .pd-a6 { animation-delay: 1.9s, 4.5s; }
-    .figure-wrap.play .pd-a7 { animation-delay: 2.25s, 4.5s; }
+    .figure-wrap.play .pd-gone {
+      animation:
+        pd-in 0.45s var(--ease-out, ease-out) both,
+        pd-out 0.5s var(--ease-out, ease-out) 4.5s forwards;
+    }
+    .figure-wrap.play .pd-a4:is(.pd-undone, .pd-gone) { animation-delay: 1.15s, 4.5s; }
+    .figure-wrap.play .pd-a6:is(.pd-undone, .pd-gone) { animation-delay: 1.9s, 4.5s; }
+    .figure-wrap.play .pd-a7:is(.pd-undone, .pd-gone) { animation-delay: 2.25s, 4.5s; }
+    .figure-wrap.play .pd-good { animation-delay: 4.9s; }
     .figure-wrap.play .pd-cap-fixed { animation-delay: 4.6s; }
   }
   @keyframes pd-in {
@@ -260,6 +274,11 @@ const markers = (prefix: string) =>
     to {
       opacity: 1;
       transform: none;
+    }
+  }
+  @keyframes pd-out {
+    to {
+      opacity: 0;
     }
   }
   @keyframes pd-dim {
