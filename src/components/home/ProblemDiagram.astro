@@ -28,8 +28,8 @@ function kit(prefix: string, t: number) {
     `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${opts.color ?? INK}" stroke-width="1.25"${
       opts.dash ? ' stroke-dasharray="4 4"' : ''
     }${opts.head === false ? '' : ` marker-end="url(#${prefix}-${opts.color === EM ? 'em' : 'ink'})"`}/>`;
-  const cross = (x: number, y: number) =>
-    `<g stroke="${INK}" stroke-width="1.5"><line x1="${x - 6}" y1="${y - 6}" x2="${x + 6}" y2="${y + 6}"/><line x1="${x - 6}" y1="${y + 6}" x2="${x + 6}" y2="${y - 6}"/></g>`;
+  const cross = (x: number, y: number, color = INK) =>
+    `<g stroke="${color}" stroke-width="1.5"><line x1="${x - 6}" y1="${y - 6}" x2="${x + 6}" y2="${y + 6}"/><line x1="${x - 6}" y1="${y + 6}" x2="${x + 6}" y2="${y - 6}"/></g>`;
   /** Text in one or more lines. */
   const text = (x: number, y: number, lines: string[], opts: { anchor?: string; color?: string; weight?: number } = {}) =>
     lines
@@ -54,24 +54,30 @@ function kit(prefix: string, t: number) {
   };
   const charge = (x: number, y: number) =>
     `<g><rect x="${x}" y="${y}" width="${104 * t}" height="34" rx="2" fill="#f1f2ed" stroke="${INK}" stroke-opacity="0.35"/><text x="${x + 12}" y="${y + 22}" font-size="${fs.charge}" fill="${INK}">Charge £49.00</text></g>`;
-  return { node, line, cross, text, check, charge };
+  /** Wraps part of a drawing in a named step, so the motion layer can bring it in at its moment. */
+  const step = (name: string, body: string) => `<g class="pd-step pd-${name}">${body}</g>`;
+  /** The two captions the motion layer swaps: what goes wrong, then what changes once we fix it. Hidden when still. */
+  const captions = (x: number, y: number, wrong: string, fixed: string) =>
+    step('cap-wrong', text(x, y, [wrong], { color: INK, weight: 500 })) +
+    step('cap-fixed', text(x, y, [fixed], { color: EM, weight: 500 }));
+  return { node, line, cross, text, check, charge, step, captions };
 }
 
 function wide(k: ReturnType<typeof kit>): string {
-  const { node, line, cross, text, check, charge } = k;
+  const { node, line, cross, text, check, charge, step, captions } = k;
   switch (kind) {
     case 'payments':
       return (
-        node(20, 138, 112, 50, 'Customer', 'pays once') +
-        line(132, 163, 196, 163) +
-        node(200, 138, 112, 50, 'Checkout', 'refreshes') +
-        line(312, 155, 372, 105) +
-        line(312, 171, 372, 221) +
-        node(376, 80, 150, 50, 'Payments', 'request 1') +
-        node(376, 196, 150, 50, 'Payments', 'request 2, retried') +
-        charge(400, 26) +
-        charge(400, 262) +
-        check(256, 222, 'One order, one charge')
+        captions(20, 40, 'What goes wrong: two charges', 'After we fix it: one charge') +
+        step('a1', node(20, 138, 112, 50, 'Customer', 'pays once')) +
+        step('a2', line(132, 163, 196, 163)) +
+        step('a3', node(200, 138, 112, 50, 'Checkout', 'refreshes')) +
+        step('a4', line(312, 155, 372, 105) + node(376, 80, 150, 50, 'Payments', 'request 1')) +
+        step('a5', charge(400, 26)) +
+        step('a6 pd-undone', line(312, 171, 372, 221) + node(376, 196, 150, 50, 'Payments', 'request 2, retried')) +
+        step('a7 pd-undone', charge(400, 262)) +
+        step('fix', check(256, 222, 'One order, one charge')) +
+        step('stop', cross(342, 196, EM))
       );
     case 'access':
       return (
@@ -121,21 +127,21 @@ function wide(k: ReturnType<typeof kit>): string {
 
 /** Phone layouts: 310 wide, read top to bottom. Returns the drawing and its height. */
 function tall(k: ReturnType<typeof kit>): [string, number] {
-  const { node, line, cross, text, check, charge } = k;
+  const { node, line, cross, text, check, charge, step, captions } = k;
   switch (kind) {
     case 'payments':
       return [
-        node(55, 4, 200, 54, 'Customer', 'pays once') +
-          line(155, 58, 155, 104) +
-          check(155, 80, ['One order,', 'one charge'], 'right') +
-          node(55, 108, 200, 54, 'Checkout', 'refreshes') +
-          line(120, 162, 82, 200) +
-          line(190, 162, 228, 200) +
-          node(4, 204, 146, 54, 'Payments', 'request 1') +
-          node(160, 204, 146, 54, 'Payments', 'request 2, retried') +
-          charge(12, 274) +
-          charge(168, 274),
-        312,
+        step('a1', node(55, 4, 200, 54, 'Customer', 'pays once')) +
+          step('a2', line(155, 58, 155, 104)) +
+          step('fix', check(155, 80, ['One order,', 'one charge'], 'right')) +
+          step('a3', node(55, 108, 200, 54, 'Checkout', 'refreshes')) +
+          step('a4', line(120, 162, 82, 200) + node(4, 204, 146, 54, 'Payments', 'request 1')) +
+          step('a5', charge(12, 274)) +
+          step('a6 pd-undone', line(190, 162, 228, 200) + node(160, 204, 146, 54, 'Payments', 'request 2, retried')) +
+          step('a7 pd-undone', charge(168, 274)) +
+          step('stop', cross(209, 181, EM)) +
+          captions(155, 340, 'What goes wrong: two charges', 'After we fix it: one charge').replaceAll('text-anchor="start"', 'text-anchor="middle"'),
+        352,
       ];
     case 'access':
       return [
@@ -209,6 +215,64 @@ const markers = (prefix: string) =>
   <defs set:html={markers(tId)} />
   <g font-family="inherit" set:html={tallBody} />
 </svg>
+
+<style is:global>
+  /*
+   * Motion: a short "what goes wrong, then fixed" sequence. Problem.astro adds .play to the frame when the panel
+   * scrolls into view or its tab is chosen. Without .play (no JavaScript, reduced motion) the still drawing shows
+   * everything at once, as before, with the captions and the stop mark hidden.
+   */
+  .figure-wrap .pd-cap-wrong,
+  .figure-wrap .pd-cap-fixed,
+  .figure-wrap .pd-stop {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .figure-wrap.play .pd-step {
+      animation: pd-in 0.45s var(--ease-out, ease-out) both;
+    }
+    .figure-wrap.play .pd-a1 { animation-delay: 0.1s; }
+    .figure-wrap.play .pd-a2 { animation-delay: 0.45s; }
+    .figure-wrap.play .pd-a3 { animation-delay: 0.75s; }
+    .figure-wrap.play .pd-a4 { animation-delay: 1.15s; }
+    .figure-wrap.play .pd-a5 { animation-delay: 1.5s; }
+    .figure-wrap.play .pd-a6 { animation-delay: 1.9s; }
+    .figure-wrap.play .pd-a7 { animation-delay: 2.25s; }
+    .figure-wrap.play .pd-cap-wrong {
+      animation: pd-flash 3.9s linear both;
+    }
+    .figure-wrap.play .pd-fix { animation-delay: 4s; }
+    .figure-wrap.play .pd-stop { animation-delay: 4.4s; }
+    .figure-wrap.play .pd-undone {
+      animation:
+        pd-in 0.45s var(--ease-out, ease-out) both,
+        pd-dim 0.6s var(--ease-out, ease-out) 4.5s forwards;
+    }
+    .figure-wrap.play .pd-a6 { animation-delay: 1.9s, 4.5s; }
+    .figure-wrap.play .pd-a7 { animation-delay: 2.25s, 4.5s; }
+    .figure-wrap.play .pd-cap-fixed { animation-delay: 4.6s; }
+  }
+  @keyframes pd-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes pd-dim {
+    to {
+      opacity: 0.22;
+    }
+  }
+  @keyframes pd-flash {
+    0%, 4% { opacity: 0; }
+    10%, 88% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+</style>
 
 <style>
   .diagram {
