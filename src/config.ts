@@ -95,7 +95,7 @@ export const team: TeamMember[] = [
  * Call hours (owner, 29 December 2026). Cal.com's schedule is set in Europe/London, so the UK times hold all year.
  * UK and US Eastern are 5 hours apart except for a few weeks around the March and October/November clock changes.
  */
-export const callHours = '8 am to 6 pm UK time, Monday to Friday (up to 1 pm US Eastern)';
+export const callHours = '8 am to 9 pm UK time, Monday to Friday (up to 4 pm US Eastern)';
 /** Email reply promise shown beside the call hours. */
 export const replyTime = 'We reply to email within one business day.';
 
