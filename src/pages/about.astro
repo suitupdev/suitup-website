@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import FinalCta from '../components/FinalCta.astro';
 import { webPage, person } from '../data/schema';
-import { overlapHours, founder, team } from '../config';
+import { callHours, founder, team } from '../config';
 
 /** Founder first, then the Creative & Technical Director beside him, then the team. Roles and descriptions are the owner's own words. */
 const people = [
@@ -94,8 +94,7 @@ const jsonLd = [webPage('/about/', title, description, 'AboutPage'), person()];
             copy of your app.
           </p>
           <p>
-            Nothing reaches production until you approve it. There is a daily window for questions,
-            {overlapHours}, and the <a href="/security/">security page</a> sets out how we handle access and data.
+            Nothing reaches production until you approve it. Calls run {callHours}, and the <a href="/security/">security page</a> sets out how we handle access and data.
           </p>
         </div>
       </div>

@@ -4,7 +4,7 @@
  * The two valves are the points where nothing moves without the client's approval; the return loop is a
  * failed check going back to build. The drawing is decorative: the ordered list carries the same content.
  */
-import { overlapHours } from '../../config';
+import { callHours, replyTime } from '../../config';
 
 const stages = [
   {
@@ -139,7 +139,7 @@ const at = (x: number) => `--at: ${(((x - 24) / 1152) * 100).toFixed(1)}`;
         our own access. Or we stay: <a href="/standby/">Standby</a> keeps your product running after release.
       </p>
       <p class="hours">
-        For questions there is a daily window when we are both online: <strong>{overlapHours}</strong>.
+        Calls run <strong>{callHours}</strong>. {replyTime}
       </p>
     </div>
   </div>

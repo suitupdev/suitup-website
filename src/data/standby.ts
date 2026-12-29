@@ -50,7 +50,7 @@ export const standbyPlans: StandbyPlan[] = [
     includes: [
       ...everyPlan,
       '12 fix hours a month',
-      'Response to a critical problem within 1 hour, 8 am to 8 pm UK time on weekdays',
+      'Response to a critical problem within 1 hour, 8 am to 6 pm UK time on weekdays',
       'A named engineer and a weekly check-in',
     ],
   },
@@ -72,7 +72,7 @@ export const standbyFaq: FaqItem[] = [
   },
   {
     q: 'What are business hours?',
-    a: '9 am to 6 pm UK time, Monday to Friday, except UK bank holidays. On-call adds cover from 8 am to 8 pm UK time on weekdays.',
+    a: '9 am to 6 pm UK time, Monday to Friday, except UK bank holidays. On-call adds a 1-hour response from 8 am to 6 pm UK time on weekdays.',
   },
   {
     q: 'What if I need a new feature?',

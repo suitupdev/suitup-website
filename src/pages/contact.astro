@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import BookingLink from '../components/BookingLink.astro';
 import { webPage } from '../data/schema';
-import { site, links, analytics, prices, customBuild, standbyPrices, formatPrice, overlapHours } from '../config';
+import { site, links, analytics, prices, customBuild, standbyPrices, formatPrice, callHours, replyTime } from '../config';
 
 /**
  * The general enquiry route. Every option offers a free 20-minute intro call on Cal.com or a plain email
@@ -142,7 +142,7 @@ const jsonLd = [webPage('/contact/', title, description, 'ContactPage')];
         <button type="button" class="copy" data-copy={site.email} hidden>Copy email</button>
         <span class="copied" role="status" aria-live="polite"></span>
       </p>
-      <p>There is a daily overlap window for questions: {overlapHours}.</p>
+      <p>{replyTime} Calls run {callHours}.</p>
     </div>
   </section>
 </Base>

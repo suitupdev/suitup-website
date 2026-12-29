@@ -91,8 +91,13 @@ export const team: TeamMember[] = [
   },
 ];
 
-/** Daily overlap window for questions (owner, 10 December 2026). UK and US Eastern are 5 hours apart except for a few weeks around the March and October/November clock changes, when the US side is an hour later. */
-export const overlapHours = '1:30–2:30 pm UK / 8:30–9:30 am US Eastern';
+/**
+ * Call hours (owner, 29 December 2026). Cal.com's schedule is set in Europe/London, so the UK times hold all year.
+ * UK and US Eastern are 5 hours apart except for a few weeks around the March and October/November clock changes.
+ */
+export const callHours = '8 am to 6 pm UK time, Monday to Friday (up to 1 pm US Eastern)';
+/** Email reply promise shown beside the call hours. */
+export const replyTime = 'We reply to email within one business day.';
 
 export type OfferId = 'healthCheck' | 'audit' | 'rescue' | 'partner';
 
@@ -158,6 +163,6 @@ export function bookingUrl(offer?: OfferId): string {
  */
 export const legal = {
   draft: false,
-  lastUpdated: '16 December 2026',
+  lastUpdated: '29 December 2026',
   draftPaths: ['/terms/', '/privacy/'],
 } as const;
