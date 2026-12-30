@@ -413,6 +413,15 @@ main li a:not(.btn):not(.text-link) {
 ::view-transition-new(root) {
   animation: page-in 0.44s var(--ease-out) 0.06s both;
 }
+/* The TL;DR switch: the new view opens in a circle from the switch (drawn in Header.astro), over the old one. */
+html.tldr-moving::view-transition-old(root),
+html.tldr-moving::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html.tldr-moving::view-transition-new(root) {
+  z-index: 1;
+}
 html:active-view-transition-type(back)::view-transition-old(root) {
   animation-name: page-out-back;
 }

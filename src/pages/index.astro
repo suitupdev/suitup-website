@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/home/Hero.astro';
+import Tldr from '../components/home/Tldr.astro';
 import Problem from '../components/home/Problem.astro';
 import Standby from '../components/home/Standby.astro';
 import Services from '../components/home/Services.astro';
@@ -24,13 +25,16 @@ const jsonLd = [website(), webPage('/', title, description), professionalService
   {jsonLd}
   intro
 >
-  <Hero />
-  <CaseStudy />
-  <Problem />
-  <Standby />
-  <Services />
-  <Process />
-  <Founder />
-  <Faq items={homeFaq} />
-  <FinalCta />
+  <Tldr />
+  <div id="full">
+    <Hero />
+    <CaseStudy />
+    <Problem />
+    <Standby />
+    <Services />
+    <Process />
+    <Founder />
+    <Faq items={homeFaq} />
+    <FinalCta />
+  </div>
 </Base>

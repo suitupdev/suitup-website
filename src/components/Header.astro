@@ -12,6 +12,8 @@ const nav = [
 /** The mobile menu has room for the page the desktop bar leaves to the footer. */
 const more = [{ href: '/security/', label: 'Security' }];
 const path = Astro.url.pathname;
+/** The TL;DR switch flips the homepage between the full page and its short version. */
+const hasTldr = path === '/';
 const isCurrent = (href: string) => !href.includes('#') && (path === href || path === href.replace(/\/$/, ''));
 ---
 
@@ -35,6 +37,16 @@ const isCurrent = (href: string) => !href.includes('#') && (path === href || pat
         }
       </ul>
     </nav>
+    <div class="end">
+    {
+      hasTldr && (
+        <button type="button" class="tldr-switch" role="switch" aria-checked="false" aria-controls="tldr full" hidden>
+          <span class="tldr-label">TL;DR</span>
+          <span class="track" aria-hidden="true"><span class="knob" /></span>
+          <span class="visually-hidden">, the short version of this page</span>
+        </button>
+      )
+    }
     <div class="cta-desktop">
       <a href="/contact/" class="btn btn-primary btn-sm">Discuss your project</a>
     </div>
@@ -58,8 +70,77 @@ const isCurrent = (href: string) => !href.includes('#') && (path === href || pat
         <a href="/contact/" class="btn btn-primary">Discuss your project</a>
       </nav>
     </details>
+    </div>
   </div>
 </header>
+
+{
+  hasTldr && (
+    <script is:inline>
+      // TL;DR switch: flips the homepage between the full page and its short version.
+      // Where the browser supports view transitions, the new view opens in a circle that grows from the switch.
+      document.addEventListener('DOMContentLoaded', function () {
+        var sw = document.querySelector('.tldr-switch');
+        var short = document.getElementById('tldr');
+        var full = document.getElementById('full');
+        if (!sw || !short || !full) return;
+        sw.hidden = false;
+        var calm = matchMedia('(prefers-reduced-motion: reduce)');
+        var fullScroll = 0;
+        var root = document.documentElement;
+
+        function apply(on) {
+          if (on) fullScroll = scrollY;
+          short.hidden = !on;
+          full.hidden = on;
+          sw.setAttribute('aria-checked', on ? 'true' : 'false');
+          root.classList.toggle('tldr-on', on);
+          scrollTo({ top: on ? 0 : fullScroll, behavior: 'instant' });
+        }
+        function setHash(on) {
+          history.replaceState(null, '', on ? '#tldr' : location.pathname + location.search);
+        }
+        function toggle(on, from) {
+          setHash(on);
+          if (calm.matches || !document.startViewTransition) return apply(on);
+          var r = (from || sw).getBoundingClientRect();
+          var x = r.left + r.width / 2;
+          var y = r.top + r.height / 2;
+          var radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+          root.classList.add('tldr-moving');
+          var vt = document.startViewTransition(function () {
+            apply(on);
+          });
+          vt.ready.then(function () {
+            root.animate(
+              { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)'] },
+              { duration: 650, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' }
+            );
+          });
+          vt.finished.finally(function () {
+            root.classList.remove('tldr-moving');
+          });
+        }
+
+        sw.addEventListener('click', function () {
+          toggle(sw.getAttribute('aria-checked') !== 'true');
+        });
+        short.addEventListener('click', function (e) {
+          var off = e.target.closest('[data-tldr-off]');
+          if (off) toggle(false, off);
+        });
+        // A link to a part of the full page (the menu's Services, Proof, Process) switches the short version off first.
+        addEventListener('hashchange', function () {
+          if (location.hash === '#tldr' || short.hidden) return;
+          var target = document.getElementById(location.hash.slice(1));
+          apply(false);
+          if (target) target.scrollIntoView();
+        });
+        if (location.hash === '#tldr') apply(true);
+      });
+    </script>
+  )
+}
 
 <script is:inline>
   // The menu works without JavaScript; this only closes it after a same-page link and on Escape.
@@ -112,6 +193,60 @@ const isCurrent = (href: string) => !href.includes('#') && (path === href || pat
   .nav-desktop,
   .cta-desktop {
     display: none;
+  }
+  .end {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2vw, 1.75rem);
+    justify-self: end;
+  }
+
+  /* The TL;DR switch: a plain on/off switch, emerald when on. */
+  .tldr-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 44px;
+    padding: 0;
+    background: none;
+    border: 0;
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .tldr-switch[hidden] {
+    display: none;
+  }
+  .track {
+    position: relative;
+    width: 40px;
+    height: 22px;
+    border-radius: 11px;
+    border: 1.5px solid var(--text);
+    transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease);
+  }
+  .knob {
+    position: absolute;
+    top: 2.5px;
+    left: 2.5px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--text);
+    transition: transform 0.25s var(--ease), background-color 0.25s var(--ease);
+  }
+  .tldr-switch[aria-checked='true'] .track {
+    background: var(--brand);
+    border-color: var(--brand);
+  }
+  .tldr-switch[aria-checked='true'] .knob {
+    transform: translateX(18px);
+    background: var(--on-brand);
+  }
+  .tldr-switch:hover .tldr-label {
+    color: var(--interactive-hover);
   }
   .nav-desktop ul {
     display: flex;
@@ -242,7 +377,6 @@ const isCurrent = (href: string) => !href.includes('#') && (path === href || pat
     }
     .cta-desktop {
       display: block;
-      justify-self: end;
     }
     .nav-mobile {
       display: none;
