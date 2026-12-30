@@ -1,5 +1,5 @@
 ---
-import { site, links } from '../config';
+import { site, links, callHours } from '../config';
 
 const year = new Date().getFullYear();
 const pages = [
@@ -20,7 +20,7 @@ const pages = [
     <div class="contact">
       <p class="say">Questions, or a project in mind? Email us.</p>
       <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
-      <p class="base">Based in {site.base}, with a daily overlap window for UK and US time zones.</p>
+      <p class="base">Calls run {callHours}.</p>
     </div>
 
     <nav aria-label="Footer" class="pages">
